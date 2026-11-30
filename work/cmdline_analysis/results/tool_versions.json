@@ -1,0 +1,13 @@
+{
+  "python": "3.14.7 (main, Aug  8 2026, 17:19:07) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "compiler_command": "clang",
+  "compiler_version": "Apple clang version 17.0.0 (clang-1700.3.19.1)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+  "capstone": "5.0.7",
+  "unicorn": "2.1.4",
+  "target_sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+  "target_sha256_matches": true,
+  "macos_asan_startup_shim_used": true,
+  "macos_shim_scope": "host sanitizer processes only; not target firmware",
+  "leak_detection_disabled_for_cross_platform_reproduction": true
+}

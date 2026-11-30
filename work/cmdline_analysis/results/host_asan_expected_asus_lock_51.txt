@@ -1,0 +1,47 @@
+=================================================================
+==84821==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60e0000000e0 at pc 0x000104e1d43c bp 0x00016afe25d0 sp 0x00016afe25c8
+WRITE of size 1 at 0x60e0000000e0 thread T0
+    #0 0x000104e1d438 in verify_case host_model.c:153
+    #1 0x000104e1cbd4 in main host_model.c:324
+    #2 0x00018f8944e0 in start+0x1b4c (dyld:arm64e+0xc4e0)
+
+0x60e0000000e0 is located 0 bytes after 160-byte region [0x60e000000040,0x60e0000000e0)
+allocated by thread T0 here:
+    #0 0x0001055c930c in malloc+0x78 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x3d30c)
+    #1 0x000104e1d1ac in verify_case host_model.c:137
+    #2 0x000104e1cbd4 in main host_model.c:324
+    #3 0x00018f8944e0 in start+0x1b4c (dyld:arm64e+0xc4e0)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow host_model.c:153 in verify_case
+Shadow bytes around the buggy address:
+  0x60dffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x60dffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x60dfffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x60dfffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x60e000000000: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+=>0x60e000000080: 00 00 00 00 00 00 00 00 00 00 00 00[fa]fa fa fa
+  0x60e000000100: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+  0x60e000000180: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x60e000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x60e000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x60e000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==84821==ABORTING

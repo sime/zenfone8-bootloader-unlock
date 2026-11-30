@@ -1,0 +1,35 @@
+$ exact shared_crc_hash 54
+shared_crc_hash n=54 dispatch=reachable maximum=yes output=110 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact shared_crc_hash 55
+shared_crc_hash n=55 dispatch=reachable maximum=yes output=112 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact update_cmdline 45
+update_cmdline n=45 dispatch=reachable maximum=yes output=92 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact get_pmic 47
+get_pmic n=47 dispatch=reachable maximum=yes output=96 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact write_pmic 45
+write_pmic n=45 dispatch=reachable maximum=yes output=92 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact force_dtid 49
+force_dtid n=49 dispatch=reachable maximum=yes output=100 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact asus_lock 0
+asus_lock n=0 dispatch=reachable maximum=no output=2 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact asus_lock 35
+asus_lock n=35 dispatch=reachable maximum=no output=72 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ exact asus_lock 36
+asus_lock n=36 dispatch=reachable maximum=no output=74 canary=0x00000000c0c00000 lr=0x1122334455667788 lr_full=no epilogue=0x119c-before-saved-LR-load allocation=exact
+
+$ exact asus_lock 40
+asus_lock n=40 dispatch=reachable maximum=no output=82 canary=0x00420031007a0069 lr=0x1122334455660000 lr_full=no epilogue=0x119c-before-saved-LR-load allocation=exact
+
+$ exact asus_lock 44
+asus_lock n=44 dispatch=reachable maximum=no output=90 canary=0x00420031007a0069 lr=0x002c007500640053 lr_full=yes epilogue=0x119c-before-saved-LR-load allocation=exact
+
+$ exact asus_lock 47
+asus_lock n=47 dispatch=reachable maximum=no output=96 canary=0x00420031007a0069 lr=0x002c007500640053 lr_full=yes epilogue=0x119c-before-saved-LR-load allocation=exact

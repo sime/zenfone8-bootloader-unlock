@@ -1,0 +1,93 @@
+[
+  {
+    "layout": "shared_crc_hash",
+    "n": 54,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "shared_crc_hash",
+    "n": 55,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "update_cmdline",
+    "n": 45,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "get_pmic",
+    "n": 47,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "write_pmic",
+    "n": 45,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "force_dtid",
+    "n": 49,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "asus_lock",
+    "n": 0,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "asus_lock",
+    "n": 35,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "asus_lock",
+    "n": 36,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "asus_lock",
+    "n": 40,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "asus_lock",
+    "n": 44,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "asus_lock",
+    "n": 47,
+    "return_code": 0,
+    "expected": "pass",
+    "observed": "pass"
+  },
+  {
+    "layout": "asus_lock",
+    "n": 51,
+    "return_code": -6,
+    "expected": "ASan heap-buffer-overflow",
+    "observed": "ASan heap-buffer-overflow"
+  }
+]

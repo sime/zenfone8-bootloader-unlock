@@ -1,0 +1,325 @@
+[
+  {
+    "label": "static raw-byte audit",
+    "command": [
+      "/opt/local/bin/python3",
+      "static_audit.py"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "generate shared C layouts",
+    "command": [
+      "/opt/local/bin/python3",
+      "generate_c_layouts.py"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "Unicorn raw instructions",
+    "command": [
+      "/opt/local/bin/python3",
+      "unicorn_harness.py"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "compile UBSan model",
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fno-omit-frame-pointer",
+      "-Igenerated",
+      "-fsanitize=undefined",
+      "-fno-sanitize-recover=all",
+      "host_model.c",
+      "-o",
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_ubsan"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "compile ASan+UBSan model",
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fno-omit-frame-pointer",
+      "-Igenerated",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "host_model.c",
+      "-o",
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "compile host-only macOS ASan startup shim",
+    "command": [
+      "clang",
+      "-dynamiclib",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "asan_dyld_shim_macos.c",
+      "-o",
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/asan_dyld_shim.dylib"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "UBSan 66-case matrix",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_ubsan",
+      "matrix"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": "results/host_matrix_ubsan.txt",
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan+UBSan 66-case padded matrix",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "matrix"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": "results/host_matrix_asan_ubsan.txt",
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame shared_crc_hash n=54",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "shared_crc_hash",
+      "54"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame shared_crc_hash n=55",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "shared_crc_hash",
+      "55"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame update_cmdline n=45",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "update_cmdline",
+      "45"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame get_pmic n=47",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "get_pmic",
+      "47"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame write_pmic n=45",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "write_pmic",
+      "45"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame force_dtid n=49",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "force_dtid",
+      "49"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame asus_lock n=0",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "asus_lock",
+      "0"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame asus_lock n=35",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "asus_lock",
+      "35"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame asus_lock n=36",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "asus_lock",
+      "36"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame asus_lock n=40",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "asus_lock",
+      "40"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame asus_lock n=44",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "asus_lock",
+      "44"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan exact in-frame asus_lock n=47",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "asus_lock",
+      "47"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  },
+  {
+    "label": "ASan expected exact-frame asus_lock n=51 overflow",
+    "command": [
+      "/Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan",
+      "exact",
+      "asus_lock",
+      "51"
+    ],
+    "return_code": -6,
+    "status": "pass",
+    "expected_nonzero": true,
+    "stdout_path": "results/host_asan_expected_asus_lock_51.txt",
+    "stderr_bytes": 2263
+  },
+  {
+    "label": "compiler version",
+    "command": [
+      "clang",
+      "--version"
+    ],
+    "return_code": 0,
+    "status": "pass",
+    "expected_nonzero": false,
+    "stdout_path": null,
+    "stderr_bytes": 0
+  }
+]

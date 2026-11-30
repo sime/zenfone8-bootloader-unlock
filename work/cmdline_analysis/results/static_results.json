@@ -1,0 +1,487 @@
+{
+  "target": "work/raw/zf10_52_linuxloader.efi",
+  "sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+  "method": "raw Capstone 4-byte-aligned scan and bounded straight-line constant propagation",
+  "coverage_limit": "No claim is made about unmodeled indirect flows beyond the explicit fastboot paths.",
+  "conversion_loop": {
+    "start": 9888,
+    "end_after_terminator": 9912,
+    "machine_code_sha256": "e14c2abb26dd8a1d1cfe718b28d3b3826dcef70679cfd6b60d4dcdfa3f80c1ba",
+    "output_bytes_for_n_input_bytes": "2*n+2",
+    "source_reads": "one nonzero byte per character, then the terminating zero"
+  },
+  "dispatcher": {
+    "logical_limit_complete_command": 64,
+    "protocol_pair_load": 649192,
+    "length_clamp": [
+      639656,
+      639664
+    ],
+    "terminator_store": 639672,
+    "argument_forwarding": 640476,
+    "receive_allocation_not_equated_to_64": true
+  },
+  "guard": {
+    "address": 1183744,
+    "initial_value": 3233857728,
+    "initial_bytes_hex": "c0c0c0c000000000",
+    "statically_resolved_stores": [
+      {
+        "address": 919012,
+        "instruction": "str x9, [x8]",
+        "effective_address": 1183744
+      }
+    ]
+  },
+  "layouts": [
+    {
+      "key": "shared_crc_hash",
+      "display": "oem crc32_ / oem hash_ (shared body)",
+      "entries": [
+        70,
+        71
+      ],
+      "prefixes": [
+        "oem crc32_",
+        "oem hash_"
+      ],
+      "max_suffixes": [
+        54,
+        55
+      ],
+      "handler": 686848,
+      "conversion": 686928,
+      "conversion_route": "0xac66c -> 0x25d8",
+      "frame_size": 240,
+      "dest": 72,
+      "canary": 216,
+      "lr": 224,
+      "canary_check": 687108,
+      "saved": {
+        "x30": 224,
+        "x19": 232
+      },
+      "canary_first_touch_n": 72,
+      "lr_first_touch_n": 76,
+      "lr_fully_overwritten_n": 80,
+      "canary_reachable_by_dispatch": false,
+      "lr_reachable_by_dispatch": false
+    },
+    {
+      "key": "update_cmdline",
+      "display": "oem update-cmdline_",
+      "entries": [
+        76
+      ],
+      "prefixes": [
+        "oem update-cmdline_"
+      ],
+      "max_suffixes": [
+        45
+      ],
+      "handler": 688524,
+      "conversion": 688552,
+      "conversion_route": "direct BL 0x25d8; prologue uses 0xac660",
+      "frame_size": 240,
+      "dest": 8,
+      "canary": 200,
+      "lr": 208,
+      "canary_check": 689520,
+      "saved": {
+        "x30": 208,
+        "x20": 224,
+        "x19": 232
+      },
+      "canary_first_touch_n": 96,
+      "lr_first_touch_n": 100,
+      "lr_fully_overwritten_n": 104,
+      "canary_reachable_by_dispatch": false,
+      "lr_reachable_by_dispatch": false
+    },
+    {
+      "key": "get_pmic",
+      "display": "oem get-pmic-reg_",
+      "entries": [
+        79
+      ],
+      "prefixes": [
+        "oem get-pmic-reg_"
+      ],
+      "max_suffixes": [
+        47
+      ],
+      "handler": 689668,
+      "conversion": 689696,
+      "conversion_route": "direct BL 0x25d8; prologue uses 0xacb64",
+      "frame_size": 272,
+      "dest": 8,
+      "canary": 216,
+      "lr": 240,
+      "canary_check": 690144,
+      "saved": {
+        "x30": 240,
+        "x21": 248,
+        "x20": 256,
+        "x19": 264,
+        "x29": 224
+      },
+      "canary_first_touch_n": 104,
+      "lr_first_touch_n": 116,
+      "lr_fully_overwritten_n": 120,
+      "canary_reachable_by_dispatch": false,
+      "lr_reachable_by_dispatch": false
+    },
+    {
+      "key": "write_pmic",
+      "display": "oem write-pmic-reg_",
+      "entries": [
+        80
+      ],
+      "prefixes": [
+        "oem write-pmic-reg_"
+      ],
+      "max_suffixes": [
+        45
+      ],
+      "handler": 690180,
+      "conversion": 690216,
+      "conversion_route": "direct BL 0x25d8",
+      "frame_size": 272,
+      "dest": 8,
+      "canary": 216,
+      "lr": 232,
+      "canary_check": 690672,
+      "saved": {
+        "x30": 232,
+        "x29": 224,
+        "x22": 240,
+        "x21": 248,
+        "x20": 256,
+        "x19": 264
+      },
+      "canary_first_touch_n": 104,
+      "lr_first_touch_n": 112,
+      "lr_fully_overwritten_n": 116,
+      "canary_reachable_by_dispatch": false,
+      "lr_reachable_by_dispatch": false
+    },
+    {
+      "key": "force_dtid",
+      "display": "oem force-dtid_",
+      "entries": [
+        87
+      ],
+      "prefixes": [
+        "oem force-dtid_"
+      ],
+      "max_suffixes": [
+        49
+      ],
+      "handler": 691404,
+      "conversion": 691424,
+      "conversion_route": "direct BL 0x25d8; prologue uses 0xacb64",
+      "frame_size": 240,
+      "dest": 8,
+      "canary": 200,
+      "lr": 208,
+      "canary_check": 691856,
+      "saved": {
+        "x30": 208,
+        "x20": 224,
+        "x19": 232
+      },
+      "canary_first_touch_n": 96,
+      "lr_first_touch_n": 100,
+      "lr_fully_overwritten_n": 104,
+      "canary_reachable_by_dispatch": false,
+      "lr_reachable_by_dispatch": false
+    },
+    {
+      "key": "asus_lock",
+      "display": "oem asus-lock (materially shorter related caller)",
+      "entries": [
+        27
+      ],
+      "prefixes": [
+        "oem asus-lock"
+      ],
+      "max_suffixes": [
+        51
+      ],
+      "handler": 673228,
+      "conversion": 673280,
+      "conversion_route": "direct BL 0x25d8",
+      "frame_size": 160,
+      "dest": 64,
+      "canary": 136,
+      "lr": 144,
+      "canary_check": 673744,
+      "saved": {
+        "x30": 144,
+        "x19": 152
+      },
+      "canary_first_touch_n": 36,
+      "lr_first_touch_n": 40,
+      "lr_fully_overwritten_n": 44,
+      "canary_reachable_by_dispatch": true,
+      "lr_reachable_by_dispatch": true
+    }
+  ],
+  "direct_bl_0x25d8_sites": [
+    342144,
+    534780,
+    537512,
+    660652,
+    662168,
+    668660,
+    673280,
+    675048,
+    688552,
+    689696,
+    690216,
+    691424,
+    701320,
+    702344
+  ],
+  "direct_tail_b_0x25d8_sites": [
+    706160
+  ],
+  "direct_bl_0xac66c_conversion_thunk_sites": [
+    638088,
+    638144,
+    649532,
+    669684,
+    686928
+  ],
+  "direct_bl_0xab33c_sites": [
+    670816,
+    670856
+  ],
+  "direct_bl_0xab764_sites": [
+    670924,
+    671020,
+    671476,
+    671660
+  ],
+  "direct_bl_0x53540_sites": [
+    350536,
+    355552,
+    355640,
+    355700,
+    363232,
+    363320,
+    363380,
+    374116,
+    375964,
+    385220,
+    528812,
+    529116,
+    529216,
+    529316,
+    529428,
+    529804
+  ],
+  "cached_unlock_getter_0x18830_direct_callers": [
+    102544,
+    305016,
+    306012,
+    308348,
+    373100,
+    373132,
+    384152,
+    384184,
+    537044,
+    645428,
+    663024,
+    663196,
+    663704,
+    664092,
+    664292,
+    664532,
+    666160,
+    673420,
+    673564,
+    686476,
+    702640,
+    703028,
+    703184,
+    919816,
+    922656,
+    923732
+  ],
+  "unlock_setter_0x19070_direct_callers": [
+    101804,
+    101912
+  ],
+  "unlock_critical_setter_0x191e0_direct_callers": [
+    101820,
+    101948
+  ],
+  "cached_unlock_byte_accesses": [
+    {
+      "address": 100424,
+      "instruction": "ldrb w8, [x8, #0x13d]",
+      "effective_address": 2830653,
+      "kind": "load"
+    },
+    {
+      "address": 100504,
+      "instruction": "ldrb w8, [x8, #0x13e]",
+      "effective_address": 2830654,
+      "kind": "load"
+    },
+    {
+      "address": 102576,
+      "instruction": "strb w8, [x1, #0xd]",
+      "effective_address": 2830653,
+      "kind": "store"
+    },
+    {
+      "address": 102944,
+      "instruction": "strb w8, [x1, #0xe]",
+      "effective_address": 2830654,
+      "kind": "store"
+    },
+    {
+      "address": 120112,
+      "instruction": "strb w8, [x9]",
+      "effective_address": 2830653,
+      "kind": "store"
+    },
+    {
+      "address": 120116,
+      "instruction": "strb w8, [x9, #1]",
+      "effective_address": 2830654,
+      "kind": "store"
+    },
+    {
+      "address": 120136,
+      "instruction": "strb w8, [x9]",
+      "effective_address": 2830653,
+      "kind": "store"
+    },
+    {
+      "address": 120140,
+      "instruction": "strb w8, [x9, #1]",
+      "effective_address": 2830654,
+      "kind": "store"
+    }
+  ],
+  "force_dtid_denied_helper": {
+    "entry": 186784,
+    "format_address": 1010604,
+    "format_ascii": " androidboot.pre-ftm=%d ",
+    "local_value": 0,
+    "format_call": 187764,
+    "interpretation": "RAM command-line formatting only; no DTID persistence or unlock setter call in this helper"
+  },
+  "other_caller_bounds": [
+    {
+      "site": 649532,
+      "path": "flash command name",
+      "dest": 648,
+      "canary": 792,
+      "first_canary_n": 72,
+      "source_limit": "<0x48 and dispatch suffix <=58"
+    },
+    {
+      "site": 660652,
+      "path": "metadata record name",
+      "dest": 288,
+      "canary": 792,
+      "first_canary_n": 252,
+      "source_limit": "NUL required among first 72 bytes; maximum 71"
+    },
+    {
+      "site": 662168,
+      "path": "erase",
+      "dest": 88,
+      "canary": 744,
+      "first_canary_n": 328,
+      "source_limit": "<0x48 and dispatch suffix <=58"
+    },
+    {
+      "site": 638088,
+      "path": "set_active",
+      "dest": 32,
+      "canary": 184,
+      "first_canary_n": 76,
+      "source_limit": "dispatch suffix <=54 plus shorter local checks"
+    },
+    {
+      "site": 638144,
+      "path": "set_active",
+      "dest": 24,
+      "canary": 184,
+      "first_canary_n": 80,
+      "source_limit": "dispatch suffix <=54 plus shorter local checks"
+    },
+    {
+      "site": 668660,
+      "path": "getvar derived name",
+      "dest": 24,
+      "canary": 168,
+      "first_canary_n": 72,
+      "source_limit": "<0x48 and dispatch suffix <=57"
+    },
+    {
+      "site": 669684,
+      "path": "oem crc32check_",
+      "dest": 88,
+      "canary": 232,
+      "first_canary_n": 72,
+      "source_limit": "dispatch suffix <=49"
+    },
+    {
+      "site": 675048,
+      "path": "oem partition; source starts at suffix+1",
+      "dest": 40,
+      "canary": 184,
+      "first_canary_n": 72,
+      "source_limit": "at most 50 source bytes"
+    },
+    {
+      "site": 701320,
+      "path": "generic helper; direct callers in oem asusfwck pass fixed asusfwck_a/b",
+      "dest": 296,
+      "canary": 440,
+      "first_canary_n": 72,
+      "source_limit": "10 for proven direct calls"
+    },
+    {
+      "site": 702344,
+      "path": "generic CRC helper; asusfwck formatted names",
+      "dest": 8,
+      "canary": 152,
+      "first_canary_n": 72,
+      "source_limit": "snprintf-like bound 0x1e, at most 29 characters"
+    },
+    {
+      "site": 534780,
+      "path": "non-table storage string helper",
+      "dest": 40,
+      "canary": 184,
+      "first_canary_n": 72,
+      "source_limit": "length <72 before conversion"
+    },
+    {
+      "site": 537512,
+      "path": "non-table storage string helper",
+      "dest": 16,
+      "canary": 184,
+      "first_canary_n": 84,
+      "source_limit": "length <72 before conversion"
+    },
+    {
+      "site": 342144,
+      "path": "non-table storage helper; original x0 also has fields read through +0x110",
+      "dest": 136,
+      "canary": 648,
+      "first_canary_n": 256,
+      "source_limit": "no conversion-length guard at this site",
+      "fastboot_reachability": "not established; no direct table-handler caller of enclosing 0x53540 found",
+      "resolution": "coverage limit, not a safety conclusion"
+    }
+  ],
+  "static_disassembly": "generated/static_disassembly.txt"
+}

@@ -6,7 +6,7 @@
 
 **Address convention:** ARM64 PE RVA = file offset; ImageBase 0.
 
-**Evidence:** static instruction analysis only. No ZF10 was attached and no device command or write was issued.
+**Evidence:** static shipped-instruction analysis, curated callees, and separately labelled host/raw-instruction emulation for helper `0x25d8`. No ZF10 was attached and no device command or write was issued.
 
 ## Result and evidence boundaries
 
@@ -62,7 +62,7 @@ Priority evidence already integrated here: `FASTBOOT_PREAUTH_SURFACE.md`, `FIRMW
 | 24 | `oem record-info` / `0xa402c` | — | none | Reads/formats record information through `0x339c0`; no direct state writer. |
 | 25 | `oem maskid` / `0xa4194` | — | none | Reads/formats mask and related identity data; no unlock write. |
 | 26 | `oem cpuid` / `0xa43dc` | — | none | Reads/formats CPU identity; no unlock write. |
-| 27 | `oem asus-lock` / `0xa45cc` | subcommand string | argument/substate checks; `A`/`U` affect branches | ASUS lock/management flow clears authorization/unlock-related fields on selected branches, including `+0xd=0`; not a route to set unlock. |
+| 27 | `oem asus-lock` / `0xa45cc` | up to 51 suffix bytes through the ordinary dispatcher; converted before subcommand checks | `0x25d8` conversion precedes argument/substate checks; `A`/`U` affect later branches | The UTF-16 destination at `sp+0x40` reaches canary `sp+0x88` at suffix 36, saved LR `sp+0x90` at 40, and fully overwrites LR at 44. This is dispatcher-reachable stack corruption in the raw-instruction model, but canary mismatch enters `0x119c` before saved-LR restoration; raw emulation demonstrates no controlled RET or PC control. Later selected branches clear authorization/unlock-related fields, including `+0xd=0`; no overflow-to-unlock transition was found. |
 | 28 | `oem asus-unlock` / `0xa484c` | staged token state | requires argument state and `A==0` to enter verifier | Calls `verify_RD_unlock` `0xaf530`; success sets authorization A and the companion field via `0x1cc60`, but this handler does not directly set `+0xd`. RSA verification is mandatory. |
 | 29 | `oem disable_checkfw` / `0xa49ac` | — | **`A!=0` required** | Sets RAM-only firmware-precheck bypass `0x2cbee0=1`. Locked `A==0` rejects; no unlock write. |
 | 30 | `oem asus-wm-unlock` / `0xa4a40` | staged watermark token state | `W==0` enters verifier | Calls watermark verifier `0xaf818`; success sets authorization-3/watermark state through `0x1b1e0`, not `+0xd`/`+0xe`. |
@@ -110,13 +110,13 @@ Priority evidence already integrated here: `FASTBOOT_PREAUTH_SURFACE.md`, `FIRMW
 | 67 | `oem checksetupwizard` / `0xa77c4` | — | format/mode comparisons | Checks and formats setup-wizard state. No persistent security-state setter found in this handler. |
 | 68 | `oem asus-csc_lk` / `0xa797c` | — | **`U!=0` required** | Calls thunk `0xac5f8 -> 0x18d30` twice as `(0,0)` and `(1,0)`, clearing ordinary `+0xd` and critical `+0xe` respectively. Each successful setter stage reaches erase helper `0x13a20` and, on provider success, raw recovery-wipe writer `0x13410`; erase failure writes the complement value `1`, not a saved original. The handler also increments the lock count. This is relock/erase, not a route from `U==0` to unlock. |
 | 69 | `oem rsa_test_` / `0xa79e0` | one hexadecimal selector, truncated to 16 bits and restricted to `<3` | argument/range checks | Runs RSA diagnostic helper `0x2d090(type)` and reports its result. No authorization or unlock-state setter was found. |
-| 70 | `oem crc32_` / `0xa7b00` | one partition name | format checks; **upstream conversion bound unresolved** | Converts the supplied name through `0xac66c -> 0x25d8`, then calls CRC/read worker `0x30550` (including special `super`/APDP handling). Read/computation/response only in the reviewed worker path; the shared unbounded conversion is covered with entry 76 below. |
-| 71 | `oem hash_` / `0xa7b00` | one partition name | same as entry 70 | Uses exactly the same `0xa7b00` body with **no CRC-versus-hash discriminator**: this command also runs the CRC32 worker. The name `hash_` does not imply a separate hash implementation or unlock effect. |
+| 70 | `oem crc32_` / `0xa7b00` | one partition name; maximum ordinary-dispatch suffix 54 | format checks; complete command clamped to 64 bytes | Converts the supplied name through `0xac66c -> 0x25d8`, then calls CRC/read worker `0x30550` (including special `super`/APDP handling). The first canary touch requires suffix 72, so ordinary dispatch does not reach it. Read/computation/response only in the reviewed worker path; no unlock effect. |
+| 71 | `oem hash_` / `0xa7b00` | one partition name; maximum ordinary-dispatch suffix 55 | same as entry 70 | Uses exactly the same `0xa7b00` body with **no CRC-versus-hash discriminator**: this command also runs the CRC32 worker. The name `hash_` does not imply a separate hash implementation. The first canary touch requires suffix 72, beyond ordinary dispatch; no unlock effect. |
 | 72 | `oem gen-random` / `0xa7c18` | **—; no count/size suffix** | none | Clears fixed global state, invokes `0x9dea4` on a fixed buffer, and formats the fixed-size random result. No attacker-selected length and no persistent unlock-state effect. |
 | 73 | `oem get-imeiauth` / `0xa7dac` | — | none | Reads/formats IMEI-authentication data through `0x1a210`/`0x1a410`; no state setter. |
 | 74 | `oem slot_b_enable` / `0xa7f94` | — | none | Writes byte `1` to RAM global `0x2cbed8` and returns `OKAY`. This is not the device-state mirror and no persistence request is made; no unlock-state effect was established. |
 | 75 | `oem get-verify_vbmeta_ret` / `0xa7fc4` | — | none | Reads/formats verification results through `0x1c780`; no state setter. |
-| 76 | `oem update-cmdline_` / `0xa818c` | arbitrary command suffix | prefix/format checks; **upstream total-input bound unresolved** | Before the later bounded formatting into twelve RAM fields, helper `0x25d8` copies the complete ASCII suffix to UTF-16 at `sp+8` without a local length parameter. Its stack-canary/return-address reachability and upstream framing bound are under separate host analysis; no device test or unlock effect is claimed. Downstream command-line constraints are covered by `PERMISSIVE_POSTBOOT_AUDIT.md`. |
+| 76 | `oem update-cmdline_` / `0xa818c` | arbitrary command suffix; maximum ordinary-dispatch suffix 45 | prefix/format checks; complete command clamped to 64 bytes | Before the later bounded formatting into twelve RAM fields, helper `0x25d8` copies the suffix to UTF-16 at `sp+8` without a local capacity. Canary/LR first touch requires 96/100 bytes, so those synthetic cases are not reachable through this dispatcher. No memory corruption or unlock effect is established for an ordinary command. Downstream command-line constraints are covered by `PERMISSIVE_POSTBOOT_AUDIT.md`. |
 | 77 | `oem backup-fac` / `0xa85cc` | — | none | **Success-response stub:** no backup worker, BlockIo operation, or state setter occurs before the `OKAY` path. |
 | 78 | `oem restore-fac` / `0xa85e8` | — | none | **Success-response stub:** no restore worker, BlockIo operation, or state setter occurs before the `OKAY` path. A successful response is not evidence of a FAC restore. |
 
@@ -124,15 +124,15 @@ Priority evidence already integrated here: `FASTBOOT_PREAUTH_SURFACE.md`, `FIRMW
 
 | # | Command / handler | Input | Gate before relevant effect | Reviewed effect and unlock boundary |
 |---:|---|---|---|---|
-| 79 | `oem get-pmic-reg_` / `0xa8604` | **one packed hexadecimal value**, copied/converted before the gate | **`S/A/B`** | Register = value `&0xffff`; PMIC selector = value `>>16`. After authorization, reads/formats through `0x343f0`/method `+0x78`. Rejection precedes the protocol read but not the initial `0x25d8` conversion; no unlock-state write. |
-| 80 | `oem write-pmic-reg_` / `0xa8804` | **one packed hexadecimal value**, copied/converted before the gate | **`S/A/B`** | Decodes selector from bits 31–24, register from bits 23–8, and value from bits 7–0. PMIC writer `0x34960`/method `+0x80` runs only after authorization. The initial conversion precedes that gate; hardware response is unresolved and this is not an unlock setter. |
+| 79 | `oem get-pmic-reg_` / `0xa8604` | **one packed hexadecimal value**, maximum ordinary-dispatch suffix 47, copied/converted before the gate | **`S/A/B`** after conversion | Register = value `&0xffff`; PMIC selector = value `>>16`. After authorization, reads/formats through `0x343f0`/method `+0x78`. Rejection precedes the protocol read but not the initial `0x25d8` conversion. Canary/LR first touch requires 104/116 bytes, outside ordinary dispatch; no unlock-state write. |
+| 80 | `oem write-pmic-reg_` / `0xa8804` | **one packed hexadecimal value**, maximum ordinary-dispatch suffix 45, copied/converted before the gate | **`S/A/B`** after conversion | Decodes selector from bits 31–24, register from bits 23–8, and value from bits 7–0. PMIC writer `0x34960`/method `+0x80` runs only after authorization. The initial conversion precedes that gate, but canary/LR first touch requires 104/112 bytes, outside ordinary dispatch. Hardware response is unresolved and this is not an unlock setter. |
 | 81 | `oem reset-boot_count` / `0xa8a14` | — | **`S/A/B`** | `0x1c1d0(0)` sets mirror `+0xd8c=0` and requests whole-state persistence. Independent boot counter, not unlock. |
 | 82 | `oem reset-lock_count` / `0xa8a88` | — | **`S/A/B`** | `0x1c350(0)` sets mirror `+0xd90=0` and requests persistence. Resetting a lock-attempt counter does not set `+0xd`. |
 | 83 | `oem reset-a_retry_count` / `0xa8afc` | — | **`S/A/B`** | `0x1bd50(0)` sets mirror `+0xd84=0` and requests persistence; slot health counter only. |
 | 84 | `oem reset-a_unbootable_count` / `0xa8b70` | — | **`S/A/B`** | `0x1bbd0(0)` sets mirror `+0xd7c=0` and requests persistence; slot health counter only. |
 | 85 | `oem reset-b_retry_count` / `0xa8be4` | — | **`S/A/B`** | `0x1c050(0)` sets mirror `+0xd88=0` and requests persistence; slot health counter only. |
 | 86 | `oem reset-b_unbootable_count` / `0xa8c58` | — | **`S/A/B`** | `0x1bed0(0)` sets mirror `+0xd80=0` and requests persistence; slot health counter only. |
-| 87 | `oem force-dtid_` / `0xa8ccc` | one hexadecimal value, copied/converted before the gate | **`S/A/B`** | Authorized `0x19ca0(value)` stores a changed low 32-bit DTID at mirror `+0xd08` and requests persistence. On the denied path only, `0x2d9a0` formats fixed `androidboot.pre-ftm=0` into RAM `0x2b4119` and returns zero; this neither persists DTID nor bypasses the denial. The initial `0x25d8` conversion precedes the gate; no unlock setter. |
+| 87 | `oem force-dtid_` / `0xa8ccc` | one hexadecimal value, maximum ordinary-dispatch suffix 49, copied/converted before the gate | **`S/A/B`** after conversion | Authorized `0x19ca0(value)` stores a changed low 32-bit DTID at mirror `+0xd08` and requests persistence. On the denied path only, `0x2d9a0` formats fixed `androidboot.pre-ftm=0` into RAM `0x2b4119` and returns zero; this neither persists DTID nor bypasses the denial. Canary/LR first touch requires 96/100 bytes, outside ordinary dispatch. The initial `0x25d8` conversion precedes the gate; no unlock setter. |
 | 88 | `oem reset-dev_info` / `0xa8eb0` | — | **none; no direct `S/A/B` rejection** | Sets enforcing/managed-verity option `+0x90=1` through `0x18bc0(1)`, requests managed-verity property deletion through indirect UEFI-variable operations, and independently clears A/B `+0xd72/+0xd73` and dwords `+0xd94/+0xd98`; it then sets UART `+0xe7f=0` and **`+0xec4=0xaa`**, not a blanket clear. Applicable setters issue separate whole-state requests. Failures are recorded while later resets continue; **none sets unlock `+0xd` or critical `+0xe` to 1**. TA/provider acceptance remains unresolved. |
 | 89 | `oem reset-auth2` / `0xa93fc` | — | **`S/A/B`** | After authorization, `0x1b070(0)` clears the B/authorization-2 mirror byte at `+0xd73` and requests whole-state persistence. No unlock-field write. |
 | 90 | `oem reset-auth3` / `0xa9584` | — | **`W!=0` required** | `0x1b1e0(0)` clears the authorization-3/watermark byte at mirror `+0xde0` and requests persistence. Already-zero state rejects/returns without a useful setter; no unlock-field write. |
@@ -161,11 +161,22 @@ These corrections come from following the actual handler callees, rather than in
 - `check-avb` does not parse a host-supplied image suffix. It passes current lock-state bytes to DeviceInit, invokes the four AVB operations listed above, and finally requests reset reason 2. Lack of a direct DeviceInfo write does not make every downstream provider operation proven read-only.
 - `factory-reset`, `factory-reset2`, `write-pmic-reg_`, and the reset/UART commands illustrate why “pre-standard-gate” must not be read as “safe” or “useful for unlock.” Field-by-field review found no setter that establishes unlock, and destructive/provider effects have not been invoked.
 
-### Open shared `0x25d8` conversion bounds
+### Resolved shared `0x25d8` conversion bounds
 
-Entries 70/71, 76, 79, 80, and 87 all reach the same conversion helper before their later worker or authorization. The following concrete layout is for entry 76; the other handler frames and their upstream reachability are part of the same host-analysis surface.
+`work/cmdline_analysis/REPORT.md` and its retained host/raw-instruction harnesses resolve the ordinary fastboot framing question. The dispatcher clamps the **complete** command to 64 bytes at `0x9c2a8`–`0x9c2b8`; this is separate from the receive allocation size. Helper `0x25d8` then writes `2*n+2` bytes for `n` non-NUL suffix bytes, including the final UTF-16 NUL.
 
-The entry-76 conversion is a distinct memory-safety question, not a proven unlock. At `0x26a0`–`0x26b4`, helper `0x25d8` reads successive source bytes and stores one UTF-16 halfword per byte until a source NUL, without a destination capacity. In handler `0xa818c`, destination `sp+8` is followed by the saved canary at `sp+0xc8` and saved link register at `sp+0xd0`; byte-oriented ASCII inputs therefore reach those slots at character indices 96 and 100 respectively if upstream framing permits them. The handler has a final stack-check failure path, so those offsets alone establish neither a return-address pivot nor an undetected target crash. The upstream fastboot length bound, guard behavior, exact host-model results, and any unlock-state consumer must be resolved separately before this becomes more than an open bound.
+| Entries | Maximum suffix | Canary first touch | LR first touch / full replacement | Ordinary-dispatcher result |
+|---|---:|---:|---:|---|
+| 70/71 | 54/55 | 72 | 76 / 80 | No canary or saved-LR corruption |
+| 76 | 45 | 96 | 100 / 104 | The earlier character-96/100 case is synthetic |
+| 79 | 47 | 104 | 116 / 120 | No canary or saved-LR corruption |
+| 80 | 45 | 104 | 112 / 116 | No canary or saved-LR corruption |
+| 87 | 49 | 96 | 100 / 104 | No canary or saved-LR corruption |
+| 27 | 51 | **36** | **40 / 44** | Dispatcher-reachable canary and saved-LR corruption |
+
+First touch includes a possible terminator write. Entry 27's smaller frame is therefore the material exception. `0xa45cc` allocates `0xa0` bytes, places the conversion destination at `sp+0x40`, the canary at `sp+0x88`, and saved LR at `sp+0x90`. At suffix 51, conversion ends at `sp+0xa8`, extending eight bytes beyond the allocation. Original-instruction Unicorn runs pass 66 conversion cases and model three epilogues. On canary mismatch, the original branch reaches `0x119c` and its intentional loop **before** `ldp x30,x19,[sp,#0x90]` at `0xa47d8`; the post-loop return path is not reached. Controlled RET, PC control, a target-device crash, persistent state mutation, and unlock are not established.
+
+The scan covers 14 direct conversion sites plus the outlined conversion branch. Local bounds and layouts are recorded in `work/cmdline_analysis/results/static_results.json`. Non-table site `0x53880` in enclosing function `0x53540` has no local conversion-length guard. Sixteen direct callers of that enclosing function were inventoried in non-table code, but their higher-level/transitive reach from fastboot was not resolved. Long-source fastboot reachability and an unlock-state consumer remain unestablished, so this is retained as a coverage limit—not a second host primitive or a proof of safety for all indirect flows.
 
 ## Reproduction and validation
 
@@ -173,6 +184,10 @@ The entry-76 conversion is a distinct memory-safety question, not a proven unloc
 python3 work/abl_command_matrix.py
 python3 work/abl_command_matrix.py --output /tmp/abl_command_matrix_raw.recheck.json
 cmp work/abl_command_matrix_raw.json /tmp/abl_command_matrix_raw.recheck.json
+python3 work/abl_command_matrix_validate.py
+python3 work/cmdline_analysis/run_reproduction.py
 ```
 
 The generator ignores the host's unreliable ABL procedure database, dispatches Capstone at table-supplied addresses, follows only direct reachable branches, treats `BL` targets as callees, records `BR`/`BLR` separately, and stops after the non-returning stack-check failure call. Semantic conclusions above additionally resolve relevant outlined thunks and named helpers; the raw direct-call list alone is not the gate model.
+
+The command-line conversion audit separately supplies 132 raw-instruction assertions, 66 original-instruction conversion cases, both 66-case sanitizer matrices, 12 exact-allocation pass cases, and one required ASan overflow detection. Its ASan result is a host-allocation observation, not a target-device crash. Its macOS dyld shim is used only for host sanitizer startup.

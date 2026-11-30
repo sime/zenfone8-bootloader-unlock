@@ -1,0 +1,9 @@
+# Compiled host-only sanitizer products and debugger symbols.
+/results/build/
+*.dSYM/
+
+# Exploratory Capstone transcripts superseded by the reproducible static audit.
+/generated/additional_conversion_context.txt
+/generated/framing.txt
+/generated/other_callers.txt
+/generated/raw_functions.txt

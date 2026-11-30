@@ -1,0 +1,67 @@
+$ static raw-byte audit: /opt/local/bin/python3 static_audit.py
+static audit passed: 132 instruction assertions; 14 direct conversion sites; 6 emulated layouts
+wrote /Users/smales/Development/zenfone8/work/cmdline_analysis/results/static_results.json
+wrote /Users/smales/Development/zenfone8/work/cmdline_analysis/generated/static_disassembly.txt
+
+$ generate shared C layouts: /opt/local/bin/python3 generate_c_layouts.py
+wrote /Users/smales/Development/zenfone8/work/cmdline_analysis/generated/model_layouts.h
+
+$ Unicorn raw instructions: /opt/local/bin/python3 unicorn_harness.py
+Unicorn passed: 66 conversion cases; 7 maximum-command cases
+  shared_crc_hash n=54: canary_match=True lr_touched=False lr_full=False
+  shared_crc_hash n=55: canary_match=True lr_touched=False lr_full=False
+  update_cmdline n=45: canary_match=True lr_touched=False lr_full=False
+  get_pmic n=47: canary_match=True lr_touched=False lr_full=False
+  write_pmic n=45: canary_match=True lr_touched=False lr_full=False
+  force_dtid n=49: canary_match=True lr_touched=False lr_full=False
+  asus_lock n=51: canary_match=False lr_touched=True lr_full=True
+  asus-lock epilogues: 3 (including three-pass intentional failure loops)
+wrote /Users/smales/Development/zenfone8/work/cmdline_analysis/results/unicorn_results.json
+
+$ compile UBSan model: clang -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fno-omit-frame-pointer -Igenerated -fsanitize=undefined -fno-sanitize-recover=all host_model.c -o /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_ubsan
+
+$ compile ASan+UBSan model: clang -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fno-omit-frame-pointer -Igenerated -fsanitize=address,undefined -fno-sanitize-recover=all host_model.c -o /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan
+
+$ compile host-only macOS ASan startup shim: clang -dynamiclib -O2 -Wall -Wextra -Werror asan_dyld_shim_macos.c -o /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/asan_dyld_shim.dylib
+
+$ ASan exact in-frame shared_crc_hash n=54: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact shared_crc_hash 54
+shared_crc_hash n=54 dispatch=reachable maximum=yes output=110 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame shared_crc_hash n=55: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact shared_crc_hash 55
+shared_crc_hash n=55 dispatch=reachable maximum=yes output=112 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame update_cmdline n=45: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact update_cmdline 45
+update_cmdline n=45 dispatch=reachable maximum=yes output=92 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame get_pmic n=47: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact get_pmic 47
+get_pmic n=47 dispatch=reachable maximum=yes output=96 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame write_pmic n=45: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact write_pmic 45
+write_pmic n=45 dispatch=reachable maximum=yes output=92 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame force_dtid n=49: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact force_dtid 49
+force_dtid n=49 dispatch=reachable maximum=yes output=100 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame asus_lock n=0: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact asus_lock 0
+asus_lock n=0 dispatch=reachable maximum=no output=2 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame asus_lock n=35: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact asus_lock 35
+asus_lock n=35 dispatch=reachable maximum=no output=72 canary=0x00000000c0c0c0c0 lr=0x1122334455667788 lr_full=no epilogue=saved-LR-load-eligible allocation=exact
+
+$ ASan exact in-frame asus_lock n=36: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact asus_lock 36
+asus_lock n=36 dispatch=reachable maximum=no output=74 canary=0x00000000c0c00000 lr=0x1122334455667788 lr_full=no epilogue=0x119c-before-saved-LR-load allocation=exact
+
+$ ASan exact in-frame asus_lock n=40: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact asus_lock 40
+asus_lock n=40 dispatch=reachable maximum=no output=82 canary=0x00420031007a0069 lr=0x1122334455660000 lr_full=no epilogue=0x119c-before-saved-LR-load allocation=exact
+
+$ ASan exact in-frame asus_lock n=44: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact asus_lock 44
+asus_lock n=44 dispatch=reachable maximum=no output=90 canary=0x00420031007a0069 lr=0x002c007500640053 lr_full=yes epilogue=0x119c-before-saved-LR-load allocation=exact
+
+$ ASan exact in-frame asus_lock n=47: /Users/smales/Development/zenfone8/work/cmdline_analysis/results/build/host_model_asan_ubsan exact asus_lock 47
+asus_lock n=47 dispatch=reachable maximum=no output=96 canary=0x00420031007a0069 lr=0x002c007500640053 lr_full=yes epilogue=0x119c-before-saved-LR-load allocation=exact
+
+$ compiler version: clang --version
+Apple clang version 17.0.0 (clang-1700.3.19.1)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin

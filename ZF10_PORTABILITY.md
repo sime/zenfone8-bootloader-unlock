@@ -854,6 +854,31 @@ global `0x2cbed8` without a persistence request. These distinctions close the
 old provisional handler-name guesses without converting unrelated state writes
 into an unlock.
 
+**Shared command conversion [F; host/raw-instruction evidence, no device execution].**
+`work/cmdline_analysis/REPORT.md` resolves the previously open
+upstream bound for helper `0x25d8`. The ordinary dispatcher clamps the complete
+command—not merely its suffix—to 64 bytes. The helper itself has no destination
+capacity and emits `2*n+2` bytes for an `n`-byte suffix. Consequently entries
+70/71, 76, 79, 80, and 87 remain below their saved-canary thresholds; the earlier
+`update-cmdline_` character-96/100 scenario is synthetic rather than reachable
+through this dispatcher. Entry 27, `oem asus-lock`, is different: its 51-byte
+maximum suffix exceeds thresholds 36 for first canary touch, 40 for first saved-LR
+touch, and 44 for full eight-byte LR replacement. At maximum length conversion
+also writes eight bytes beyond the handler's `0xa0`-byte frame allocation.
+
+This establishes dispatcher-reachable stack corruption in the static and
+original-instruction model, not controlled execution. The shipped epilogue checks
+the canary before its saved-LR `LDP`; mismatch enters `0x119c` and an intentional
+loop before that restore. Unicorn passes 66 conversion cases and three focused
+epilogue runs. Both sanitizer matrices contain 66 observations, 12 exact-frame
+cases stay within their host allocations, and the maximum `asus-lock` case raises
+the expected host ASan overflow. A stack write, host sanitizer fault, saved-LR
+value, or emulated loop is not a target crash, PC control, persistence, or unlock.
+No unlock-state mutation or consumer of the corrupted caller-frame bytes was
+found. The separate non-table conversion at `0x53880` still lacks a local length
+guard, but long-source fastboot reachability and an unlock consumer are not
+established, so it remains a coverage limit.
+
 **Exceptional `flash:` paths [F; physical-media/TA outcomes open].**
 `work/ABL_SPECIAL_FLASH_PATHS.md` corrects any assumption that `0x9f0d4` is a
 universal locked-name rejection. Names for which `0xaa914(name)==0` branch
@@ -1002,9 +1027,10 @@ rules out the generic public-testkey signing shortcut for this entry, not every
 possible private-key compromise. No direct fastbootd `asuskey*`/`devinfo`
 unlock writer or ASUS OEM-unlock implementation was found.
 
-**Current chain verdict.** These audits add confirmed secondary weaknesses and
-provider-visible locked-state write requests, but no exceptional path was shown
-to commit a mutable location consumed as ZF10 unlock state. Even the resolved
+**Current chain verdict.** These audits add confirmed secondary weaknesses,
+including the canary-blocked `oem asus-lock` stack overwrite, and provider-visible
+locked-state write requests, but no exceptional path was shown to commit a mutable
+location consumed as ZF10 unlock state. Even the resolved
 raw-media routes and any future post-boot raw-write primitive need a separate
 consumer proof: on fused ZF10 units the authoritative device state is TA-backed
 (§5.8), and both ASUS token stores still require their strict RSA verifiers
