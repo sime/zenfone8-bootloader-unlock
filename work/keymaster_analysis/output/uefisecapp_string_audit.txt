@@ -1,0 +1,8 @@
+sha256=b9fba1c7369d63347d989d3fa15c55b4d967eccd018c4057469f8cae6c02d536 size=0x2c000
+focused_marker=devinfo case_insensitive_ascii_hits=[]
+focused_marker=avb case_insensitive_ascii_hits=[]
+focused_marker=avb_custom_key case_insensitive_ascii_hits=[]
+focused_marker=unlock case_insensitive_ascii_hits=[]
+generic_custom_printable offset=0x28754 value=TA_CUSTOM_PROPERTIES_NUM
+generic_custom_printable offset=0x289c0 value=ta_customProperties
+PASS: bounded literal-ASCII search only; encoded strings, indirect consumers, and runtime behavior remain outside coverage.

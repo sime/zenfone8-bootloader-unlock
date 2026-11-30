@@ -1,0 +1,40 @@
+sha256=c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b
+region=unlock_setter_dispatch rva=0x18d30..0x18dc7 file_offset=0x18d30..0x18dc7
+00018d30: fd7bbfa9  stp      x29, x30, [sp, #-0x10]!
+00018d34: ff0313d1  sub      sp, sp, #0x4c0
+00018d38: 480800b0  adrp     x8, #0x121000
+00018d3c: 080140f9  ldr      x8, [x8]
+00018d40: e85f02f9  str      x8, [sp, #0x4b8]
+00018d44: e04700b9  str      w0, [sp, #0x44]
+00018d48: e1030139  strb     w1, [sp, #0x40]
+00018d4c: e8031faa  mov      x8, xzr
+00018d50: e81f00f9  str      x8, [sp, #0x38]
+00018d54: 2b0800f0  adrp     x11, #0x11f000
+00018d58: 6b213991  add      x11, x11, #0xe48
+00018d5c: 680140b9  ldr      w8, [x11]
+00018d60: 690540b9  ldr      w9, [x11, #4]
+00018d64: 6a0940b9  ldr      w10, [x11, #8]
+00018d68: 6b0d40b9  ldr      w11, [x11, #0xc]
+00018d6c: eb7700b9  str      w11, [sp, #0x74]
+00018d70: ea7300b9  str      w10, [sp, #0x70]
+00018d74: e96f00b9  str      w9, [sp, #0x6c]
+00018d78: e86b00b9  str      w8, [sp, #0x68]
+00018d7c: 68008052  mov      w8, #3
+00018d80: e83700b9  str      w8, [sp, #0x34]
+00018d84: e84740b9  ldr      w8, [sp, #0x44]
+00018d88: e903082a  mov      w9, w8
+00018d8c: e92f00b9  str      w9, [sp, #0x2c]
+00018d90: c8000034  cbz      w8, #0x18da8
+00018d94: 01000014  b        #0x18d98
+00018d98: e82f40b9  ldr      w8, [sp, #0x2c]
+00018d9c: 08050071  subs     w8, w8, #1
+00018da0: c0000054  b.eq     #0x18db8
+00018da4: 09000014  b        #0x18dc8
+00018da8: e0034139  ldrb     w0, [sp, #0x40]
+00018dac: b1000094  bl       #0x19070
+00018db0: e01f00f9  str      x0, [sp, #0x38]
+00018db4: 08000014  b        #0x18dd4
+00018db8: e0034139  ldrb     w0, [sp, #0x40]
+00018dbc: 09010094  bl       #0x191e0
+00018dc0: e01f00f9  str      x0, [sp, #0x38]
+00018dc4: 04000014  b        #0x18dd4

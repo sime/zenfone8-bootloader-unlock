@@ -1,0 +1,173 @@
+sha256=91e75e027337c265aab31814a7333faa6f30f76181ea8e476bc6dd927cb3884e size=0x3c1000
+cmnlib_base=0xd860f000 dynamic_va=0xd8698000
+export=qsee_rpmbw_add_partition va=0xd86412ac size=0x40 file_offset=0x28d2ac
+export=qsee_rpmbw_init va=0xd86411ac size=0x3c file_offset=0x28d1ac
+export=qsee_rpmbw_open_partition va=0xd86411e8 size=0x44 file_offset=0x28d1e8
+export=qsee_rpmbw_read_sectors va=0xd86412ec size=0x48 file_offset=0x28d2ec
+export=qsee_rpmbw_write_sectors va=0xd8641334 size=0x48 file_offset=0x28d334
+export=qsee_stor_add_partition va=0xd863a13c size=0x3c file_offset=0x28613c
+export=qsee_stor_device_init va=0xd863a034 size=0x30 file_offset=0x286034
+export=qsee_stor_open_partition va=0xd863a064 size=0x40 file_offset=0x286064
+export=qsee_stor_read_sectors va=0xd863a178 size=0x44 file_offset=0x286178
+export=qsee_stor_write_sectors va=0xd863a1bc size=0x44 file_offset=0x2861bc
+
+region=qsee_stor_device_init va=0xd863a034..0xd863a063 file_offset=0x286034
+0000d863a034: 5f2403d5 bti      c
+0000d863a038: 020100b4 cbz      x2, #0xd863a058
+0000d863a03c: 1f0c0071 cmp      w0, #3
+0000d863a040: 61000054 b.ne     #0xd863a04c
+0000d863a044: 5a1c0014 b        #0xd86411ac
+0000d863a048: ff3003d5 sb
+0000d863a04c: 610000b4 cbz      x1, #0xd863a058
+0000d863a050: b1000014 b        #0xd863a314
+0000d863a054: ff3003d5 sb
+0000d863a058: 20008012 mov      w0, #-2
+0000d863a05c: c0035fd6 ret
+0000d863a060: ff3003d5 sb
+
+region=qsee_stor_read_sectors va=0xd863a178..0xd863a1bb file_offset=0x286178
+0000d863a178: 5f2403d5 bti      c
+0000d863a17c: c30000b4 cbz      x3, #0xd863a194
+0000d863a180: a00000b4 cbz      x0, #0xd863a194
+0000d863a184: 080040b9 ldr      w8, [x0]
+0000d863a188: 09050051 sub      w9, w8, #1
+0000d863a18c: 3f350271 cmp      w9, #0x8d
+0000d863a190: 89000054 b.ls     #0xd863a1a0
+0000d863a194: 20008012 mov      w0, #-2
+0000d863a198: c0035fd6 ret
+0000d863a19c: ff3003d5 sb
+0000d863a1a0: 08410051 sub      w8, w8, #0x10
+0000d863a1a4: 1ff90171 cmp      w8, #0x7e
+0000d863a1a8: 68000054 b.hi     #0xd863a1b4
+0000d863a1ac: 501c0014 b        #0xd86412ec
+0000d863a1b0: ff3003d5 sb
+0000d863a1b4: 42060014 b        #0xd863babc
+0000d863a1b8: ff3003d5 sb
+
+region=qsee_stor_write_sectors va=0xd863a1bc..0xd863a1ff file_offset=0x2861bc
+0000d863a1bc: 5f2403d5 bti      c
+0000d863a1c0: c30000b4 cbz      x3, #0xd863a1d8
+0000d863a1c4: a00000b4 cbz      x0, #0xd863a1d8
+0000d863a1c8: 080040b9 ldr      w8, [x0]
+0000d863a1cc: 09050051 sub      w9, w8, #1
+0000d863a1d0: 3f350271 cmp      w9, #0x8d
+0000d863a1d4: 89000054 b.ls     #0xd863a1e4
+0000d863a1d8: 20008012 mov      w0, #-2
+0000d863a1dc: c0035fd6 ret
+0000d863a1e0: ff3003d5 sb
+0000d863a1e4: 08410051 sub      w8, w8, #0x10
+0000d863a1e8: 1ff90171 cmp      w8, #0x7e
+0000d863a1ec: 68000054 b.hi     #0xd863a1f8
+0000d863a1f0: 511c0014 b        #0xd8641334
+0000d863a1f4: ff3003d5 sb
+0000d863a1f8: 80060014 b        #0xd863bbf8
+0000d863a1fc: ff3003d5 sb
+
+region=qsee_rpmbw_init va=0xd86411ac..0xd86411e7 file_offset=0x28d1ac
+0000d86411ac: 5f2403d5 bti      c
+0000d86411b0: 620100b4 cbz      x2, #0xd86411dc
+0000d86411b4: e803002a mov      w8, w0
+0000d86411b8: e30302aa mov      x3, x2
+0000d86411bc: 40048012 mov      w0, #-0x23
+0000d86411c0: e20301aa mov      x2, x1
+0000d86411c4: e4031faa mov      x4, xzr
+0000d86411c8: e10308aa mov      x1, x8
+0000d86411cc: e5031faa mov      x5, xzr
+0000d86411d0: e6031faa mov      x6, xzr
+0000d86411d4: cb510114 b        #0xd8695900
+0000d86411d8: ff3003d5 sb
+0000d86411dc: 20008012 mov      w0, #-2
+0000d86411e0: c0035fd6 ret
+0000d86411e4: ff3003d5 sb
+
+region=qsee_rpmbw_read_sectors va=0xd86412ec..0xd8641333 file_offset=0x28d2ec
+0000d86412ec: 5f2403d5 bti      c
+0000d86412f0: c00100b4 cbz      x0, #0xd8641328
+0000d86412f4: a30100b4 cbz      x3, #0xd8641328
+0000d86412f8: e8048012 mov      w8, #-0x28
+0000d86412fc: e903012a mov      w9, w1
+0000d8641300: ea03022a mov      w10, w2
+0000d8641304: e10300aa mov      x1, x0
+0000d8641308: e40303aa mov      x4, x3
+0000d864130c: e003082a mov      w0, w8
+0000d8641310: e20309aa mov      x2, x9
+0000d8641314: e3030aaa mov      x3, x10
+0000d8641318: e5031faa mov      x5, xzr
+0000d864131c: e6031faa mov      x6, xzr
+0000d8641320: 78510114 b        #0xd8695900
+0000d8641324: ff3003d5 sb
+0000d8641328: 20008012 mov      w0, #-2
+0000d864132c: c0035fd6 ret
+0000d8641330: ff3003d5 sb
+
+region=qsee_rpmbw_write_sectors va=0xd8641334..0xd864137b file_offset=0x28d334
+0000d8641334: 5f2403d5 bti      c
+0000d8641338: c00100b4 cbz      x0, #0xd8641370
+0000d864133c: a30100b4 cbz      x3, #0xd8641370
+0000d8641340: 08058012 mov      w8, #-0x29
+0000d8641344: e903012a mov      w9, w1
+0000d8641348: ea03022a mov      w10, w2
+0000d864134c: e10300aa mov      x1, x0
+0000d8641350: e40303aa mov      x4, x3
+0000d8641354: e003082a mov      w0, w8
+0000d8641358: e20309aa mov      x2, x9
+0000d864135c: e3030aaa mov      x3, x10
+0000d8641360: e5031faa mov      x5, xzr
+0000d8641364: e6031faa mov      x6, xzr
+0000d8641368: 66510114 b        #0xd8695900
+0000d864136c: ff3003d5 sb
+0000d8641370: 20008012 mov      w0, #-2
+0000d8641374: c0035fd6 ret
+0000d8641378: ff3003d5 sb
+
+region=secure_service_entry va=0xd8695900..0xd86959af file_offset=0x2e1900
+0000d8695900: 5f2403d5 bti      c
+0000d8695904: fe07c1da pacib    x30, sp
+0000d8695908: e103bfa9 stp      x1, x0, [sp, #-0x10]!
+0000d869590c: e30bbfa9 stp      x3, x2, [sp, #-0x10]!
+0000d8695910: e513bfa9 stp      x5, x4, [sp, #-0x10]!
+0000d8695914: e71bbfa9 stp      x7, x6, [sp, #-0x10]!
+0000d8695918: e923bfa9 stp      x9, x8, [sp, #-0x10]!
+0000d869591c: eb2bbfa9 stp      x11, x10, [sp, #-0x10]!
+0000d8695920: ed33bfa9 stp      x13, x12, [sp, #-0x10]!
+0000d8695924: ef3bbfa9 stp      x15, x14, [sp, #-0x10]!
+0000d8695928: f143bfa9 stp      x17, x16, [sp, #-0x10]!
+0000d869592c: f34bbfa9 stp      x19, x18, [sp, #-0x10]!
+0000d8695930: f553bfa9 stp      x21, x20, [sp, #-0x10]!
+0000d8695934: f75bbfa9 stp      x23, x22, [sp, #-0x10]!
+0000d8695938: f963bfa9 stp      x25, x24, [sp, #-0x10]!
+0000d869593c: fb6bbfa9 stp      x27, x26, [sp, #-0x10]!
+0000d8695940: fd73bfa9 stp      x29, x28, [sp, #-0x10]!
+0000d8695944: fe8f1ff8 str      x30, [sp, #-8]!
+0000d8695948: e90306aa mov      x9, x6
+0000d869594c: e80305aa mov      x8, x5
+0000d8695950: e70304aa mov      x7, x4
+0000d8695954: e60303aa mov      x6, x3
+0000d8695958: e50302aa mov      x5, x2
+0000d869595c: e40301aa mov      x4, x1
+0000d8695960: 018002d4 svc      #0x1400
+0000d8695964: fe77c1a8 ldp      x30, x29, [sp], #0x10
+0000d8695968: fc6fc1a8 ldp      x28, x27, [sp], #0x10
+0000d869596c: fa67c1a8 ldp      x26, x25, [sp], #0x10
+0000d8695970: f85fc1a8 ldp      x24, x23, [sp], #0x10
+0000d8695974: f657c1a8 ldp      x22, x21, [sp], #0x10
+0000d8695978: f44fc1a8 ldp      x20, x19, [sp], #0x10
+0000d869597c: f247c1a8 ldp      x18, x17, [sp], #0x10
+0000d8695980: f03fc1a8 ldp      x16, x15, [sp], #0x10
+0000d8695984: ee37c1a8 ldp      x14, x13, [sp], #0x10
+0000d8695988: ec2fc1a8 ldp      x12, x11, [sp], #0x10
+0000d869598c: ea27c1a8 ldp      x10, x9, [sp], #0x10
+0000d8695990: e81fc1a8 ldp      x8, x7, [sp], #0x10
+0000d8695994: e617c1a8 ldp      x6, x5, [sp], #0x10
+0000d8695998: e4030091 mov      x4, sp
+0000d869599c: 84a00091 add      x4, x4, #0x28
+0000d86959a0: 9f000091 mov      sp, x4
+0000d86959a4: 217c60d3 lsl      x1, x1, #0x20
+0000d86959a8: 000001aa orr      x0, x0, x1
+0000d86959ac: ff0f5fd6 retab
+
+PASS: 10 selected exports and 32 instruction assertions
+OBSERVED: type 3 selects qsee_rpmbw_init; read/write dispatch on the returned handle.
+OBSERVED: handle first word 0x10..0x8e selects qsee_rpmbw_{read,write}_sectors.
+OBSERVED: those wrappers reach SVC #0x1400 at 0xd8695960 with IDs -0x23/-0x28/-0x29.
+UNRESOLVED: service-side handle initialization, media implementation, persistence, MAC/counters, replay, atomicity, and rollback.

@@ -1,0 +1,8 @@
+sha256=c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b
+region=observed_unlock_worker_branch rva=0xe1354..0xe136b file_offset=0xe1354..0xe136b
+000e1354: e0031f2a  mov      w0, wzr
+000e1358: 4e2ffd97  bl       #0x2d090
+000e135c: 40220034  cbz      w0, #0xe17a4
+000e1360: e0031f2a  mov      w0, wzr
+000e1364: 21008052  mov      w1, #1
+000e1368: 72defc97  bl       #0x18d30

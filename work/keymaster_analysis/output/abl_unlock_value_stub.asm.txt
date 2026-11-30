@@ -1,0 +1,4 @@
+sha256=c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b
+region=unlock_value_stub rva=0xac958..0xac95f file_offset=0xac958..0xac95f
+000ac958: 21008052  mov      w1, #1
+000ac95c: f5b0fd17  b        #0x18d30

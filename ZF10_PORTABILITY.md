@@ -525,10 +525,11 @@ address the same bytes as `0x2b3000+0xea2/0xea3`; those page-relative
 constants are **not** mirror offsets. Thus A/B are actual bytes
 `0x2b3ea2`/`0x2b3ea3`, not `0x2b3fd2`/`0x2b3fd3` as an earlier revision said.
 
-All persistent state I/O goes through `0x12480(op, buf, 0xec8)` → the
-VerifiedBoot protocol (`8E5EFF91`), which on a fused device is the keymaster
-TA (§5.7). The `0x19070`/`0x191e0` setters read the current value first and
-write only on change.
+ABL whole-state I/O requests go through `0x12480(op, buf, 0xec8)` → the
+VerifiedBoot protocol (`8E5EFF91`), which on a fused device selects the
+keymaster TA (§5.7). Requesting that write is not independent evidence of a
+persistent commit. The `0x19070`/`0x191e0` setters read the current value first
+and write only on change.
 
 **Why the EDL forgery does not work.** The plain-text INI `uefiplat.cfg` (FFS
 file `DDE58710-41CD-4306-DBFB-3FA90BB1D2DD`, at `0x47000`, 0x1ff4 B, ASCII)
@@ -871,14 +872,33 @@ commands and propagating submission/device errors. No additional ABL
 secure/unlock, authorization-A/B, or software write-protect gate was found in
 that reviewed chain. This establishes provider-visible write requests, not
 independently verified physical-media persistence. Fused device-state I/O via
-`0x12480` resolves through VerifiedBootDxe to keymaster-TA commands
-`0x202`/`0x203`, but the absent TA handler leaves field-level acceptance and
-authoritative persistence unknown. Direct `flash:devinfo` is raw partition I/O,
-not a write to the VerifiedBoot state mirror or a demonstrated `+0xd`/`+0xe`
-transition. Custom-key and post-metadata whole-state requests likewise do not
-directly set the unlock/authorization fields. None of the reviewed paths calls
-the two normal unlock setters, so these stronger write-attempt results still
-do not establish a general local unlock.
+`0x12480` resolves through same-package VerifiedBootDxe SHA-256 `916ef314…` to
+present keymaster-TA handlers `0x202`/`0x203`. The fully decoded 196-instruction
+handlers transport 16 sectors of `0x200` bytes through a shared buffer at sector
+offset zero; they do not decode the ABL custom-key, unlock, authorization, or
+version fields. The provider reads `0x2000` bytes, overlays the caller's
+`0xec8`-byte mirror, and writes the full buffer. Its `0x1138`-byte tail is only
+conditionally retained from the initial read, not verified old stored state.
+The focused static report and 474-assertion reproduction are in
+`work/keymaster_analysis/DEVICE_STATE_AUDIT.md` and
+`work/keymaster_analysis/analyze_device_state.py`.
+
+Lower TA storage failures initially write response status `0xfffffff8`, but the
+handler subsequently returns the shared-buffer cleanup result and outer
+`0x202`/`0x203` dispatch overwrites response `+8` with that return. Successful
+cleanup can therefore make a lower error provider-visible as zero. A separate
+allocation-failure path can also return zero without issuing the TA operation.
+These are decoded status edges, not observed runtime failures. Same-`tz` tracing
+reaches a type-3 `qsee_rpmbw_init` stub and then an `svc #0x1400` boundary;
+later routing depends on the service-returned handle. Persistent stored bytes,
+MAC/write-counter verification, replay rejection, atomicity, and rollback
+protection therefore remain unresolved rather than inferred from RPMB names.
+Direct `flash:devinfo` is raw partition I/O, not a write to the VerifiedBoot state
+mirror or a demonstrated `+0xd`/`+0xe` transition. Custom-key and post-metadata
+whole-state requests likewise do not directly set the unlock/authorization
+fields. None of the reviewed `avb_custom_key`, metadata, or generic raw paths
+calls the two normal unlock setters, so these stronger write-attempt results
+still do not establish a general local unlock.
 
 **Android-stage command-line paths [F, with runtime limits].**
 `work/PERMISSIVE_RESET_AUDIT.md` instruction-verifies `oem set-permissive` →

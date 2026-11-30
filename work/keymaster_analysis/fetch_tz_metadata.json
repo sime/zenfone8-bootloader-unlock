@@ -1,0 +1,59 @@
+{
+  "source_url": "https://dlcdnets.asus.com/pub/ASUS/ZenFone/AI2302/UL-ASUS_AI2302-ASUS-33.0220.0220.52-1.1.4-2308-user.zip",
+  "payload_version": 2,
+  "payload_header_offset": 4284,
+  "head_range_inclusive": [
+    0,
+    8388607
+  ],
+  "head_actual_length": 8388608,
+  "manifest_size": 259913,
+  "manifest_signature_size": 267,
+  "manifest_sha256": "9d2ce9a1152690d46a0a1034ec25005728d52698d39a23ee55239ca119da7e29",
+  "payload_data_base": 264488,
+  "partition": "tz",
+  "image": "/Users/smales/Development/zenfone8/work/raw/zf10_52_tz.img",
+  "expected_size": 3936256,
+  "actual_size": 3936256,
+  "expected_sha256": "91e75e027337c265aab31814a7333faa6f30f76181ea8e476bc6dd927cb3884e",
+  "actual_sha256": "91e75e027337c265aab31814a7333faa6f30f76181ea8e476bc6dd927cb3884e",
+  "final_verified": true,
+  "operations": [
+    {
+      "index": 0,
+      "type": 8,
+      "data_offset": 3077754953,
+      "absolute_offset": 3078019441,
+      "http_range_inclusive": [
+        3078019441,
+        3078560444
+      ],
+      "data_length": 541004,
+      "data_sha256_expected": "16aef0c646bacf1e6e81121e83635d43af87bfa17327a4065e673a1413683698",
+      "data_sha256_actual": "16aef0c646bacf1e6e81121e83635d43af87bfa17327a4065e673a1413683698",
+      "data_sha256_verified": true,
+      "codec": "xz",
+      "decoded_length": 2097152,
+      "decoded_sha256": "c8a9c2bbfd20c2260b585d25f9ee012085f3485dd08e733c76632eab5fbf7e52",
+      "output_offset": 0
+    },
+    {
+      "index": 1,
+      "type": 8,
+      "data_offset": 3078295957,
+      "absolute_offset": 3078560445,
+      "http_range_inclusive": [
+        3078560445,
+        3079016696
+      ],
+      "data_length": 456252,
+      "data_sha256_expected": "3140e6e0c56f7f27db01a42c1e5b1e0bd0caf19d69196bc5c9e63df054b0369d",
+      "data_sha256_actual": "3140e6e0c56f7f27db01a42c1e5b1e0bd0caf19d69196bc5c9e63df054b0369d",
+      "data_sha256_verified": true,
+      "codec": "xz",
+      "decoded_length": 1839104,
+      "decoded_sha256": "9a55fb6ae859a963dcc11dac233aa0e79a4ef64cf7e8a985723e092705abe405",
+      "output_offset": 2097152
+    }
+  ]
+}

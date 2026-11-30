@@ -1,0 +1,21 @@
+sha256=11273404d1eee4a9193674ebc79991318bc576e9950a5986887184cf4d4eccc7 size=0x65000 analysis_base=0x100000
+command_table_entry=0x15b720 command=0x202 flags=0x100 handler=0x11a8d4
+command_table_entry=0x15b730 command=0x203 flags=0x100 handler=0x11abe4
+command_name=0x202 table=0x14c8f6 index=2 entry=0x2c target=0x10d168 string_va=0x14d391 name=READ_KM_DEVICE_STATE
+command_name=0x203 table=0x14c8f6 index=3 entry=0x30 target=0x10d178 string_va=0x14d3a6 name=WRITE_KM_DEVICE_STATE
+command_name=0x208 table=0x14c8f6 index=8 entry=0x44 target=0x10d1c8 string_va=0x14d3ff name=SET_BOOT_STATE
+command_name=0x2202 table=0x14c986 index=2 entry=0xad target=0x10d6b0 string_va=0x14d88c name=KM_NEW_READ_KM_DEVICE_STATE
+command_name=0x2203 table=0x14c986 index=3 entry=0xb1 target=0x10d6c0 string_va=0x14d8a8 name=KM_NEW_WRITE_KM_DEVICE_STATE
+dt_needed=libcmnlib.so
+plt=0x1002d0 got=0x15b170 symbol=qsee_register_shared_buffer relocation_index=43 type=1026 addend=0 purpose=shared-buffer helper
+plt=0x1002e0 got=0x15b178 symbol=qsee_prepare_shared_buf_for_secure_read relocation_index=44 type=1026 addend=0 purpose=shared-buffer helper
+plt=0x1002f0 got=0x15b180 symbol=qsee_deregister_shared_buffer relocation_index=45 type=1026 addend=0 purpose=shared-buffer helper
+plt=0x100300 got=0x15b188 symbol=qsee_prepare_shared_buf_for_nosecure_read relocation_index=46 type=1026 addend=0 purpose=shared-buffer helper
+plt=0x100310 got=0x15b190 symbol=qsee_is_sw_fuse_blown relocation_index=47 type=1026 addend=0 purpose=software-fuse query
+plt=0x1003c0 got=0x15b1e8 symbol=qsee_stor_read_sectors relocation_index=58 type=1026 addend=0 purpose=RPMB sector read
+plt=0x1003d0 got=0x15b1f0 symbol=qsee_stor_write_sectors relocation_index=59 type=1026 addend=0 purpose=RPMB sector write
+plt=0x1003f0 got=0x15b200 symbol=qsee_get_secure_state relocation_index=61 type=1026 addend=0 purpose=secure-state query
+plt=0x100400 got=0x15b208 symbol=qsee_query_rpmb_enablement relocation_index=62 type=1026 addend=0 purpose=RPMB-enablement query
+plt=0x100410 got=0x15b210 symbol=qsee_stor_device_init relocation_index=63 type=1026 addend=0 purpose=storage-device initialization
+plt=0x100420 got=0x15b218 symbol=qsee_stor_open_partition relocation_index=64 type=1026 addend=0 purpose=storage-partition open
+plt=0x100430 got=0x15b220 symbol=qsee_stor_add_partition relocation_index=65 type=1026 addend=0 purpose=storage-partition add

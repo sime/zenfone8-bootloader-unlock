@@ -1,0 +1,3218 @@
+{
+  "schema": "zf10-52-device-state-static-evidence-v2",
+  "artifacts": {
+    "keymaster": {
+      "size": 413696,
+      "sha256": "11273404d1eee4a9193674ebc79991318bc576e9950a5986887184cf4d4eccc7",
+      "hash_verified": true
+    },
+    "uefi": {
+      "size": 2744320,
+      "sha256": "8ddc93ab162be155e4da5a0552d657e729acaae6f7d156c01912a9f02ce64c20",
+      "hash_verified": true
+    },
+    "verifiedboot": {
+      "size": 61440,
+      "sha256": "916ef3141394e780007aebf850af6789ee6a6bbe43f17e2616d49fdb87e86a95",
+      "hash_verified": true,
+      "recovered_in_memory": true,
+      "pe_offset_in_decompressed_fv": 538780,
+      "decompressed_fv_sha256": "d2a09ac0323e46d161e1a55b07f274d4422daa9b8f366607b4640f9faabaf1f2"
+    },
+    "abl": {
+      "size": 2949136,
+      "sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+      "hash_verified": true
+    }
+  },
+  "coordinates": {
+    "ta": "stored ELF VA + 0x100000 = analysis VA; analysis VA - 0x100000 + 0x1000 = file offset",
+    "verifiedboot": "ImageBase-zero in-memory PE RVA (sections have matching raw offsets here)",
+    "abl": "ImageBase-zero PE RVA = file offset for reviewed .text ranges"
+  },
+  "keymaster": {
+    "dispatch_file_offset": 378336,
+    "dispatch_entry_format": "<IIQ",
+    "dispatch_entry_count": 89,
+    "selected_entries": {
+      "514": {
+        "index": 20,
+        "file_offset": 378656,
+        "command": 514,
+        "flags": 256,
+        "stored_handler_elf_va": 108756,
+        "analysis_va": 1157332
+      },
+      "515": {
+        "index": 21,
+        "file_offset": 378672,
+        "command": 515,
+        "flags": 256,
+        "stored_handler_elf_va": 109540,
+        "analysis_va": 1158116
+      }
+    },
+    "set_boot_state_entry": {
+      "index": 25,
+      "file_offset": 378736,
+      "command": 520,
+      "flags": 0,
+      "stored_handler_elf_va": 48080,
+      "analysis_va": 1096656
+    },
+    "handlers": {
+      "read_0x202": {
+        "analysis_va": [
+          1157332,
+          1158116
+        ],
+        "file_offsets": [
+          112852,
+          113636
+        ],
+        "decoded_instruction_count": 196,
+        "field_immediates_absent": [
+          13,
+          14,
+          148,
+          152,
+          2048,
+          3442,
+          3443,
+          3784
+        ]
+      },
+      "write_0x203": {
+        "analysis_va": [
+          1158116,
+          1158900
+        ],
+        "file_offsets": [
+          113636,
+          114420
+        ],
+        "decoded_instruction_count": 196,
+        "field_immediates_absent": [
+          13,
+          14,
+          148,
+          152,
+          2048,
+          3442,
+          3443,
+          3784
+        ]
+      }
+    },
+    "declared_buffer_length_rule": "nonzero address and declared length >= 0x2000",
+    "sector_size": 512,
+    "sector_count": 16,
+    "registered_and_transfer_bytes": 8192,
+    "transport_bytes": 8192,
+    "storage_import_relocations": {
+      "qsee_stor_read_sectors": {
+        "got_analysis_va": 1421800,
+        "dynamic_symbol_index": 110,
+        "relocation_type": 1026
+      },
+      "qsee_stor_write_sectors": {
+        "got_analysis_va": 1421808,
+        "dynamic_symbol_index": 6,
+        "relocation_type": 1026
+      }
+    },
+    "read_call": "0x11d208 (external read stub 0x1003c0)",
+    "write_call": "0x11d2ac (external write stub 0x1003d0)",
+    "lower_storage_error_response_status": {
+      "u32_before_cleanup_and_outer_dispatch": 4294967288,
+      "signed": -8,
+      "original_lower_error_replaced_by_generic_error": true,
+      "handler_returns_shared_buffer_cleanup_result": true,
+      "outer_dispatch_overwrites_response_plus_8_with_handler_return": true,
+      "successful_cleanup_masks_lower_error_at_provider_boundary": true
+    },
+    "disabled_read_primitive_returns_zero_without_reading": true,
+    "set_boot_state": {
+      "handler_analysis_va": 1096656,
+      "lock_getter_analysis_va": 1097520,
+      "separate_ram_global_state": true,
+      "no_direct_device_state_or_sector_calls_in_reviewed_functions": true
+    },
+    "external_backend_boundary": true
+  },
+  "verifiedboot": {
+    "rw_device_state_va": 5540,
+    "response_template_file_offset": 38860,
+    "response_template_u32": [
+      4294967295,
+      0,
+      0
+    ],
+    "request_and_response_lengths": 12,
+    "allocation_and_transport_bytes": 8192,
+    "write_sequence": [
+      "0x202 read",
+      "overlay caller bytes",
+      "0x203 write"
+    ],
+    "provider_checks": [
+      "transport x0",
+      "post-dispatch response word at +8"
+    ],
+    "zero_status_preinitialized": true,
+    "caller_overlay_is_bounded_by_destination_and_requested_lengths": true,
+    "abl_sized_overlay_bytes": 3784,
+    "conditional_tail_bytes_for_abl_sized_overlay": 4408,
+    "tail_preservation_limit": "Only bytes actually obtained through the initial 0x202 read can be retained; a masked read error leaves their contents unestablished.",
+    "allocation_failure_pending_status_is_zero": true,
+    "security_state_policy_helper": {
+      "analysis_rva": 14564,
+      "security_state_helper": 14376,
+      "tested_mask": 34595,
+      "invalid_query_result_status": 80
+    },
+    "alternate_devinfo_partition_helpers": {
+      "read_partition_rva": 10444,
+      "write_partition_rva": 10864,
+      "durable_commit_established": false
+    }
+  },
+  "abl": {
+    "mirror_va": 2830640,
+    "mirror_size": 3784,
+    "custom_key_length_offset": 148,
+    "custom_key_data_offset": 152,
+    "custom_key_capacity": 2048,
+    "write_request_size": 3784,
+    "unlock_offsets": [
+      13,
+      14
+    ],
+    "unlock_accessors": {
+      "unlock": 100400,
+      "unlock_critical": 100480
+    },
+    "unlock_setters": {
+      "dispatch": 101680,
+      "unlock": 102512,
+      "unlock_critical": 102880,
+      "full_state_write_size": 3784
+    },
+    "fastboot_unlock_observations": {
+      "ordinary_path": 662980,
+      "critical_path": 663332,
+      "value_one_stub": 706904,
+      "worker": 922452
+    },
+    "unlock_byte_one_is_compared_as_unlocked": true,
+    "raw_0x203_to_persistent_unlock_transition_established": false,
+    "authorization_offsets": [
+      3442,
+      3443
+    ],
+    "direct_bl_callers": {
+      "123312": [
+        315916
+      ],
+      "100720": [
+        645192
+      ],
+      "121872": [
+        650556
+      ],
+      "122704": [
+        662508
+      ],
+      "102512": [
+        101804,
+        101912
+      ],
+      "102880": [
+        101820,
+        101948
+      ],
+      "101680": [
+        532432,
+        922472
+      ]
+    },
+    "raw_u64_function_pointer_references": {
+      "123312": [],
+      "100720": [],
+      "121872": [],
+      "122704": []
+    },
+    "only_direct_state_pointer_consumer_fields": [
+      16,
+      80
+    ],
+    "established_custom_key_consumer": "recovery type 2 fingerprint hashing at 0x4d20c..0x4d350",
+    "bounded_negative": "No direct general-AVB key-selection or unlock caller was established. The scans do not exclude every possible indirect runtime data flow."
+  },
+  "unresolved": [
+    "Persistent commit and concrete stored bytes below the external qsee_stor_* boundary.",
+    "RPMB MAC/write-counter verification, replay rejection, atomicity, and rollback protection.",
+    "Whether a lower storage failure occurs on any real device or firmware execution.",
+    "Any externally supplied raw command reaching a persistent mirror mutation and later ABL reload.",
+    "Every possible indirect runtime custom-key consumer outside the enumerated static audit."
+  ],
+  "checks_passed": 474,
+  "checks": [
+    {
+      "id": "verifiedboot.in_memory_and_structural_pe_match",
+      "passed": true,
+      "expected": "916ef3141394e780007aebf850af6789ee6a6bbe43f17e2616d49fdb87e86a95",
+      "actual": "916ef3141394e780007aebf850af6789ee6a6bbe43f17e2616d49fdb87e86a95"
+    },
+    {
+      "id": "ta.dynamic_tag_0x4",
+      "passed": true,
+      "expected": "0x603e0",
+      "actual": "0x603e0"
+    },
+    {
+      "id": "ta.dynamic_tag_0x5",
+      "passed": true,
+      "expected": "0x61308",
+      "actual": "0x61308"
+    },
+    {
+      "id": "ta.dynamic_tag_0x6",
+      "passed": true,
+      "expected": "0x607b0",
+      "actual": "0x607b0"
+    },
+    {
+      "id": "ta.dynamic_tag_0x17",
+      "passed": true,
+      "expected": "0x5fb40",
+      "actual": "0x5fb40"
+    },
+    {
+      "id": "ta.dynamic_tag_0x2",
+      "passed": true,
+      "expected": "0x8a0",
+      "actual": "0x8a0"
+    },
+    {
+      "id": "ta.dynamic_tag_0xa",
+      "passed": true,
+      "expected": "0x982",
+      "actual": "0x982"
+    },
+    {
+      "id": "ta.qsee_stor_import_relocations",
+      "passed": true,
+      "expected": {
+        "qsee_stor_read_sectors": [
+          "0x5b1e8",
+          "0x6e",
+          "0x402"
+        ],
+        "qsee_stor_write_sectors": [
+          "0x5b1f0",
+          "0x6",
+          "0x402"
+        ]
+      },
+      "actual": {
+        "qsee_stor_read_sectors": [
+          "0x5b1e8",
+          "0x6e",
+          "0x402"
+        ],
+        "qsee_stor_write_sectors": [
+          "0x5b1f0",
+          "0x6",
+          "0x402"
+        ]
+      }
+    },
+    {
+      "id": "ta.storage_import_stubs.mnemonic@0x1003c4",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "ta.storage_import_stubs.operands@0x1003c4",
+      "passed": true,
+      "expected": "x17, [x16, #0x1e8]",
+      "actual": "x17, [x16, #0x1e8]"
+    },
+    {
+      "id": "ta.storage_import_stubs.mnemonic@0x1003d4",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "ta.storage_import_stubs.operands@0x1003d4",
+      "passed": true,
+      "expected": "x17, [x16, #0x1f0]",
+      "actual": "x17, [x16, #0x1f0]"
+    },
+    {
+      "id": "ta.dispatch.entry_count",
+      "passed": true,
+      "expected": "0x59",
+      "actual": "0x59"
+    },
+    {
+      "id": "ta.dispatch.unique_commands",
+      "passed": true,
+      "expected": "0x56",
+      "actual": "0x56"
+    },
+    {
+      "id": "ta.dispatch.selected_commands",
+      "passed": true,
+      "expected": [
+        "0x202",
+        "0x203"
+      ],
+      "actual": [
+        "0x202",
+        "0x203"
+      ]
+    },
+    {
+      "id": "ta.dispatch.0x202",
+      "passed": true,
+      "expected": [
+        "0x5c720",
+        "0x100",
+        "0x1a8d4"
+      ],
+      "actual": [
+        "0x5c720",
+        "0x100",
+        "0x1a8d4"
+      ]
+    },
+    {
+      "id": "ta.dispatch.0x203",
+      "passed": true,
+      "expected": [
+        "0x5c730",
+        "0x100",
+        "0x1abe4"
+      ],
+      "actual": [
+        "0x5c730",
+        "0x100",
+        "0x1abe4"
+      ]
+    },
+    {
+      "id": "ta.dispatch.0x208_set_boot_state",
+      "passed": true,
+      "expected": [
+        "0x5c770",
+        "0x0",
+        "0xbbd0"
+      ],
+      "actual": [
+        "0x5c770",
+        "0x0",
+        "0xbbd0"
+      ]
+    },
+    {
+      "id": "ta.read_0x202.instruction_count",
+      "passed": true,
+      "expected": "0xc4",
+      "actual": "0xc4"
+    },
+    {
+      "id": "ta.read_0x202.decoded_field_immediates_absent",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "ta.write_0x203.instruction_count",
+      "passed": true,
+      "expected": "0xc4",
+      "actual": "0xc4"
+    },
+    {
+      "id": "ta.write_0x203.decoded_field_immediates_absent",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11a8f4",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11a8f4",
+      "passed": true,
+      "expected": "x1, #0xc",
+      "actual": "x1, #0xc"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11a90c",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11a90c",
+      "passed": true,
+      "expected": "x8, #0xc",
+      "actual": "x8, #0xc"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11a960",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11a960",
+      "passed": true,
+      "expected": "#0x11962c",
+      "actual": "#0x11962c"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11a970",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11a970",
+      "passed": true,
+      "expected": "#0x11d180",
+      "actual": "#0x11d180"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11a978",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11a978",
+      "passed": true,
+      "expected": "x19, #0x10",
+      "actual": "x19, #0x10"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11a980",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11a980",
+      "passed": true,
+      "expected": "x19, #0xc",
+      "actual": "x19, #0xc"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aa50",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aa50",
+      "passed": true,
+      "expected": "x19, #0x11aac8",
+      "actual": "x19, #0x11aac8"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aa70",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aa70",
+      "passed": true,
+      "expected": "#0x11d194",
+      "actual": "#0x11d194"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aa74",
+      "passed": true,
+      "expected": "lsl",
+      "actual": "lsl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aa74",
+      "passed": true,
+      "expected": "x21, x0, #4",
+      "actual": "x21, x0, #4"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aa78",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aa78",
+      "passed": true,
+      "expected": "#0x11d194",
+      "actual": "#0x11d194"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aa7c",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aa7c",
+      "passed": true,
+      "expected": "x21, x20",
+      "actual": "x21, x20"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aa80",
+      "passed": true,
+      "expected": "b.ls",
+      "actual": "b.ls"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aa80",
+      "passed": true,
+      "expected": "#0x11aaf8",
+      "actual": "#0x11aaf8"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aaf8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aaf8",
+      "passed": true,
+      "expected": "x0, x19",
+      "actual": "x0, x19"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aafc",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aafc",
+      "passed": true,
+      "expected": "w1, w21",
+      "actual": "w1, w21"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab00",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab00",
+      "passed": true,
+      "expected": "#0x119514",
+      "actual": "#0x119514"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab44",
+      "passed": true,
+      "expected": "and",
+      "actual": "and"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab44",
+      "passed": true,
+      "expected": "x2, x21, #0xfffffff0",
+      "actual": "x2, x21, #0xfffffff0"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab48",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab48",
+      "passed": true,
+      "expected": "x1, x19",
+      "actual": "x1, x19"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab4c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab4c",
+      "passed": true,
+      "expected": "#0x11d208",
+      "actual": "#0x11d208"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab50",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab50",
+      "passed": true,
+      "expected": "w0, #0x11ab88",
+      "actual": "w0, #0x11ab88"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab58",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab58",
+      "passed": true,
+      "expected": "w2, w0",
+      "actual": "w2, w0"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab5c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab5c",
+      "passed": true,
+      "expected": "w8, #0xf8",
+      "actual": "w8, #0xf8"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab60",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab60",
+      "passed": true,
+      "expected": "x9, x22",
+      "actual": "x9, x22"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab64",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab64",
+      "passed": true,
+      "expected": "w10, #0xff",
+      "actual": "w10, #0xff"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab70",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab70",
+      "passed": true,
+      "expected": "w8, [x9, #8]!",
+      "actual": "w8, [x9, #8]!"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab74",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab74",
+      "passed": true,
+      "expected": "w10, [x9, #3]",
+      "actual": "w10, [x9, #3]"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab78",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab78",
+      "passed": true,
+      "expected": "w10, [x9, #2]",
+      "actual": "w10, [x9, #2]"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab7c",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab7c",
+      "passed": true,
+      "expected": "w10, [x9, #1]",
+      "actual": "w10, [x9, #1]"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab84",
+      "passed": true,
+      "expected": "b",
+      "actual": "b"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab84",
+      "passed": true,
+      "expected": "#0x11ab9c",
+      "actual": "#0x11ab9c"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab9c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab9c",
+      "passed": true,
+      "expected": "x0, x19",
+      "actual": "x0, x19"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aba0",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aba0",
+      "passed": true,
+      "expected": "w1, w21",
+      "actual": "w1, w21"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aba4",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aba4",
+      "passed": true,
+      "expected": "#0x1195ac",
+      "actual": "#0x1195ac"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11aba8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11aba8",
+      "passed": true,
+      "expected": "w20, w0",
+      "actual": "w20, w0"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab8c",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab8c",
+      "passed": true,
+      "expected": "wzr, [x8, #8]!",
+      "actual": "wzr, [x8, #8]!"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab90",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab90",
+      "passed": true,
+      "expected": "wzr, [x8, #3]",
+      "actual": "wzr, [x8, #3]"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab94",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab94",
+      "passed": true,
+      "expected": "wzr, [x8, #2]",
+      "actual": "wzr, [x8, #2]"
+    },
+    {
+      "id": "ta.read_0x202.mnemonic@0x11ab98",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.read_0x202.operands@0x11ab98",
+      "passed": true,
+      "expected": "wzr, [x8, #1]",
+      "actual": "wzr, [x8, #1]"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ac04",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ac04",
+      "passed": true,
+      "expected": "x1, #0xc",
+      "actual": "x1, #0xc"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ac1c",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ac1c",
+      "passed": true,
+      "expected": "x8, #0xc",
+      "actual": "x8, #0xc"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ac70",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ac70",
+      "passed": true,
+      "expected": "#0x11962c",
+      "actual": "#0x11962c"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ac80",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ac80",
+      "passed": true,
+      "expected": "#0x11d180",
+      "actual": "#0x11d180"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ac88",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ac88",
+      "passed": true,
+      "expected": "x19, #0x10",
+      "actual": "x19, #0x10"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ac90",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ac90",
+      "passed": true,
+      "expected": "x19, #0xc",
+      "actual": "x19, #0xc"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ad60",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ad60",
+      "passed": true,
+      "expected": "x19, #0x11add8",
+      "actual": "x19, #0x11add8"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ad80",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ad80",
+      "passed": true,
+      "expected": "#0x11d194",
+      "actual": "#0x11d194"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ad84",
+      "passed": true,
+      "expected": "lsl",
+      "actual": "lsl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ad84",
+      "passed": true,
+      "expected": "x21, x0, #4",
+      "actual": "x21, x0, #4"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ad88",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ad88",
+      "passed": true,
+      "expected": "#0x11d194",
+      "actual": "#0x11d194"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ad8c",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ad8c",
+      "passed": true,
+      "expected": "x21, x20",
+      "actual": "x21, x20"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ad90",
+      "passed": true,
+      "expected": "b.ls",
+      "actual": "b.ls"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ad90",
+      "passed": true,
+      "expected": "#0x11ae08",
+      "actual": "#0x11ae08"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae08",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae08",
+      "passed": true,
+      "expected": "x0, x19",
+      "actual": "x0, x19"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae0c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae0c",
+      "passed": true,
+      "expected": "w1, w21",
+      "actual": "w1, w21"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae10",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae10",
+      "passed": true,
+      "expected": "#0x119514",
+      "actual": "#0x119514"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae54",
+      "passed": true,
+      "expected": "and",
+      "actual": "and"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae54",
+      "passed": true,
+      "expected": "x2, x21, #0xfffffff0",
+      "actual": "x2, x21, #0xfffffff0"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae58",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae58",
+      "passed": true,
+      "expected": "x1, x19",
+      "actual": "x1, x19"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae5c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae5c",
+      "passed": true,
+      "expected": "#0x11d2ac",
+      "actual": "#0x11d2ac"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae60",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae60",
+      "passed": true,
+      "expected": "w0, #0x11ae98",
+      "actual": "w0, #0x11ae98"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae68",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae68",
+      "passed": true,
+      "expected": "w2, w0",
+      "actual": "w2, w0"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae6c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae6c",
+      "passed": true,
+      "expected": "w8, #0xf8",
+      "actual": "w8, #0xf8"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae70",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae70",
+      "passed": true,
+      "expected": "x9, x22",
+      "actual": "x9, x22"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae74",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae74",
+      "passed": true,
+      "expected": "w10, #0xff",
+      "actual": "w10, #0xff"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae80",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae80",
+      "passed": true,
+      "expected": "w8, [x9, #8]!",
+      "actual": "w8, [x9, #8]!"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae84",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae84",
+      "passed": true,
+      "expected": "w10, [x9, #3]",
+      "actual": "w10, [x9, #3]"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae88",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae88",
+      "passed": true,
+      "expected": "w10, [x9, #2]",
+      "actual": "w10, [x9, #2]"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae8c",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae8c",
+      "passed": true,
+      "expected": "w10, [x9, #1]",
+      "actual": "w10, [x9, #1]"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae94",
+      "passed": true,
+      "expected": "b",
+      "actual": "b"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae94",
+      "passed": true,
+      "expected": "#0x11aeac",
+      "actual": "#0x11aeac"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11aeac",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11aeac",
+      "passed": true,
+      "expected": "x0, x19",
+      "actual": "x0, x19"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11aeb0",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11aeb0",
+      "passed": true,
+      "expected": "w1, w21",
+      "actual": "w1, w21"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11aeb4",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11aeb4",
+      "passed": true,
+      "expected": "#0x1195ac",
+      "actual": "#0x1195ac"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11aeb8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11aeb8",
+      "passed": true,
+      "expected": "w20, w0",
+      "actual": "w20, w0"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11ae9c",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11ae9c",
+      "passed": true,
+      "expected": "wzr, [x8, #8]!",
+      "actual": "wzr, [x8, #8]!"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11aea0",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11aea0",
+      "passed": true,
+      "expected": "wzr, [x8, #3]",
+      "actual": "wzr, [x8, #3]"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11aea4",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11aea4",
+      "passed": true,
+      "expected": "wzr, [x8, #2]",
+      "actual": "wzr, [x8, #2]"
+    },
+    {
+      "id": "ta.write_0x203.mnemonic@0x11aea8",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.write_0x203.operands@0x11aea8",
+      "passed": true,
+      "expected": "wzr, [x8, #1]",
+      "actual": "wzr, [x8, #1]"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1d0",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1d0",
+      "passed": true,
+      "expected": "#0x10b2f4",
+      "actual": "#0x10b2f4"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1d4",
+      "passed": true,
+      "expected": "and",
+      "actual": "and"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1d4",
+      "passed": true,
+      "expected": "w8, w20, #0xfffffffe",
+      "actual": "w8, w20, #0xfffffffe"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1d8",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1d8",
+      "passed": true,
+      "expected": "w8, #0x202",
+      "actual": "w8, #0x202"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1dc",
+      "passed": true,
+      "expected": "b.ne",
+      "actual": "b.ne"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1dc",
+      "passed": true,
+      "expected": "#0x10b258",
+      "actual": "#0x10b258"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1e0",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1e0",
+      "passed": true,
+      "expected": "x8, [x19, #8]",
+      "actual": "x8, [x19, #8]"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1e4",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1e4",
+      "passed": true,
+      "expected": "x8, #0xc",
+      "actual": "x8, #0xc"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1ec",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1ec",
+      "passed": true,
+      "expected": "x8, [x19]",
+      "actual": "x8, [x19]"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1f0",
+      "passed": true,
+      "expected": "lsr",
+      "actual": "lsr"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1f0",
+      "passed": true,
+      "expected": "w9, w0, #0x18",
+      "actual": "w9, w0, #0x18"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1f4",
+      "passed": true,
+      "expected": "lsr",
+      "actual": "lsr"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1f4",
+      "passed": true,
+      "expected": "w10, w0, #0x10",
+      "actual": "w10, w0, #0x10"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1f8",
+      "passed": true,
+      "expected": "lsr",
+      "actual": "lsr"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1f8",
+      "passed": true,
+      "expected": "w11, w0, #8",
+      "actual": "w11, w0, #8"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b1fc",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b1fc",
+      "passed": true,
+      "expected": "w0, [x8, #8]!",
+      "actual": "w0, [x8, #8]!"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b200",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b200",
+      "passed": true,
+      "expected": "w9, [x8, #3]",
+      "actual": "w9, [x8, #3]"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b204",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b204",
+      "passed": true,
+      "expected": "w10, [x8, #2]",
+      "actual": "w10, [x8, #2]"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.mnemonic@0x10b208",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.command_entry_response_overwrite.operands@0x10b208",
+      "passed": true,
+      "expected": "w11, [x8, #1]",
+      "actual": "w11, [x8, #1]"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.mnemonic@0x10bc18",
+      "passed": true,
+      "expected": "adrp",
+      "actual": "adrp"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.operands@0x10bc18",
+      "passed": true,
+      "expected": "x21, #0x15c000",
+      "actual": "x21, #0x15c000"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.mnemonic@0x10bc1c",
+      "passed": true,
+      "expected": "ldrb",
+      "actual": "ldrb"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.operands@0x10bc1c",
+      "passed": true,
+      "expected": "w8, [x21, #0xa58]",
+      "actual": "w8, [x21, #0xa58]"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.mnemonic@0x10bc54",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.operands@0x10bc54",
+      "passed": true,
+      "expected": "x20, #0x10",
+      "actual": "x20, #0x10"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.mnemonic@0x10bda0",
+      "passed": true,
+      "expected": "adrp",
+      "actual": "adrp"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.operands@0x10bda0",
+      "passed": true,
+      "expected": "x19, #0x15c000",
+      "actual": "x19, #0x15c000"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.mnemonic@0x10bda4",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.operands@0x10bda4",
+      "passed": true,
+      "expected": "x19, x19, #0xa7c",
+      "actual": "x19, x19, #0xa7c"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.mnemonic@0x10be34",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "ta.set_boot_state_ram_globals.operands@0x10be34",
+      "passed": true,
+      "expected": "w12, [x21, #0xa58]",
+      "actual": "w12, [x21, #0xa58]"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.mnemonic@0x10bf40",
+      "passed": true,
+      "expected": "adrp",
+      "actual": "adrp"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.operands@0x10bf40",
+      "passed": true,
+      "expected": "x8, #0x15c000",
+      "actual": "x8, #0x15c000"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.mnemonic@0x10bf44",
+      "passed": true,
+      "expected": "ldrb",
+      "actual": "ldrb"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.operands@0x10bf44",
+      "passed": true,
+      "expected": "w8, [x8, #0xa58]",
+      "actual": "w8, [x8, #0xa58]"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.mnemonic@0x10bf54",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.operands@0x10bf54",
+      "passed": true,
+      "expected": "x8, x8, #0xa7c",
+      "actual": "x8, x8, #0xa7c"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.mnemonic@0x10bf7c",
+      "passed": true,
+      "expected": "cset",
+      "actual": "cset"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.operands@0x10bf7c",
+      "passed": true,
+      "expected": "w2, eq",
+      "actual": "w2, eq"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.mnemonic@0x10bf80",
+      "passed": true,
+      "expected": "str",
+      "actual": "str"
+    },
+    {
+      "id": "ta.lock_getter_ram_globals.operands@0x10bf80",
+      "passed": true,
+      "expected": "w2, [x0]",
+      "actual": "w2, [x0]"
+    },
+    {
+      "id": "ta.set_boot_state_no_direct_device_state_or_sector_calls",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d198",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d198",
+      "passed": true,
+      "expected": "w0, #0x200",
+      "actual": "w0, #0x200"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d268",
+      "passed": true,
+      "expected": "lsr",
+      "actual": "lsr"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d268",
+      "passed": true,
+      "expected": "w1, w0, #9",
+      "actual": "w1, w0, #9"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d270",
+      "passed": true,
+      "expected": "lsr",
+      "actual": "lsr"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d270",
+      "passed": true,
+      "expected": "x2, x2, #9",
+      "actual": "x2, x2, #9"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d25c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d25c",
+      "passed": true,
+      "expected": "w0, wzr",
+      "actual": "w0, wzr"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d278",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d278",
+      "passed": true,
+      "expected": "#0x1003c0",
+      "actual": "#0x1003c0"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d29c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d29c",
+      "passed": true,
+      "expected": "w0, #-8",
+      "actual": "w0, #-8"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d2c0",
+      "passed": true,
+      "expected": "lsr",
+      "actual": "lsr"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d2c0",
+      "passed": true,
+      "expected": "w1, w0, #9",
+      "actual": "w1, w0, #9"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d2c8",
+      "passed": true,
+      "expected": "lsr",
+      "actual": "lsr"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d2c8",
+      "passed": true,
+      "expected": "x2, x2, #9",
+      "actual": "x2, x2, #9"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d2d0",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d2d0",
+      "passed": true,
+      "expected": "#0x1003d0",
+      "actual": "#0x1003d0"
+    },
+    {
+      "id": "ta.storage_primitives.mnemonic@0x11d2f4",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "ta.storage_primitives.operands@0x11d2f4",
+      "passed": true,
+      "expected": "w0, #-8",
+      "actual": "w0, #-8"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x16e0",
+      "passed": true,
+      "expected": "sxtb",
+      "actual": "sxtb"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x16e0",
+      "passed": true,
+      "expected": "w24, w8",
+      "actual": "w24, w8"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x16e8",
+      "passed": true,
+      "expected": "tbz",
+      "actual": "tbz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x16e8",
+      "passed": true,
+      "expected": "w24, #0x1f, #0x17a4",
+      "actual": "w24, #0x1f, #0x17a4"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1640",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1640",
+      "passed": true,
+      "expected": "x0, x22",
+      "actual": "x0, x22"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x17c0",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x17c0",
+      "passed": true,
+      "expected": "w0, #0x2000",
+      "actual": "w0, #0x2000"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x17d0",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x17d0",
+      "passed": true,
+      "expected": "w24, #0x2000",
+      "actual": "w24, #0x2000"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x17f4",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x17f4",
+      "passed": true,
+      "expected": "#0x67c8",
+      "actual": "#0x67c8"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x17fc",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x17fc",
+      "passed": true,
+      "expected": "x0, #0x1974",
+      "actual": "x0, #0x1974"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1808",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1808",
+      "passed": true,
+      "expected": "w8, #0x202",
+      "actual": "w8, #0x202"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1814",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1814",
+      "passed": true,
+      "expected": "w3, #0xc",
+      "actual": "w3, #0xc"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x181c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x181c",
+      "passed": true,
+      "expected": "w5, #0xc",
+      "actual": "w5, #0xc"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1824",
+      "passed": true,
+      "expected": "stp",
+      "actual": "stp"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1824",
+      "passed": true,
+      "expected": "w8, w19, [sp, #0x30]",
+      "actual": "w8, w19, [sp, #0x30]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1828",
+      "passed": true,
+      "expected": "str",
+      "actual": "str"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1828",
+      "passed": true,
+      "expected": "w24, [sp, #0x38]",
+      "actual": "w24, [sp, #0x38]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1830",
+      "passed": true,
+      "expected": "blr",
+      "actual": "blr"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1830",
+      "passed": true,
+      "expected": "x9",
+      "actual": "x9"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1838",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1838",
+      "passed": true,
+      "expected": "w8, [sp, #0x28]",
+      "actual": "w8, [sp, #0x28]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x183c",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x183c",
+      "passed": true,
+      "expected": "w8, #0x19b0",
+      "actual": "w8, #0x19b0"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1874",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1874",
+      "passed": true,
+      "expected": "w0, #0x2000",
+      "actual": "w0, #0x2000"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1884",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1884",
+      "passed": true,
+      "expected": "w22, #0x2000",
+      "actual": "w22, #0x2000"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x18a8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x18a8",
+      "passed": true,
+      "expected": "w9, #0x202",
+      "actual": "w9, #0x202"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x18c4",
+      "passed": true,
+      "expected": "stp",
+      "actual": "stp"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x18c4",
+      "passed": true,
+      "expected": "w9, w19, [sp, #0x30]",
+      "actual": "w9, w19, [sp, #0x30]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x18c8",
+      "passed": true,
+      "expected": "str",
+      "actual": "str"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x18c8",
+      "passed": true,
+      "expected": "w22, [sp, #0x38]",
+      "actual": "w22, [sp, #0x38]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x18d4",
+      "passed": true,
+      "expected": "blr",
+      "actual": "blr"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x18d4",
+      "passed": true,
+      "expected": "x10",
+      "actual": "x10"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x18dc",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x18dc",
+      "passed": true,
+      "expected": "w8, [sp, #0x28]",
+      "actual": "w8, [sp, #0x28]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x18e0",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x18e0",
+      "passed": true,
+      "expected": "w8, #0x1a14",
+      "actual": "w8, #0x1a14"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19b0",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19b0",
+      "passed": true,
+      "expected": "w3, w21",
+      "actual": "w3, w21"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19b4",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19b4",
+      "passed": true,
+      "expected": "x0, x19",
+      "actual": "x0, x19"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19b8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19b8",
+      "passed": true,
+      "expected": "w1, #0x2000",
+      "actual": "w1, #0x2000"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19bc",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19bc",
+      "passed": true,
+      "expected": "x2, x20",
+      "actual": "x2, x20"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19c0",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19c0",
+      "passed": true,
+      "expected": "w20, #0x2000",
+      "actual": "w20, #0x2000"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19c4",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19c4",
+      "passed": true,
+      "expected": "#0x4b90",
+      "actual": "#0x4b90"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19cc",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19cc",
+      "passed": true,
+      "expected": "w8, #0x203",
+      "actual": "w8, #0x203"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19d8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19d8",
+      "passed": true,
+      "expected": "x4, sp",
+      "actual": "x4, sp"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19dc",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19dc",
+      "passed": true,
+      "expected": "w3, #0xc",
+      "actual": "w3, #0xc"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19e0",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19e0",
+      "passed": true,
+      "expected": "w5, #0xc",
+      "actual": "w5, #0xc"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19e4",
+      "passed": true,
+      "expected": "stp",
+      "actual": "stp"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19e4",
+      "passed": true,
+      "expected": "w8, w19, [sp, #0x10]",
+      "actual": "w8, w19, [sp, #0x10]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19ec",
+      "passed": true,
+      "expected": "str",
+      "actual": "str"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19ec",
+      "passed": true,
+      "expected": "w20, [sp, #0x18]",
+      "actual": "w20, [sp, #0x18]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19f0",
+      "passed": true,
+      "expected": "blr",
+      "actual": "blr"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19f0",
+      "passed": true,
+      "expected": "x9",
+      "actual": "x9"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19f4",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19f4",
+      "passed": true,
+      "expected": "w3, [sp, #8]",
+      "actual": "w3, [sp, #8]"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x19fc",
+      "passed": true,
+      "expected": "cbnz",
+      "actual": "cbnz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x19fc",
+      "passed": true,
+      "expected": "x0, #0x1a04",
+      "actual": "x0, #0x1a04"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1a00",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1a00",
+      "passed": true,
+      "expected": "w3, #0x1a28",
+      "actual": "w3, #0x1a28"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1a20",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1a20",
+      "passed": true,
+      "expected": "w3, #0x2000",
+      "actual": "w3, #0x2000"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1a24",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1a24",
+      "passed": true,
+      "expected": "#0x4b90",
+      "actual": "#0x4b90"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1984",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1984",
+      "passed": true,
+      "expected": "x22, xzr",
+      "actual": "x22, xzr"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1988",
+      "passed": true,
+      "expected": "b",
+      "actual": "b"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1988",
+      "passed": true,
+      "expected": "#0x1a80",
+      "actual": "#0x1a80"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1a80",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1a80",
+      "passed": true,
+      "expected": "x19, #0x1a8c",
+      "actual": "x19, #0x1a8c"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1a8c",
+      "passed": true,
+      "expected": "cbnz",
+      "actual": "cbnz"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1a8c",
+      "passed": true,
+      "expected": "x22, #0x162c",
+      "actual": "x22, #0x162c"
+    },
+    {
+      "id": "provider.rw_device_state.mnemonic@0x1abc",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.rw_device_state.operands@0x1abc",
+      "passed": true,
+      "expected": "x22, xzr",
+      "actual": "x22, xzr"
+    },
+    {
+      "id": "provider.response_template.bytes",
+      "passed": true,
+      "expected": "ffffffff0000000000000000",
+      "actual": "ffffffff0000000000000000"
+    },
+    {
+      "id": "provider.response_template.u32",
+      "passed": true,
+      "expected": [
+        "0xffffffff",
+        "0x0",
+        "0x0"
+      ],
+      "actual": [
+        "0xffffffff",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "id": "provider.copy_bound.mnemonic@0x4b9c",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "provider.copy_bound.operands@0x4b9c",
+      "passed": true,
+      "expected": "x1, x3",
+      "actual": "x1, x3"
+    },
+    {
+      "id": "provider.copy_bound.mnemonic@0x4ba0",
+      "passed": true,
+      "expected": "csel",
+      "actual": "csel"
+    },
+    {
+      "id": "provider.copy_bound.operands@0x4ba0",
+      "passed": true,
+      "expected": "x19, x1, x3, lo",
+      "actual": "x19, x1, x3, lo"
+    },
+    {
+      "id": "provider.copy_bound.mnemonic@0x4ba8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.copy_bound.operands@0x4ba8",
+      "passed": true,
+      "expected": "x2, x19",
+      "actual": "x2, x19"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x38f8",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x38f8",
+      "passed": true,
+      "expected": "#0x3828",
+      "actual": "#0x3828"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x3908",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x3908",
+      "passed": true,
+      "expected": "w8, #0x8723",
+      "actual": "w8, #0x8723"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x390c",
+      "passed": true,
+      "expected": "tst",
+      "actual": "tst"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x390c",
+      "passed": true,
+      "expected": "w0, w8",
+      "actual": "w0, w8"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x3910",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x3910",
+      "passed": true,
+      "expected": "wzr, [x19]",
+      "actual": "wzr, [x19]"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x3928",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x3928",
+      "passed": true,
+      "expected": "x0, xzr",
+      "actual": "x0, xzr"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x3930",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x3930",
+      "passed": true,
+      "expected": "w0, #0x50",
+      "actual": "w0, #0x50"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x3938",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x3938",
+      "passed": true,
+      "expected": "w8, #1",
+      "actual": "w8, #1"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x393c",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x393c",
+      "passed": true,
+      "expected": "x0, xzr",
+      "actual": "x0, xzr"
+    },
+    {
+      "id": "provider.security_state_response_policy.mnemonic@0x3940",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "provider.security_state_response_policy.operands@0x3940",
+      "passed": true,
+      "expected": "w8, [x19]",
+      "actual": "w8, [x19]"
+    },
+    {
+      "id": "abl.direct_bl_callers@0x1e1b0",
+      "passed": true,
+      "expected": [
+        "0x4d20c"
+      ],
+      "actual": [
+        "0x4d20c"
+      ]
+    },
+    {
+      "id": "abl.direct_bl_callers@0x18970",
+      "passed": true,
+      "expected": [
+        "0x9d848"
+      ],
+      "actual": [
+        "0x9d848"
+      ]
+    },
+    {
+      "id": "abl.direct_bl_callers@0x1dc10",
+      "passed": true,
+      "expected": [
+        "0x9ed3c"
+      ],
+      "actual": [
+        "0x9ed3c"
+      ]
+    },
+    {
+      "id": "abl.direct_bl_callers@0x1df50",
+      "passed": true,
+      "expected": [
+        "0xa1bec"
+      ],
+      "actual": [
+        "0xa1bec"
+      ]
+    },
+    {
+      "id": "abl.direct_bl_callers@0x19070",
+      "passed": true,
+      "expected": [
+        "0x18dac",
+        "0x18e18"
+      ],
+      "actual": [
+        "0x18dac",
+        "0x18e18"
+      ]
+    },
+    {
+      "id": "abl.direct_bl_callers@0x191e0",
+      "passed": true,
+      "expected": [
+        "0x18dbc",
+        "0x18e3c"
+      ],
+      "actual": [
+        "0x18dbc",
+        "0x18e3c"
+      ]
+    },
+    {
+      "id": "abl.direct_bl_callers@0x18d30",
+      "passed": true,
+      "expected": [
+        "0x81fd0",
+        "0xe1368"
+      ],
+      "actual": [
+        "0x81fd0",
+        "0xe1368"
+      ]
+    },
+    {
+      "id": "abl.raw_u64_function_pointer_refs@0x1e1b0",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "abl.raw_u64_function_pointer_refs@0x18970",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "abl.raw_u64_function_pointer_refs@0x1dc10",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "abl.raw_u64_function_pointer_refs@0x1df50",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "abl.state_pointer_helper.mnemonic@0x1898c",
+      "passed": true,
+      "expected": "adrp",
+      "actual": "adrp"
+    },
+    {
+      "id": "abl.state_pointer_helper.operands@0x1898c",
+      "passed": true,
+      "expected": "x8, #0x2b3000",
+      "actual": "x8, #0x2b3000"
+    },
+    {
+      "id": "abl.state_pointer_helper.mnemonic@0x18990",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "abl.state_pointer_helper.operands@0x18990",
+      "passed": true,
+      "expected": "x8, x8, #0x130",
+      "actual": "x8, x8, #0x130"
+    },
+    {
+      "id": "abl.state_pointer_helper.mnemonic@0x18994",
+      "passed": true,
+      "expected": "str",
+      "actual": "str"
+    },
+    {
+      "id": "abl.state_pointer_helper.operands@0x18994",
+      "passed": true,
+      "expected": "x8, [x9]",
+      "actual": "x8, [x9]"
+    },
+    {
+      "id": "abl.only_state_pointer_consumer_fields",
+      "passed": true,
+      "expected": [
+        [
+          "0x9d858",
+          "0x10"
+        ],
+        [
+          "0x9d86c",
+          "0x50"
+        ]
+      ],
+      "actual": [
+        [
+          "0x9d858",
+          "0x10"
+        ],
+        [
+          "0x9d86c",
+          "0x50"
+        ]
+      ]
+    },
+    {
+      "id": "abl.unlock_accessors.mnemonic@0x18844",
+      "passed": true,
+      "expected": "adrp",
+      "actual": "adrp"
+    },
+    {
+      "id": "abl.unlock_accessors.operands@0x18844",
+      "passed": true,
+      "expected": "x8, #0x2b3000",
+      "actual": "x8, #0x2b3000"
+    },
+    {
+      "id": "abl.unlock_accessors.mnemonic@0x18848",
+      "passed": true,
+      "expected": "ldrb",
+      "actual": "ldrb"
+    },
+    {
+      "id": "abl.unlock_accessors.operands@0x18848",
+      "passed": true,
+      "expected": "w8, [x8, #0x13d]",
+      "actual": "w8, [x8, #0x13d]"
+    },
+    {
+      "id": "abl.unlock_accessors.mnemonic@0x18894",
+      "passed": true,
+      "expected": "adrp",
+      "actual": "adrp"
+    },
+    {
+      "id": "abl.unlock_accessors.operands@0x18894",
+      "passed": true,
+      "expected": "x8, #0x2b3000",
+      "actual": "x8, #0x2b3000"
+    },
+    {
+      "id": "abl.unlock_accessors.mnemonic@0x18898",
+      "passed": true,
+      "expected": "ldrb",
+      "actual": "ldrb"
+    },
+    {
+      "id": "abl.unlock_accessors.operands@0x18898",
+      "passed": true,
+      "expected": "w8, [x8, #0x13e]",
+      "actual": "w8, [x8, #0x13e]"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.mnemonic@0x18da8",
+      "passed": true,
+      "expected": "ldrb",
+      "actual": "ldrb"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.operands@0x18da8",
+      "passed": true,
+      "expected": "w0, [sp, #0x40]",
+      "actual": "w0, [sp, #0x40]"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.mnemonic@0x18dac",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.operands@0x18dac",
+      "passed": true,
+      "expected": "#0x19070",
+      "actual": "#0x19070"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.mnemonic@0x18db8",
+      "passed": true,
+      "expected": "ldrb",
+      "actual": "ldrb"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.operands@0x18db8",
+      "passed": true,
+      "expected": "w0, [sp, #0x40]",
+      "actual": "w0, [sp, #0x40]"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.mnemonic@0x18dbc",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.unlock_setter_dispatch.operands@0x18dbc",
+      "passed": true,
+      "expected": "#0x191e0",
+      "actual": "#0x191e0"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x190ac",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x190ac",
+      "passed": true,
+      "expected": "x1, x1, #0x130",
+      "actual": "x1, x1, #0x130"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x190b0",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x190b0",
+      "passed": true,
+      "expected": "w8, [x1, #0xd]",
+      "actual": "w8, [x1, #0xd]"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x190b4",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x190b4",
+      "passed": true,
+      "expected": "w0, #1",
+      "actual": "w0, #1"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x190b8",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x190b8",
+      "passed": true,
+      "expected": "w2, #0xec8",
+      "actual": "w2, #0xec8"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x190bc",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x190bc",
+      "passed": true,
+      "expected": "#0x12480",
+      "actual": "#0x12480"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x1921c",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x1921c",
+      "passed": true,
+      "expected": "x1, x1, #0x130",
+      "actual": "x1, x1, #0x130"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x19220",
+      "passed": true,
+      "expected": "strb",
+      "actual": "strb"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x19220",
+      "passed": true,
+      "expected": "w8, [x1, #0xe]",
+      "actual": "w8, [x1, #0xe]"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x19224",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x19224",
+      "passed": true,
+      "expected": "w0, #1",
+      "actual": "w0, #1"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x19228",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x19228",
+      "passed": true,
+      "expected": "w2, #0xec8",
+      "actual": "w2, #0xec8"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.mnemonic@0x1922c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.full_state_unlock_writes.operands@0x1922c",
+      "passed": true,
+      "expected": "#0x12480",
+      "actual": "#0x12480"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.mnemonic@0xa1df0",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.operands@0xa1df0",
+      "passed": true,
+      "expected": "#0x18830",
+      "actual": "#0x18830"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.mnemonic@0xa1df8",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.operands@0xa1df8",
+      "passed": true,
+      "expected": "w8, #1",
+      "actual": "w8, #1"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.mnemonic@0xa1dfc",
+      "passed": true,
+      "expected": "b.ne",
+      "actual": "b.ne"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.operands@0xa1dfc",
+      "passed": true,
+      "expected": "#0xa1e18",
+      "actual": "#0xa1e18"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.mnemonic@0xa1e18",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.operands@0xa1e18",
+      "passed": true,
+      "expected": "w0, wzr",
+      "actual": "w0, wzr"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.mnemonic@0xa1e1c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.fastboot_unlock_path.operands@0xa1e1c",
+      "passed": true,
+      "expected": "#0xac958",
+      "actual": "#0xac958"
+    },
+    {
+      "id": "abl.fastboot_unlock_value.mnemonic@0xac958",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.fastboot_unlock_value.operands@0xac958",
+      "passed": true,
+      "expected": "w1, #1",
+      "actual": "w1, #1"
+    },
+    {
+      "id": "abl.fastboot_unlock_dispatch.mnemonic@0xac95c",
+      "passed": true,
+      "expected": "b",
+      "actual": "b"
+    },
+    {
+      "id": "abl.fastboot_unlock_dispatch.operands@0xac95c",
+      "passed": true,
+      "expected": "#0x18d30",
+      "actual": "#0x18d30"
+    },
+    {
+      "id": "abl.fastboot_critical_unlock_path.mnemonic@0xa1f50",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.fastboot_critical_unlock_path.operands@0xa1f50",
+      "passed": true,
+      "expected": "#0x18880",
+      "actual": "#0x18880"
+    },
+    {
+      "id": "abl.fastboot_critical_unlock_path.mnemonic@0xa1f78",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.fastboot_critical_unlock_path.operands@0xa1f78",
+      "passed": true,
+      "expected": "w0, #1",
+      "actual": "w0, #1"
+    },
+    {
+      "id": "abl.fastboot_critical_unlock_path.mnemonic@0xa1f7c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.fastboot_critical_unlock_path.operands@0xa1f7c",
+      "passed": true,
+      "expected": "#0xac958",
+      "actual": "#0xac958"
+    },
+    {
+      "id": "abl.observed_unlock_worker.mnemonic@0xe1358",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.observed_unlock_worker.operands@0xe1358",
+      "passed": true,
+      "expected": "#0x2d090",
+      "actual": "#0x2d090"
+    },
+    {
+      "id": "abl.observed_unlock_worker.mnemonic@0xe135c",
+      "passed": true,
+      "expected": "cbz",
+      "actual": "cbz"
+    },
+    {
+      "id": "abl.observed_unlock_worker.operands@0xe135c",
+      "passed": true,
+      "expected": "w0, #0xe17a4",
+      "actual": "w0, #0xe17a4"
+    },
+    {
+      "id": "abl.observed_unlock_worker.mnemonic@0xe1360",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.observed_unlock_worker.operands@0xe1360",
+      "passed": true,
+      "expected": "w0, wzr",
+      "actual": "w0, wzr"
+    },
+    {
+      "id": "abl.observed_unlock_worker.mnemonic@0xe1364",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.observed_unlock_worker.operands@0xe1364",
+      "passed": true,
+      "expected": "w1, #1",
+      "actual": "w1, #1"
+    },
+    {
+      "id": "abl.observed_unlock_worker.mnemonic@0xe1368",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.observed_unlock_worker.operands@0xe1368",
+      "passed": true,
+      "expected": "#0x18d30",
+      "actual": "#0x18d30"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1dd14",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1dd14",
+      "passed": true,
+      "expected": "w8, [sp, #0x44]",
+      "actual": "w8, [sp, #0x44]"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1dd18",
+      "passed": true,
+      "expected": "subs",
+      "actual": "subs"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1dd18",
+      "passed": true,
+      "expected": "w8, w8, #0x801",
+      "actual": "w8, w8, #0x801"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1dd1c",
+      "passed": true,
+      "expected": "b.lo",
+      "actual": "b.lo"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1dd1c",
+      "passed": true,
+      "expected": "#0x1ddec",
+      "actual": "#0x1ddec"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1de10",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1de10",
+      "passed": true,
+      "expected": "x0, x9, #0x98",
+      "actual": "x0, x9, #0x98"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1de20",
+      "passed": true,
+      "expected": "str",
+      "actual": "str"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1de20",
+      "passed": true,
+      "expected": "w8, [x1, #0x94]",
+      "actual": "w8, [x1, #0x94]"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1de24",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1de24",
+      "passed": true,
+      "expected": "w0, #1",
+      "actual": "w0, #1"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1de28",
+      "passed": true,
+      "expected": "mov",
+      "actual": "mov"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1de28",
+      "passed": true,
+      "expected": "w2, #0xec8",
+      "actual": "w2, #0xec8"
+    },
+    {
+      "id": "abl.custom_key_setter.mnemonic@0x1de2c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.custom_key_setter.operands@0x1de2c",
+      "passed": true,
+      "expected": "#0x12480",
+      "actual": "#0x12480"
+    },
+    {
+      "id": "abl.custom_key_setter_unlock_setters_absent",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "abl.custom_key_getter.mnemonic@0x1e2ac",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "abl.custom_key_getter.operands@0x1e2ac",
+      "passed": true,
+      "expected": "x8, x8, #0x1c4",
+      "actual": "x8, x8, #0x1c4"
+    },
+    {
+      "id": "abl.custom_key_getter.mnemonic@0x1e2b0",
+      "passed": true,
+      "expected": "add",
+      "actual": "add"
+    },
+    {
+      "id": "abl.custom_key_getter.operands@0x1e2b0",
+      "passed": true,
+      "expected": "x9, x8, #4",
+      "actual": "x9, x8, #4"
+    },
+    {
+      "id": "abl.custom_key_getter.mnemonic@0x1e2b4",
+      "passed": true,
+      "expected": "str",
+      "actual": "str"
+    },
+    {
+      "id": "abl.custom_key_getter.operands@0x1e2b4",
+      "passed": true,
+      "expected": "x9, [x10]",
+      "actual": "x9, [x10]"
+    },
+    {
+      "id": "abl.custom_key_getter.mnemonic@0x1e2b8",
+      "passed": true,
+      "expected": "ldr",
+      "actual": "ldr"
+    },
+    {
+      "id": "abl.custom_key_getter.operands@0x1e2b8",
+      "passed": true,
+      "expected": "w8, [x8]",
+      "actual": "w8, [x8]"
+    },
+    {
+      "id": "abl.recovery_fingerprint.mnemonic@0x4d1e4",
+      "passed": true,
+      "expected": "cmp",
+      "actual": "cmp"
+    },
+    {
+      "id": "abl.recovery_fingerprint.operands@0x4d1e4",
+      "passed": true,
+      "expected": "w0, #2",
+      "actual": "w0, #2"
+    },
+    {
+      "id": "abl.recovery_fingerprint.mnemonic@0x4d20c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.recovery_fingerprint.operands@0x4d20c",
+      "passed": true,
+      "expected": "#0x1e1b0",
+      "actual": "#0x1e1b0"
+    },
+    {
+      "id": "abl.recovery_fingerprint.mnemonic@0x4d334",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.recovery_fingerprint.operands@0x4d334",
+      "passed": true,
+      "expected": "#0x87ecc",
+      "actual": "#0x87ecc"
+    },
+    {
+      "id": "abl.recovery_fingerprint.mnemonic@0x4d33c",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.recovery_fingerprint.operands@0x4d33c",
+      "passed": true,
+      "expected": "#0x87ff4",
+      "actual": "#0x87ff4"
+    },
+    {
+      "id": "abl.recovery_fingerprint.mnemonic@0x4d350",
+      "passed": true,
+      "expected": "bl",
+      "actual": "bl"
+    },
+    {
+      "id": "abl.recovery_fingerprint.operands@0x4d350",
+      "passed": true,
+      "expected": "#0x438c",
+      "actual": "#0x438c"
+    }
+  ]
+}

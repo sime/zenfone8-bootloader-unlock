@@ -1,0 +1,62 @@
+uefi_sha256=8ddc93ab162be155e4da5a0552d657e729acaae6f7d156c01912a9f02ce64c20
+guid_defined_section_file_offset=0x49010 size=0x144192
+decompressed_fv_sha256=d2a09ac0323e46d161e1a55b07f274d4422daa9b8f366607b4640f9faabaf1f2
+verifiedboot_pe_offset_in_decompressed_fv=0x8389c
+verifiedboot_pe_size=0xf000 sha256=916ef3141394e780007aebf850af6789ee6a6bbe43f17e2616d49fdb87e86a95
+section .text: rva=0x1000 virtual_size=0xc000 raw_offset=0x1000 raw_size=0xc000
+section .data: rva=0xd000 virtual_size=0x1000 raw_offset=0xd000 raw_size=0x1000
+section .reloc: rva=0xe000 virtual_size=0x1000 raw_offset=0xe000 raw_size=0x1000
+disassembly_rva=0x38cc..0x399f
+000038cc: 0000b052  mov      w0, #-0x80000000
+000038d0: 5e060094  bl       #0x5248
+000038d4: 00008012  mov      w0, #-1
+000038d8: fd7b48a9  ldp      x29, x30, [sp, #0x80]
+000038dc: ff430291  add      sp, sp, #0x90
+000038e0: c0035fd6  ret
+000038e4: fd7bbea9  stp      x29, x30, [sp, #-0x20]!
+000038e8: f30b00f9  str      x19, [sp, #0x10]
+000038ec: fd030091  mov      x29, sp
+000038f0: 000200b4  cbz      x0, #0x3930
+000038f4: f30300aa  mov      x19, x0
+000038f8: ccffff97  bl       #0x3828
+000038fc: 1f040031  cmn      w0, #1
+00003900: 80010054  b.eq     #0x3930
+00003904: e203002a  mov      w2, w0
+00003908: 68e49052  mov      w8, #0x8723
+0000390c: 1f00086a  tst      w0, w8
+00003910: 7f020039  strb     wzr, [x19]
+00003914: 20010054  b.eq     #0x3938
+00003918: 210000f0  adrp     x1, #0xa000
+0000391c: 0000b052  mov      w0, #-0x80000000
+00003920: 21342291  add      x1, x1, #0x88d
+00003924: 49060094  bl       #0x5248
+00003928: e0031faa  mov      x0, xzr
+0000392c: 06000014  b        #0x3944
+00003930: 000a8052  mov      w0, #0x50
+00003934: 04000014  b        #0x3944
+00003938: 28008052  mov      w8, #1
+0000393c: e0031faa  mov      x0, xzr
+00003940: 68020039  strb     w8, [x19]
+00003944: f30b40f9  ldr      x19, [sp, #0x10]
+00003948: fd7bc2a8  ldp      x29, x30, [sp], #0x20
+0000394c: c0035fd6  ret
+00003950: fd7bbea9  stp      x29, x30, [sp, #-0x20]!
+00003954: f30b00f9  str      x19, [sp, #0x10]
+00003958: fd030091  mov      x29, sp
+0000395c: 000200b4  cbz      x0, #0x399c
+00003960: f30300aa  mov      x19, x0
+00003964: b1ffff97  bl       #0x3828
+00003968: 1f040031  cmn      w0, #1
+0000396c: 80010054  b.eq     #0x399c
+00003970: e203002a  mov      w2, w0
+00003974: 68e09052  mov      w8, #0x8703
+00003978: 1f00086a  tst      w0, w8
+0000397c: 7f020039  strb     wzr, [x19]
+00003980: 20010054  b.eq     #0x39a4
+00003984: 210000f0  adrp     x1, #0xa000
+00003988: 0000b052  mov      w0, #-0x80000000
+0000398c: 21342291  add      x1, x1, #0x88d
+00003990: 2e060094  bl       #0x5248
+00003994: e0031faa  mov      x0, xzr
+00003998: 06000014  b        #0x39b0
+0000399c: 000a8052  mov      w0, #0x50

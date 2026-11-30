@@ -1,0 +1,45 @@
+sha256=c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b
+region=fastboot_unlock_critical rva=0xa1f24..0xa1fcf file_offset=0xa1f24..0xa1fcf
+000a1f24: ff8300d1  sub      sp, sp, #0x20
+000a1f28: fe0b00f9  str      x30, [sp, #0x10]
+000a1f2c: 47280094  bl       #0xac048
+000a1f30: 1f1c0072  tst      w0, #0xff
+000a1f34: e0000054  b.eq     #0xa1f50
+000a1f38: b6e3fd97  bl       #0x1ae10
+000a1f3c: 1f1c0072  tst      w0, #0xff
+000a1f40: 81000054  b.ne     #0xa1f50
+000a1f44: c7e3fd97  bl       #0x1ae60
+000a1f48: 1f1c0072  tst      w0, #0xff
+000a1f4c: 80030054  b.eq     #0xa1fbc
+000a1f50: 4cdafd97  bl       #0x18880
+000a1f54: 081c0012  and      w8, w0, #0xff
+000a1f58: 1f050071  cmp      w8, #1
+000a1f5c: e1000054  b.ne     #0xa1f78
+000a1f60: fa270094  bl       #0xabf48
+000a1f64: 41030054  b.ne     #0xa1fcc
+000a1f68: 000300b0  adrp     x0, #0x102000
+000a1f6c: 00682b91  add      x0, x0, #0xada
+000a1f70: fe0b40f9  ldr      x30, [sp, #0x10]
+000a1f74: 56280014  b        #0xac0cc
+000a1f78: 20008052  mov      w0, #1
+000a1f7c: 772a0094  bl       #0xac958
+000a1f80: 0d280094  bl       #0xabfb4
+000a1f84: a3e3fd97  bl       #0x1ae10
+000a1f88: 1f1c0072  tst      w0, #0xff
+000a1f8c: 80000054  b.eq     #0xa1f9c
+000a1f90: b4e3fd97  bl       #0x1ae60
+000a1f94: 1f1c0072  tst      w0, #0xff
+000a1f98: a0000054  b.eq     #0xa1fac
+000a1f9c: eb270094  bl       #0xabf48
+000a1fa0: 61010054  b.ne     #0xa1fcc
+000a1fa4: fe0b40f9  ldr      x30, [sp, #0x10]
+000a1fa8: dc280014  b        #0xac318
+000a1fac: e7270094  bl       #0xabf48
+000a1fb0: e1000054  b.ne     #0xa1fcc
+000a1fb4: fe0b40f9  ldr      x30, [sp, #0x10]
+000a1fb8: eb280014  b        #0xac364
+000a1fbc: e3270094  bl       #0xabf48
+000a1fc0: 61000054  b.ne     #0xa1fcc
+000a1fc4: 8b280094  bl       #0xac1f0
+000a1fc8: eaffff17  b        #0xa1f70
+000a1fcc: 747cfd97  bl       #0x119c

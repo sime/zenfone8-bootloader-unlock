@@ -1,0 +1,41 @@
+{
+  "source_url": "https://dlcdnets.asus.com/pub/ASUS/ZenFone/AI2302/UL-ASUS_AI2302-ASUS-33.0220.0220.52-1.1.4-2308-user.zip",
+  "payload_version": 2,
+  "payload_header_offset": 4284,
+  "head_range_inclusive": [
+    0,
+    8388607
+  ],
+  "head_actual_length": 8388608,
+  "manifest_size": 259913,
+  "manifest_signature_size": 267,
+  "manifest_sha256": "9d2ce9a1152690d46a0a1034ec25005728d52698d39a23ee55239ca119da7e29",
+  "payload_data_base": 264488,
+  "partition": "keymaster",
+  "image": "/Users/smales/Development/zenfone8/work/raw/zf10_52_keymaster.img",
+  "expected_size": 413696,
+  "actual_size": 413696,
+  "expected_sha256": "11273404d1eee4a9193674ebc79991318bc576e9950a5986887184cf4d4eccc7",
+  "actual_sha256": "11273404d1eee4a9193674ebc79991318bc576e9950a5986887184cf4d4eccc7",
+  "final_verified": true,
+  "operations": [
+    {
+      "index": 0,
+      "type": 8,
+      "data_offset": 35994332,
+      "absolute_offset": 36258820,
+      "http_range_inclusive": [
+        36258820,
+        36384815
+      ],
+      "data_length": 125996,
+      "data_sha256_expected": "ac63c1f323c57b2cfed7c532ff1549f2bc3d61c2723fda8e054ddf7b7baece54",
+      "data_sha256_actual": "ac63c1f323c57b2cfed7c532ff1549f2bc3d61c2723fda8e054ddf7b7baece54",
+      "data_sha256_verified": true,
+      "codec": "xz",
+      "decoded_length": 413696,
+      "decoded_sha256": "11273404d1eee4a9193674ebc79991318bc576e9950a5986887184cf4d4eccc7",
+      "output_offset": 0
+    }
+  ]
+}
