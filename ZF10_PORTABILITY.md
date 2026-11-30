@@ -1020,6 +1020,26 @@ target's read/write open; that is signed-OTA capability, not an unsigned
 pre-verification writer. Recovery-domain block-device permissions likewise do
 not create a host entry point or prove an `asuskey*`/`devinfo` mutation.
 
+**Recovery parser/FUSE host follow-up [F; original instructions with explicit mocks].**
+`work/sideload_host_analysis/REPORT.md` records 306 verifier and 37 FUSE/provider
+cases, with all 343 modeled oracles passing and independent byte-identical
+regeneration. Every verifier case returned failure under the always-rejecting
+crypto mocks; 39 reached RSA rejection and none established signature
+acceptance. Two injected hash-update failures were ignored by shipped
+`verify_file` and continued to that rejecting RSA boundary, which is a robustness
+observation rather than a demonstrated bypass. The FUSE library confines block
+size to `0x1000..0x400000`, learns and enforces repeated-block hashes, pads final
+blocks, and rejects tested EOF/disconnect cases without partial success replies.
+
+A separate arithmetic finding remains bounded: the 64-bit block quotient is
+narrowed to 32 bits before its limit check and digest allocation. Quotients
+`2^32` and `2^32+1` therefore reached the modeled post-count sentinel with digest
+vectors narrowed to zero and one entries respectively. This sentinel precedes FUSE opening and is not successful
+startup. Direct fixtures of the narrowed fields return zeroes beyond the stored
+count, but were not carried continuously through startup, verification, or
+installation. No accepted unsigned package, physical write, memory-corruption
+primitive, or unlock-state effect follows from these host observations.
+
 The trust-store filename `testkey.x509.pem` is not the public AOSP test key: its
 bytes identify an ASUS `CN=AI2302` RSA-2048 certificate (DER SHA-256
 `ed4a0871…`), distinct from the compared AOSP Android-13 certificate. That

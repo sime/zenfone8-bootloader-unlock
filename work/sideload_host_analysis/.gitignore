@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.o
+*.dSYM/
+*.out
+*.log
+# Reproducibility products contain no recovered firmware bytes.
+# verify_results.json, fuse_results.json, and disassembly.txt are intentionally retained.
