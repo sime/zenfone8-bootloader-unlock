@@ -106,7 +106,9 @@ security updates nominally through 2027.)*
 4. **Full RE of the ZF10 ABL auth path** — ✅ done (§5.5): find what the
    unlock gate actually verifies, byte-prove it.
 5. **Live-device validation** — the remaining gate for any on-device claim;
-   no ZF10 attached so far, and no candidate survives to validate (§5.6).
+   no ZF10 attached so far, and no RSA/token-verifier candidate survives to
+   validate (§5.6). Later surfaces and their separate runtime limits are in
+   §5.13.
 6. **DXE unpack + `SecRSAVerifySig` padding audit** — ✅ done (§5.7),
    decisive: padding is strict, so the e = 3 forgery avenue is closed.
 
@@ -115,8 +117,9 @@ security updates nominally through 2027.)*
 ## 4. Tooling added on this branch
 
 - `work/extract_abl.py` — generic `abl.elf`/`abl.img` → LZMA payload → PE
-  app carve + protocol-marker scan (ASCII **and** UTF-16LE). Reproduces
-  `work/abl_payload.bin` byte-for-byte from `raw/abl.elf`.
+  app carve + protocol-marker scan (ASCII **and** UTF-16LE). Historically
+  reproduced `work/abl_payload.bin` byte-for-byte from `raw/abl.elf`; those ZF8
+  paths are ignored, regenerable intermediates rather than retained evidence.
 - `work/annotate10.py` — ARM64 disassembly annotation for the ZF10 modules:
   adrp/add resolution to strings, `bl` target naming, restart-capable
   linear scan (capstone silently stops at undecodable words otherwise —
@@ -393,11 +396,15 @@ of no free ZF10 unlock.
   enforced) and memcmps the **entire buffer** against the recovered
   `s^e mod n`. Bleichenbacher-style e = 3 forgeries need a digest-only or
   padding-lenient comparison; there is none here.
-- **Net verdict [F/I]:** no local-unlock avenue survives in the A13 `.52`
-  bootloader. Unlocking a ZF10 requires a token signed by ASUS's
-  AsusUnlock private key (official app / repair channel).
-- Live-device validation remains the final gate for any on-device
-  conclusion (n=1 lessons) — but there is no candidate left to validate.
+- **Net verdict at this stage [F/I]:** no local RSA/token-verifier bypass
+  survives in the A13 `.52` bootloader. The ordinary unlock flow therefore
+  still requires a token signed by ASUS's AsusUnlock private key (official app
+  / repair channel). This cryptographic result did not by itself exhaust
+  unrelated parser, exceptional-flash, recovery, or post-boot surfaces; those
+  are audited separately in §5.13. No general local unlock has been
+  established.
+- Live-device validation remains the final gate for any future on-device
+  candidate (n=1 lessons); no ZF10 is attached for the follow-up audits.
 
 ### 5.7 DXE core (`uefi` partition): protocol providers and the `SecRSAVerifySig` padding audit
 
@@ -494,7 +501,7 @@ Locate sites as A14 `.65` (`0x46efc`/`0x4641c`; records `0x120738`/
 (`.52`, A14 `.65`, A15 `.65`, A15 `.109`), as fact, not inference.
 
 **Verdict: the AsusUnlock e = 3 key is not exploitable via
-`SecRSAVerifySig`. The last local-unlock avenue is closed.**
+`SecRSAVerifySig`. This RSA-verifier avenue is closed.**
 
 ### 5.8 The unlock-state store, the command map, and every state writer
 
@@ -682,11 +689,12 @@ warranted; this section is a firmware-only feasibility result.
 
 ### 5.11 Next steps
 
-The decisive question is answered (§5.6–§5.10): **all four pursued avenues**
+Within the original scope (§5.6–§5.10), **all four pursued avenues**
 (unlock-state store §5.8, sibling gates §5.8, downgrade surface §5.9, EDL
-§5.10) plus the DXE verifier audit (§5.7) are closed — there is no local
-weakness to weaponise. What remains is optional confirmation, not a path to
-unlock:
+§5.10) plus the DXE verifier audit (§5.7) are closed; none supplied a local
+weakness to weaponise. The later locked-device surface audit in §5.13 is a
+separate expansion of scope, not a repeat of those closed avenues. The
+original follow-up list is:
 
 1. **Ground-truth token** from an officially unlocked ZF10 — scoped in
    `ZF10_GROUNDTRUTH_RUNBOOK.md` (dump list, ISN acquisition, outcome
@@ -792,8 +800,144 @@ up to 245 bytes into a 64-byte stack slot (`sp+0x50`; canary `sp+0x98`, saved
 `x30` `sp+0xa0`). Reaching that `memcpy` needs a validly padded token (ASUS's
 private key, or a ~2⁻⁷⁰ random hit), and the canary check catches it.
 
-**Net (2026-11-30):** no weak key, no weak verifier, no remaining unaudited
-gate. The conclusion of §5.6 stands with every gate now at **[F]**.
+**Net (2026-11-30):** no weak key, no weak verifier, and no remaining
+unaudited RSA/token-verifier gate in that flow. The ordinary-token conclusion
+of §5.6 stands with every such gate now at **[F]**; unrelated attack surfaces
+remain separately bounded by §5.13.
+
+### 5.13 Locked-device ABL, recovery, and post-boot surface audits
+
+The follow-up work deliberately stopped treating parser reachability or an
+Android command-line effect as an unlock. Each surface was traced separately
+to its authorization and persistent-write boundary. Unless stated otherwise,
+the primary target remains the `.52` PE with SHA-256 `c6367be5…`; no ZF10 was
+attached and no device command was run.
+
+**Locked ABL parsing [F].** `work/FASTBOOT_PREAUTH_SURFACE.md` establishes
+that `download:` parses its numeric length before lock logic, while `boot`
+checks the cached unlock byte before reading an attacker-supplied boot header.
+Sixteen recognized firmware names reach helper `0x9b904` with the original
+download pointer and length before the ordinary secure/no-authorization flash
+rejection. `work/FIRMWARE_PRECHECK_HARNESS.md` decodes all 133 instructions of
+that helper and models its exact boundaries: it has a length-blind 16-byte
+prologue copy and five selector families with unchecked 32-bit derived read
+offsets. The host ASan/UBSan model passed 169/169 predicted cases (108 expected
+invalid-read detections), and an independent arithmetic oracle matched
+102,405/102,405 boundary combinations. There are no attacker-indexed stores in
+the helper, and its boolean result does not override the later authorization
+checks. **Result: pre-authorization invalid reads and potential DoS, not a
+write, flash-write, or unlock primitive.** Host sanitizer faults are not
+claimed as observed target crashes.
+
+**Exceptional `flash:` paths [F; physical-media/TA outcomes open].**
+`work/ABL_SPECIAL_FLASH_PATHS.md` corrects any assumption that `0x9f0d4` is a
+universal locked-name rejection. Names for which `0xaa914(name)==0` branch
+around it. In the fresh/default locked configuration, `boot`, `asuskey`, direct
+`devinfo`, and exact `partition` reach later raw/GPT routes, while `userdata`
+is rejected before its special erase branch. Direct `frp` has an independent
+locked-state rejection; `sig` requires a distinct RSA-2048 signature over the
+formatted SSN before its 4 KiB FRP-overwrite attempt; and `signature` is not an
+alias for that path. `asuskey2` has only a proven 64-byte RAM copy, while
+`asuskey`/`asuskey3` fall into generic handling.
+
+The generic raw backend is now resolved: ABL `0x13290`/`0x129b0` reaches
+BlockIo `WriteBlocks`, and the same-target UFSDxe provider checks alignment,
+LBA bounds, and media ID before constructing synchronous SCSI WRITE(10)
+commands and propagating submission/device errors. No additional ABL
+secure/unlock, authorization-A/B, or software write-protect gate was found in
+that reviewed chain. This establishes provider-visible write requests, not
+independently verified physical-media persistence. Fused device-state I/O via
+`0x12480` resolves through VerifiedBootDxe to keymaster-TA commands
+`0x202`/`0x203`, but the absent TA handler leaves field-level acceptance and
+authoritative persistence unknown. Direct `flash:devinfo` is raw partition I/O,
+not a write to the VerifiedBoot state mirror or a demonstrated `+0xd`/`+0xe`
+transition. Custom-key and post-metadata whole-state requests likewise do not
+directly set the unlock/authorization fields. None of the reviewed paths calls
+the two normal unlock setters, so these stronger write-attempt results still
+do not establish a general local unlock.
+
+**Android-stage command-line paths [F, with runtime limits].**
+`work/PERMISSIVE_RESET_AUDIT.md` instruction-verifies `oem set-permissive` →
+cold-reset reason `0x0c` → ` androidboot.selinux=permissive selinux=0` in both
+`.52` and `.109`, with no per-handler or reset-case unlock check. The fragment
+is included in the later Android command line, but the path writes neither
+unlock state nor a flash partition. `work/PERMISSIVE_POSTBOOT_AUDIT.md` then
+shows that the shipped `.52` second-stage `init` calls
+`security_setenforce(1)` unless enforcement is already enabled; matching AOSP
+makes failure fatal. Thus the inspected successful normal-boot path does not
+retain the requested permissive state. Production ADB still drops to UID/GID
+2000, and hypothetical permissive mode would not bypass Unix ownership or
+Binder package/signature checks. The HW-fence `init=/sh` proposal also fails:
+the accessible initial `/init` runs first and `/sh` is absent.
+
+`work/HW_FENCE_AUDIT.md` independently finds unrestricted argument
+concatenation into nonvolatile `HwFenceConfiguration`. Its consumer has a
+32-byte buffer. Values through 31 stored bytes permit clean short-token
+injection; HT + `selinux=0` is preserved by the ABL dispatcher/writer and is a
+separate Linux token. The exactly-32-byte `0 selinux=0` case stops at a
+verified adjacent NUL on the audited fresh-boot path after a one-byte
+over-read. Neither spelling establishes the intended SELinux effect on `.52`:
+its embedded kernel configuration has
+`# CONFIG_SECURITY_SELINUX_BOOTPARAM is not set`, so the standard `selinux=`
+handler is compiled out, and the longer `enforcing=0` spelling does not fit.
+This is a bounded persistent-command-line weakness (upstream fix mapped to
+CVE-2026-24089), not an ABL unlock or AVB bypass. The post-boot audit identifies
+real but limited alternatives such as `rodata=0` and `nokaslr`; neither supplies
+a write or privilege primitive by itself.
+
+The post-boot audit also traces a shipped signed-caller DMClient → `/ADF` →
+root `writekey` design that can replace exactly 256 bytes at `asuskey`. Stock
+shell cannot satisfy the Binder allowlist/signature check or `/ADF` Unix
+ownership gate. More importantly, arbitrary replacement bytes do not pass the
+independent strict RD/xts or ordinary AsusUnlock RSA verifiers and do not write
+the TA-backed device state. Final `/proc/cmdline`, measured runtime enforcement,
+and retail command delivery remain unobserved because no ZF10 is attached.
+
+**Recovery/fastbootd [F; conditional state writes].** The hash-verified `.52`
+recovery analyses are in `work/RECOVERY_FASTBOOTD_SURFACE.md` and
+`work/RECOVERY_SIDELOAD_AUDIT.md`. Ordinary fastbootd download, flash, erase,
+slot, logical-partition, and update-super mutations fail closed unless
+`ro.boot.verifiedbootstate` is exactly `orange`. The USB dispatcher has no
+host-authentication layer, so handler and downstream-state checks are the
+security boundary. That ordinary-command result is not a universal locked-write
+denial: with metadata and an existing GSI status file, `gsi wipe`/`gsi disable`
+conditionally write only `wipe`/`disabled` to that file; snapshot cancel from
+boot-HAL states 2/3 conditionally rewrites the 64-byte Virtual A/B record at
+`misc` offset `0x8000`; and merge from an existing state 3 reaches partition
+mapping, snapuserd merge initiation, snapshot/update metadata writes,
+acknowledgement, and state-dependent cleanup. Exact `oem postwipedata userdata` is
+explicitly rejected, while the real post-wipe callback follows a successful
+unlocked `erase userdata`. None of these reviewed GSI, snapshot, or OEM paths
+writes `asuskey*`, `devinfo`, an active slot, or ABL-consumed unlock state.
+
+Normal recovery ADB requires authentication; sideload transport deliberately
+does not, but whole-file OTA signature verification precedes metadata processing
+and updater execution. Active rescue mode separately exposes a fixed-target
+`rescue-wipe:userdata` operation without ADB host-key authorization: it can
+conditionally rewrite merge state and request erasure of `/data` plus present
+`/cache` and `/metadata`, but does not accept an arbitrary partition or write
+ASUS unlock state. For signed A/B updates, mandatory payload-metadata
+verification precedes manifest parsing, partition enumeration, and the resolved
+target's read/write open; that is signed-OTA capability, not an unsigned
+pre-verification writer. Recovery-domain block-device permissions likewise do
+not create a host entry point or prove an `asuskey*`/`devinfo` mutation.
+
+The trust-store filename `testkey.x509.pem` is not the public AOSP test key: its
+bytes identify an ASUS `CN=AI2302` RSA-2048 certificate (DER SHA-256
+`ed4a0871…`), distinct from the compared AOSP Android-13 certificate. That
+rules out the generic public-testkey signing shortcut for this entry, not every
+possible private-key compromise. No direct fastbootd `asuskey*`/`devinfo`
+unlock writer or ASUS OEM-unlock implementation was found.
+
+**Current chain verdict.** These audits add confirmed secondary weaknesses and
+provider-visible locked-state write requests, but no exceptional path was shown
+to commit a mutable location consumed as ZF10 unlock state. Even the resolved
+raw-media routes and any future post-boot raw-write primitive need a separate
+consumer proof: on fused ZF10 units the authoritative device state is TA-backed
+(§5.8), and both ASUS token stores still require their strict RSA verifiers
+(§5.5/§5.12). Raw bytes, permissive Android, or a parser crash alone do not
+bridge that gap. No general local unlock has been established; unresolved
+physical-media or TA behavior is not treated as either success or failure.
 
 ---
 

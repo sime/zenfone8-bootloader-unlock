@@ -1,0 +1,219 @@
+Offline SELinux process/service query evidence
+policy: /Users/smales/Development/zenfone8/work/recovery_analysis/root/sepolicy
+
+## adbd type transitions
+command: sesearch --type_transition -s adbd
+exit=0
+type_transition adbd crash_dump_exec:process crash_dump;
+type_transition adbd shell_exec:process shell;
+
+## adbd process rules
+command: sesearch --allow -s adbd -c process
+exit=0
+allow adbd adbd:process { fork getattr getcap getpgid getsched getsession setcap setpgid setrlimit setsched sigchld sigkill signal signull sigstop };
+allow adbd perfetto:process signal;
+allow adbd shell:process { dyntransition noatsecure rlimitinh siginh signal transition };
+allow domain crash_dump:process { rlimitinh sigchld siginh transition };
+allow domain init:process sigchld;
+
+## adbd file execute rules
+command: sesearch --allow -s adbd -c file -p execute,entrypoint,execute_no_trans
+exit=0
+allow adbd adbd_exec:file { entrypoint execute getattr map open read };
+allow adbd rootfs:file { entrypoint execute getattr map open read };
+allow adbd same_process_hal_file:file { execute getattr map open read };
+allow adbd shell_exec:file { execute getattr map open read };
+allow adbd system_file:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow adbd vendor_file:file { execute getattr map open read };
+allow coredomain system_file:file { execute getattr map open read };
+allow domain crash_dump_exec:file { execute getattr map open read };
+allow domain system_file:file { execute getattr map open read };
+allow domain system_lib_file:file { execute getattr map open read };
+allow domain system_linker_exec:file { execute getattr map open read };
+allow domain vendor_file_type:file { execute getattr map open read };
+allow domain vndk_sp_file:file { execute getattr map open read };
+
+## shell process rules
+command: sesearch --allow -s shell -c process
+exit=0
+allow appdomain adbd:process sigchld;
+allow appdomain shell:process sigchld;
+allow appdomain zygote:process sigchld;
+allow domain crash_dump:process { rlimitinh sigchld siginh transition };
+allow domain init:process sigchld;
+allow shell adbd:process sigchld;
+allow shell batinfo:process { rlimitinh siginh transition };
+allow shell domain:process getattr;
+allow shell incident:process { rlimitinh siginh transition };
+allow shell install_key_server:process { rlimitinh siginh transition };
+allow shell iris_config:process { rlimitinh siginh transition };
+allow shell perfetto:process { rlimitinh siginh signal transition };
+allow shell runas:process { rlimitinh siginh transition };
+allow shell savelogmtp:process { rlimitinh siginh transition };
+allow shell shell:process { execmem fork getattr getcap getpgid getsched getsession ptrace setcap setpgid setrlimit setsched sigchld sigkill signal signull sigstop };
+allow shell simpleperf_app_runner:process { rlimitinh siginh transition };
+allow shell stats:process { rlimitinh siginh transition };
+allow shell vendor_diag:process { rlimitinh siginh transition };
+allow shell vendor_shell:process { rlimitinh siginh transition };
+
+## shell file write rules to block and device nodes
+command: sesearch --allow -s shell -c blk_file,chr_file -p write,append,ioctl
+exit=0
+allow appdomain console_device:chr_file { read write };
+allow appdomain devpts:chr_file { getattr ioctl read write };
+allow appdomain vendor_npu_device:chr_file { getattr ioctl lock map open read watch watch_reads };
+allow appdomain vendor_qdsp_device:chr_file { ioctl read };
+allow domain ashmem_device:chr_file { append getattr ioctl lock map read write };
+allow domain ashmem_libcutils_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow domain null_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow domain owntty_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow domain pmsg_device:chr_file { append lock map open write };
+allow domain ptmx_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow domain random_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow domain zero_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell binder_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell console_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell devpts:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell dmabuf_system_heap_device:chr_file { getattr ioctl lock map open read watch watch_reads };
+allow shell dmabuf_system_secure_heap_device:chr_file { getattr ioctl lock map open read watch watch_reads };
+allow shell gpu_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell hwbinder_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell input_device:chr_file { getattr ioctl lock map open read watch watch_reads };
+allow shell ion_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell tty_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell tun_device:chr_file { append getattr ioctl read write };
+allow shell uhid_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell usb_device:chr_file { getattr ioctl read write };
+allow shell usbaccessory_device:chr_file { getattr read write };
+
+## recovery type transitions (repeat of authoritative query)
+command: sesearch --type_transition -s recovery
+exit=0
+type_transition recovery crash_dump_exec:process crash_dump;
+type_transition recovery postinstall_exec:process postinstall;
+type_transition recovery postinstall_file:process postinstall;
+
+## adbd type transitions (repeat of authoritative query)
+command: sesearch --type_transition -s adbd
+exit=0
+type_transition adbd crash_dump_exec:process crash_dump;
+type_transition adbd shell_exec:process shell;
+
+## shell type transitions
+command: sesearch --type_transition -s shell
+exit=0
+type_transition shell batinfo_exec:process batinfo;
+type_transition shell crash_dump_exec:process crash_dump;
+type_transition shell incident_exec:process incident;
+type_transition shell install_key_server_exec:process install_key_server;
+type_transition shell iris_config_exec:process iris_config;
+type_transition shell perfetto_exec:process perfetto;
+type_transition shell runas_exec:process runas;
+type_transition shell savelogmtp_exec:process savelogmtp;
+type_transition shell shell:anon_inode shell_userfaultfd [userfaultfd];
+type_transition shell simpleperf_app_runner_exec:process simpleperf_app_runner;
+type_transition shell stats_exec:process stats;
+type_transition shell tmpfs:file appdomain_tmpfs;
+type_transition shell vendor_diag_exec:process vendor_diag;
+type_transition shell vendor_shell_exec:process vendor_shell;
+
+## shell file execute rules
+command: sesearch --allow -s shell -c file -p execute,entrypoint,execute_no_trans
+exit=0
+allow appdomain apex_art_data_file:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow appdomain apk_data_file:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow appdomain dalvikcache_data_file:file { execute getattr ioctl lock map open read watch watch_reads };
+allow appdomain logcat_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow appdomain oemfs:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow appdomain same_process_hal_file:file { execute getattr map open read };
+allow appdomain system_file:file { execute execute_no_trans getattr map open read };
+allow appdomain vendor_public_framework_file:file { execute getattr map open read };
+allow appdomain vendor_public_lib_file:file { execute getattr map open read };
+allow appdomain zygote_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow coredomain system_file:file { execute getattr map open read };
+allow domain crash_dump_exec:file { execute getattr map open read };
+allow domain system_file:file { execute getattr map open read };
+allow domain system_lib_file:file { execute getattr map open read };
+allow domain system_linker_exec:file { execute getattr map open read };
+allow domain vendor_file_type:file { execute getattr map open read };
+allow domain vndk_sp_file:file { execute getattr map open read };
+allow shell appdomain_tmpfs:file { execute getattr map read write };
+allow shell atrace_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell batinfo_exec:file { execute getattr map open read };
+allow shell dex2oat_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell incident_exec:file { execute getattr map open read };
+allow shell install_key_server_exec:file { execute getattr map open read };
+allow shell iris_config_exec:file { execute getattr map open read };
+allow shell logcat_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell perfetto_exec:file { execute getattr map open read };
+allow shell rootfs:file { entrypoint execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell rs_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell runas_exec:file { execute getattr map open read };
+allow shell savelogmtp_exec:file { execute getattr map open read };
+allow shell shell_data_file:file { append create execute execute_no_trans getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow shell shell_exec:file { entrypoint execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell shell_test_data_file:file { append create execute execute_no_trans getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow shell simpleperf_app_runner_exec:file { execute getattr map open read };
+allow shell simpleperf_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell stats_exec:file { execute getattr map open read };
+allow shell system_file:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell system_linker_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell toolbox_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell tzdatacheck_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell vendor_app_file:file { execute getattr ioctl lock map open read watch watch_reads };
+allow shell vendor_diag_exec:file { execute getattr map open read };
+allow shell vendor_file:file { execute execute_no_trans getattr map open read };
+allow shell vendor_shell_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow shell zygote_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow vendor_hal_dspmanager vendor_file:file { execute getattr map open read };
+
+## writekey type transitions as source
+command: sesearch --type_transition -s writekey
+exit=0
+type_transition writekey crash_dump_exec:process crash_dump;
+type_transition writekey netutils_wrapper_exec:process netutils_wrapper;
+
+## writekey entrypoint rules
+command: sesearch --allow -t writekey_exec -c file -p entrypoint
+exit=0
+allow writekey writekey_exec:file { entrypoint execute getattr map open read };
+
+## automatic type transitions with target type exactly writekey (does not query writekey_exec)
+command: sesearch --type_transition -t writekey
+exit=0
+
+## all process rules targeting writekey
+command: sesearch --allow -t writekey -c process
+exit=0
+allow crash_dump domain:process { getattr sigchld };
+allow crash_dump writekey:process { ptrace sigchld sigkill signal sigstop };
+allow dumpstate domain:process getattr;
+allow incidentd domain:process getattr;
+allow init domain:process { getpgid sigkill signal };
+allow init writekey:process { rlimitinh siginh transition };
+allow llkd domain:process sigkill;
+allow lmkd domain:process { setsched sigkill };
+allow netutils_wrapper writekey:process sigchld;
+allow shell domain:process getattr;
+allow vold domain:process { sigkill signal };
+allow writekey writekey:process { fork getattr getcap getpgid getsched getsession setcap setpgid setrlimit setsched sigchld sigkill signal signull sigstop };
+
+## process transition permissions targeting writekey
+command: sesearch --allow -t writekey -c process -p transition,dyntransition
+exit=0
+allow init writekey:process { rlimitinh siginh transition };
+
+## all file type transitions targeting writekey_exec
+command: sesearch --type_transition -t writekey_exec
+exit=0
+type_transition init writekey_exec:process writekey;
+
+## minadbd entrypoint rules
+command: sesearch --allow -t minadbd_exec -c file -p entrypoint
+exit=1
+minadbd_exec is not a valid type attribute
+
+## update_engine_sideload-related entrypoint rules
+command: sesearch --allow -t update_engine_exec -c file -p entrypoint
+exit=0
+allow update_engine update_engine_exec:file { entrypoint execute execute_no_trans getattr ioctl lock map open read watch watch_reads };

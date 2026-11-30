@@ -1,0 +1,498 @@
+
+work/permissive_postboot_analysis/producer_analysis/unlock_libs/system/fake-libs64/libunlock.asus.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000001000 <.text>:
+    1000: d503245f     	bti	c
+    1004: b0000000     	adrp	x0, 0x2000
+    1008: 91000000     	add	x0, x0, #0x0
+    100c: 14000195     	b	0x1660 <__cxa_finalize@plt>
+    1010: d503245f     	bti	c
+    1014: d65f03c0     	ret
+    1018: d503245f     	bti	c
+    101c: 17fffffd     	b	0x1010 <.text+0x10>
+
+0000000000001020 <JNI_OnLoad>:
+    1020: d503233f     	paciasp
+    1024: d10103ff     	sub	sp, sp, #0x40
+    1028: a9017bfd     	stp	x29, x30, [sp, #0x10]
+    102c: 910043fd     	add	x29, sp, #0x10
+    1030: f90013f5     	str	x21, [sp, #0x20]
+    1034: a9034ff4     	stp	x20, x19, [sp, #0x30]
+    1038: d53bd055     	mrs	x21, TPIDR_EL0
+    103c: f0ffffe1     	adrp	x1, 0x0
+    1040: f0ffffe2     	adrp	x2, 0x0
+    1044: aa0003f4     	mov	x20, x0
+    1048: f94016a8     	ldr	x8, [x21, #0x28]
+    104c: 91230421     	add	x1, x1, #0x8c1
+    1050: 91205042     	add	x2, x2, #0x814
+    1054: 528000c0     	mov	w0, #0x6                // =6
+    1058: 52800093     	mov	w19, #0x4               // =4
+    105c: 72a00033     	movk	w19, #0x1, lsl #16
+    1060: f90007e8     	str	x8, [sp, #0x8]
+    1064: f90003ff     	str	xzr, [sp]
+    1068: 94000184     	bl	0x1678 <__android_log_print@plt>
+    106c: f9400288     	ldr	x8, [x20]
+    1070: 52800082     	mov	w2, #0x4                // =4
+    1074: 910003e1     	mov	x1, sp
+    1078: aa1403e0     	mov	x0, x20
+    107c: 72a00022     	movk	w2, #0x1, lsl #16
+    1080: f9401908     	ldr	x8, [x8, #0x30]
+    1084: d63f0100     	blr	x8
+    1088: 340000a0     	cbz	w0, 0x109c <JNI_OnLoad+0x7c>
+    108c: f0ffffe2     	adrp	x2, 0x0
+    1090: 12800013     	mov	w19, #-0x1              // =-1
+    1094: 9125d842     	add	x2, x2, #0x976
+    1098: 14000023     	b	0x1124 <JNI_OnLoad+0x104>
+    109c: f94003f4     	ldr	x20, [sp]
+    10a0: f0ffffe1     	adrp	x1, 0x0
+    10a4: 91216021     	add	x1, x1, #0x858
+    10a8: f9400288     	ldr	x8, [x20]
+    10ac: aa1403e0     	mov	x0, x20
+    10b0: f9401908     	ldr	x8, [x8, #0x30]
+    10b4: d63f0100     	blr	x8
+    10b8: b40001a0     	cbz	x0, 0x10ec <JNI_OnLoad+0xcc>
+    10bc: f9400288     	ldr	x8, [x20]
+    10c0: d0000002     	adrp	x2, 0x3000
+    10c4: aa0003e1     	mov	x1, x0
+    10c8: 9108c042     	add	x2, x2, #0x230
+    10cc: aa1403e0     	mov	x0, x20
+    10d0: 528000a3     	mov	w3, #0x5                // =5
+    10d4: f9435d08     	ldr	x8, [x8, #0x6b8]
+    10d8: d63f0100     	blr	x8
+    10dc: 37f800e0     	tbnz	w0, #0x1f, 0x10f8 <JNI_OnLoad+0xd8>
+    10e0: f0ffffe2     	adrp	x2, 0x0
+    10e4: 91210042     	add	x2, x2, #0x840
+    10e8: 1400000f     	b	0x1124 <JNI_OnLoad+0x104>
+    10ec: f0ffffe2     	adrp	x2, 0x0
+    10f0: 911c7042     	add	x2, x2, #0x71c
+    10f4: 14000003     	b	0x1100 <JNI_OnLoad+0xe0>
+    10f8: f0ffffe2     	adrp	x2, 0x0
+    10fc: 911bb042     	add	x2, x2, #0x6ec
+    1100: f0ffffe1     	adrp	x1, 0x0
+    1104: f0ffffe3     	adrp	x3, 0x0
+    1108: 91230421     	add	x1, x1, #0x8c1
+    110c: 91216063     	add	x3, x3, #0x858
+    1110: 528000c0     	mov	w0, #0x6                // =6
+    1114: 94000159     	bl	0x1678 <__android_log_print@plt>
+    1118: f0ffffe2     	adrp	x2, 0x0
+    111c: 12800013     	mov	w19, #-0x1              // =-1
+    1120: 911d2842     	add	x2, x2, #0x74a
+    1124: f0ffffe1     	adrp	x1, 0x0
+    1128: 528000c0     	mov	w0, #0x6                // =6
+    112c: 91230421     	add	x1, x1, #0x8c1
+    1130: 94000152     	bl	0x1678 <__android_log_print@plt>
+    1134: f94016a8     	ldr	x8, [x21, #0x28]
+    1138: f94007e9     	ldr	x9, [sp, #0x8]
+    113c: eb09011f     	cmp	x8, x9
+    1140: 54000101     	b.ne	0x1160 <JNI_OnLoad+0x140>
+    1144: 2a1303e0     	mov	w0, w19
+    1148: f94013f5     	ldr	x21, [sp, #0x20]
+    114c: a9434ff4     	ldp	x20, x19, [sp, #0x30]
+    1150: a9417bfd     	ldp	x29, x30, [sp, #0x10]
+    1154: 910103ff     	add	sp, sp, #0x40
+    1158: d50323bf     	autiasp
+    115c: d65f03c0     	ret
+    1160: 9400014c     	bl	0x1690 <__stack_chk_fail@plt>
+    1164: d503233f     	paciasp
+    1168: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+    116c: f9000bf3     	str	x19, [sp, #0x10]
+    1170: 910003fd     	mov	x29, sp
+    1174: f0ffffe1     	adrp	x1, 0x0
+    1178: f0ffffe2     	adrp	x2, 0x0
+    117c: aa0003f3     	mov	x19, x0
+    1180: 91230421     	add	x1, x1, #0x8c1
+    1184: 911c3042     	add	x2, x2, #0x70c
+    1188: 528000c0     	mov	w0, #0x6                // =6
+    118c: 9400013b     	bl	0x1678 <__android_log_print@plt>
+    1190: f9400268     	ldr	x8, [x19]
+    1194: aa1303e0     	mov	x0, x19
+    1198: f9400bf3     	ldr	x19, [sp, #0x10]
+    119c: f0ffffe1     	adrp	x1, 0x0
+    11a0: 9121d821     	add	x1, x1, #0x876
+    11a4: f9429d10     	ldr	x16, [x8, #0x538]
+    11a8: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+    11ac: d50323bf     	autiasp
+    11b0: d61f0200     	br	x16
+    11b4: d503233f     	paciasp
+    11b8: d10243ff     	sub	sp, sp, #0x90
+    11bc: a9067bfd     	stp	x29, x30, [sp, #0x60]
+    11c0: 910183fd     	add	x29, sp, #0x60
+    11c4: a90757f6     	stp	x22, x21, [sp, #0x70]
+    11c8: a9084ff4     	stp	x20, x19, [sp, #0x80]
+    11cc: f0fffff4     	adrp	x20, 0x0
+    11d0: d53bd056     	mrs	x22, TPIDR_EL0
+    11d4: 91230694     	add	x20, x20, #0x8c1
+    11d8: f0ffffe2     	adrp	x2, 0x0
+    11dc: f94016c8     	ldr	x8, [x22, #0x28]
+    11e0: aa0003f3     	mov	x19, x0
+    11e4: 91255842     	add	x2, x2, #0x956
+    11e8: 528000c0     	mov	w0, #0x6                // =6
+    11ec: aa1403e1     	mov	x1, x20
+    11f0: f81f83a8     	stur	x8, [x29, #-0x8]
+    11f4: 94000121     	bl	0x1678 <__android_log_print@plt>
+    11f8: 6f00e400     	movi	v0.2d, #0000000000000000
+    11fc: f0ffffe0     	adrp	x0, 0x0
+    1200: 91207c00     	add	x0, x0, #0x81f
+    1204: 910003e1     	mov	x1, sp
+    1208: ad0183e0     	stp	q0, q0, [sp, #0x30]
+    120c: ad0083e0     	stp	q0, q0, [sp, #0x10]
+    1210: 3d8003e0     	str	q0, [sp]
+    1214: 94000125     	bl	0x16a8 <__system_property_get@plt>
+    1218: 2a0003f5     	mov	w21, w0
+    121c: f0ffffe2     	adrp	x2, 0x0
+    1220: 91237442     	add	x2, x2, #0x8dd
+    1224: 910003e3     	mov	x3, sp
+    1228: 528000c0     	mov	w0, #0x6                // =6
+    122c: aa1403e1     	mov	x1, x20
+    1230: 2a1503e4     	mov	w4, w21
+    1234: 94000111     	bl	0x1678 <__android_log_print@plt>
+    1238: 710006bf     	cmp	w21, #0x1
+    123c: 540000eb     	b.lt	0x1258 <JNI_OnLoad+0x238>
+    1240: f9400268     	ldr	x8, [x19]
+    1244: 910003e1     	mov	x1, sp
+    1248: aa1303e0     	mov	x0, x19
+    124c: f9429d08     	ldr	x8, [x8, #0x538]
+    1250: d63f0100     	blr	x8
+    1254: 14000002     	b	0x125c <JNI_OnLoad+0x23c>
+    1258: aa1f03e0     	mov	x0, xzr
+    125c: f94016c8     	ldr	x8, [x22, #0x28]
+    1260: f85f83a9     	ldur	x9, [x29, #-0x8]
+    1264: eb09011f     	cmp	x8, x9
+    1268: 540000e1     	b.ne	0x1284 <JNI_OnLoad+0x264>
+    126c: a9484ff4     	ldp	x20, x19, [sp, #0x80]
+    1270: a94757f6     	ldp	x22, x21, [sp, #0x70]
+    1274: a9467bfd     	ldp	x29, x30, [sp, #0x60]
+    1278: 910243ff     	add	sp, sp, #0x90
+    127c: d50323bf     	autiasp
+    1280: d65f03c0     	ret
+    1284: 94000103     	bl	0x1690 <__stack_chk_fail@plt>
+    1288: d503233f     	paciasp
+    128c: d10203ff     	sub	sp, sp, #0x80
+    1290: a9067bfd     	stp	x29, x30, [sp, #0x60]
+    1294: 910183fd     	add	x29, sp, #0x60
+    1298: a9074ff4     	stp	x20, x19, [sp, #0x70]
+    129c: d53bd054     	mrs	x20, TPIDR_EL0
+    12a0: f0ffffe1     	adrp	x1, 0x0
+    12a4: f0ffffe2     	adrp	x2, 0x0
+    12a8: f9401688     	ldr	x8, [x20, #0x28]
+    12ac: aa0003f3     	mov	x19, x0
+    12b0: 91230421     	add	x1, x1, #0x8c1
+    12b4: 9120b442     	add	x2, x2, #0x82d
+    12b8: 528000c0     	mov	w0, #0x6                // =6
+    12bc: f81f83a8     	stur	x8, [x29, #-0x8]
+    12c0: 940000ee     	bl	0x1678 <__android_log_print@plt>
+    12c4: f9400268     	ldr	x8, [x19]
+    12c8: 528cade9     	mov	w9, #0x656f             // =25967
+    12cc: 6f00e400     	movi	v0.2d, #0000000000000000
+    12d0: 72a5ada9     	movk	w9, #0x2d6d, lsl #16
+    12d4: 5287060a     	mov	w10, #0x3830            // =14384
+    12d8: 910023e1     	add	x1, sp, #0x8
+    12dc: f9429d08     	ldr	x8, [x8, #0x538]
+    12e0: aa1303e0     	mov	x0, x19
+    12e4: b9000be9     	str	w9, [sp, #0x8]
+    12e8: 3c80c3e0     	stur	q0, [sp, #0xc]
+    12ec: 3c8483e0     	stur	q0, [sp, #0x48]
+    12f0: 3c83c3e0     	stur	q0, [sp, #0x3c]
+    12f4: 3c82c3e0     	stur	q0, [sp, #0x2c]
+    12f8: 3c81c3e0     	stur	q0, [sp, #0x1c]
+    12fc: 79001bea     	strh	w10, [sp, #0xc]
+    1300: d63f0100     	blr	x8
+    1304: f9401688     	ldr	x8, [x20, #0x28]
+    1308: f85f83a9     	ldur	x9, [x29, #-0x8]
+    130c: eb09011f     	cmp	x8, x9
+    1310: 540000c1     	b.ne	0x1328 <JNI_OnLoad+0x308>
+    1314: a9474ff4     	ldp	x20, x19, [sp, #0x70]
+    1318: a9467bfd     	ldp	x29, x30, [sp, #0x60]
+    131c: 910203ff     	add	sp, sp, #0x80
+    1320: d50323bf     	autiasp
+    1324: d65f03c0     	ret
+    1328: 940000da     	bl	0x1690 <__stack_chk_fail@plt>
+    132c: d503245f     	bti	c
+    1330: 2a1f03e0     	mov	w0, wzr
+    1334: d65f03c0     	ret
+    1338: d503233f     	paciasp
+    133c: d102c3ff     	sub	sp, sp, #0xb0
+    1340: a9067bfd     	stp	x29, x30, [sp, #0x60]
+    1344: 910183fd     	add	x29, sp, #0x60
+    1348: f9003bf9     	str	x25, [sp, #0x70]
+    134c: a9085ff8     	stp	x24, x23, [sp, #0x80]
+    1350: a90957f6     	stp	x22, x21, [sp, #0x90]
+    1354: a90a4ff4     	stp	x20, x19, [sp, #0xa0]
+    1358: aa0203f3     	mov	x19, x2
+    135c: d53bd058     	mrs	x24, TPIDR_EL0
+    1360: f0ffffe1     	adrp	x1, 0x0
+    1364: f0ffffe2     	adrp	x2, 0x0
+    1368: f9401708     	ldr	x8, [x24, #0x28]
+    136c: aa0003f4     	mov	x20, x0
+    1370: 91230421     	add	x1, x1, #0x8c1
+    1374: 91223842     	add	x2, x2, #0x88e
+    1378: 528000c0     	mov	w0, #0x6                // =6
+    137c: f81f83a8     	stur	x8, [x29, #-0x8]
+    1380: 940000be     	bl	0x1678 <__android_log_print@plt>
+    1384: f9400288     	ldr	x8, [x20]
+    1388: aa1403e0     	mov	x0, x20
+    138c: aa1303e1     	mov	x1, x19
+    1390: aa1f03e2     	mov	x2, xzr
+    1394: f942e108     	ldr	x8, [x8, #0x5c0]
+    1398: d63f0100     	blr	x8
+    139c: b4000400     	cbz	x0, 0x141c <JNI_OnLoad+0x3fc>
+    13a0: aa0003f5     	mov	x21, x0
+    13a4: f0ffffe0     	adrp	x0, 0x0
+    13a8: f0ffffe1     	adrp	x1, 0x0
+    13ac: 91259400     	add	x0, x0, #0x965
+    13b0: 911da021     	add	x1, x1, #0x768
+    13b4: 940000c3     	bl	0x16c0 <fopen@plt>
+    13b8: b4000400     	cbz	x0, 0x1438 <JNI_OnLoad+0x418>
+    13bc: f9400288     	ldr	x8, [x20]
+    13c0: aa0003f6     	mov	x22, x0
+    13c4: aa1403e0     	mov	x0, x20
+    13c8: aa1303e1     	mov	x1, x19
+    13cc: f942ad08     	ldr	x8, [x8, #0x558]
+    13d0: d63f0100     	blr	x8
+    13d4: 2a0003f7     	mov	w23, w0
+    13d8: f0ffffe1     	adrp	x1, 0x0
+    13dc: f0ffffe2     	adrp	x2, 0x0
+    13e0: 91230421     	add	x1, x1, #0x8c1
+    13e4: 911db042     	add	x2, x2, #0x76c
+    13e8: 528000c0     	mov	w0, #0x6                // =6
+    13ec: 2a1703e3     	mov	w3, w23
+    13f0: 940000a2     	bl	0x1678 <__android_log_print@plt>
+    13f4: 710006ff     	cmp	w23, #0x1
+    13f8: 5400032b     	b.lt	0x145c <JNI_OnLoad+0x43c>
+    13fc: 2a1703f7     	mov	w23, w23
+    1400: aa1503f9     	mov	x25, x21
+    1404: 38c01720     	ldrsb	w0, [x25], #0x1
+    1408: aa1603e1     	mov	x1, x22
+    140c: 940000b3     	bl	0x16d8 <fputc@plt>
+    1410: f10006f7     	subs	x23, x23, #0x1
+    1414: 54ffff81     	b.ne	0x1404 <JNI_OnLoad+0x3e4>
+    1418: 1400001a     	b	0x1480 <JNI_OnLoad+0x460>
+    141c: f0ffffe1     	adrp	x1, 0x0
+    1420: f0ffffe2     	adrp	x2, 0x0
+    1424: 91230421     	add	x1, x1, #0x8c1
+    1428: 911eb842     	add	x2, x2, #0x7ae
+    142c: 528000c0     	mov	w0, #0x6                // =6
+    1430: 94000092     	bl	0x1678 <__android_log_print@plt>
+    1434: 1400001d     	b	0x14a8 <JNI_OnLoad+0x488>
+    1438: f0ffffe1     	adrp	x1, 0x0
+    143c: f0ffffe2     	adrp	x2, 0x0
+    1440: f0ffffe3     	adrp	x3, 0x0
+    1444: 91230421     	add	x1, x1, #0x8c1
+    1448: 91243842     	add	x2, x2, #0x90e
+    144c: 91259463     	add	x3, x3, #0x965
+    1450: 528000c0     	mov	w0, #0x6                // =6
+    1454: 94000089     	bl	0x1678 <__android_log_print@plt>
+    1458: 1400000d     	b	0x148c <JNI_OnLoad+0x46c>
+    145c: 34000137     	cbz	w23, 0x1480 <JNI_OnLoad+0x460>
+    1460: f0ffffe1     	adrp	x1, 0x0
+    1464: f0ffffe2     	adrp	x2, 0x0
+    1468: 91230421     	add	x1, x1, #0x8c1
+    146c: 911b1c42     	add	x2, x2, #0x6c7
+    1470: 528000c0     	mov	w0, #0x6                // =6
+    1474: 2a1f03e3     	mov	w3, wzr
+    1478: 2a1703e4     	mov	w4, w23
+    147c: 9400007f     	bl	0x1678 <__android_log_print@plt>
+    1480: aa1603e0     	mov	x0, x22
+    1484: 9400009b     	bl	0x16f0 <fclose@plt>
+    1488: 940000a0     	bl	0x1708 <sync@plt>
+    148c: f9400288     	ldr	x8, [x20]
+    1490: aa1403e0     	mov	x0, x20
+    1494: aa1303e1     	mov	x1, x19
+    1498: aa1503e2     	mov	x2, x21
+    149c: 2a1f03e3     	mov	w3, wzr
+    14a0: f9430108     	ldr	x8, [x8, #0x600]
+    14a4: d63f0100     	blr	x8
+    14a8: f0fffff3     	adrp	x19, 0x0
+    14ac: f0ffffe1     	adrp	x1, 0x0
+    14b0: 911e5a73     	add	x19, x19, #0x796
+    14b4: 91255021     	add	x1, x1, #0x954
+    14b8: aa1303e0     	mov	x0, x19
+    14bc: 94000099     	bl	0x1720 <__system_property_set@plt>
+    14c0: f0ffffe1     	adrp	x1, 0x0
+    14c4: f0ffffe2     	adrp	x2, 0x0
+    14c8: 91230421     	add	x1, x1, #0x8c1
+    14cc: 911f1442     	add	x2, x2, #0x7c5
+    14d0: 528000c0     	mov	w0, #0x6                // =6
+    14d4: aa1303e3     	mov	x3, x19
+    14d8: 94000068     	bl	0x1678 <__android_log_print@plt>
+    14dc: 6f00e400     	movi	v0.2d, #0000000000000000
+    14e0: 52884800     	mov	w0, #0x4240             // =16960
+    14e4: 72a001e0     	movk	w0, #0xf, lsl #16
+    14e8: ad0183e0     	stp	q0, q0, [sp, #0x30]
+    14ec: ad0083e0     	stp	q0, q0, [sp, #0x10]
+    14f0: 3d8003e0     	str	q0, [sp]
+    14f4: 94000091     	bl	0x1738 <usleep@plt>
+    14f8: f0ffffe0     	adrp	x0, 0x0
+    14fc: 910003e1     	mov	x1, sp
+    1500: 91229800     	add	x0, x0, #0x8a6
+    1504: 94000069     	bl	0x16a8 <__system_property_get@plt>
+    1508: 34000080     	cbz	w0, 0x1518 <JNI_OnLoad+0x4f8>
+    150c: 794003e8     	ldrh	w8, [sp]
+    1510: 7100c51f     	cmp	w8, #0x31
+    1514: 54000680     	b.eq	0x15e4 <JNI_OnLoad+0x5c4>
+    1518: 52884800     	mov	w0, #0x4240             // =16960
+    151c: 72a001e0     	movk	w0, #0xf, lsl #16
+    1520: 94000086     	bl	0x1738 <usleep@plt>
+    1524: f0ffffe0     	adrp	x0, 0x0
+    1528: 910003e1     	mov	x1, sp
+    152c: 91229800     	add	x0, x0, #0x8a6
+    1530: 9400005e     	bl	0x16a8 <__system_property_get@plt>
+    1534: 34000080     	cbz	w0, 0x1544 <JNI_OnLoad+0x524>
+    1538: 794003e8     	ldrh	w8, [sp]
+    153c: 7100c51f     	cmp	w8, #0x31
+    1540: 54000520     	b.eq	0x15e4 <JNI_OnLoad+0x5c4>
+    1544: 52884800     	mov	w0, #0x4240             // =16960
+    1548: 72a001e0     	movk	w0, #0xf, lsl #16
+    154c: 9400007b     	bl	0x1738 <usleep@plt>
+    1550: f0ffffe0     	adrp	x0, 0x0
+    1554: 910003e1     	mov	x1, sp
+    1558: 91229800     	add	x0, x0, #0x8a6
+    155c: 94000053     	bl	0x16a8 <__system_property_get@plt>
+    1560: 34000080     	cbz	w0, 0x1570 <JNI_OnLoad+0x550>
+    1564: 794003e8     	ldrh	w8, [sp]
+    1568: 7100c51f     	cmp	w8, #0x31
+    156c: 540003c0     	b.eq	0x15e4 <JNI_OnLoad+0x5c4>
+    1570: 52884800     	mov	w0, #0x4240             // =16960
+    1574: 72a001e0     	movk	w0, #0xf, lsl #16
+    1578: 94000070     	bl	0x1738 <usleep@plt>
+    157c: f0ffffe0     	adrp	x0, 0x0
+    1580: 910003e1     	mov	x1, sp
+    1584: 91229800     	add	x0, x0, #0x8a6
+    1588: 94000048     	bl	0x16a8 <__system_property_get@plt>
+    158c: 34000080     	cbz	w0, 0x159c <JNI_OnLoad+0x57c>
+    1590: 794003e8     	ldrh	w8, [sp]
+    1594: 7100c51f     	cmp	w8, #0x31
+    1598: 54000260     	b.eq	0x15e4 <JNI_OnLoad+0x5c4>
+    159c: 52884800     	mov	w0, #0x4240             // =16960
+    15a0: 72a001e0     	movk	w0, #0xf, lsl #16
+    15a4: 94000065     	bl	0x1738 <usleep@plt>
+    15a8: f0ffffe0     	adrp	x0, 0x0
+    15ac: 910003e1     	mov	x1, sp
+    15b0: 91229800     	add	x0, x0, #0x8a6
+    15b4: 9400003d     	bl	0x16a8 <__system_property_get@plt>
+    15b8: 34000080     	cbz	w0, 0x15c8 <JNI_OnLoad+0x5a8>
+    15bc: 794003e8     	ldrh	w8, [sp]
+    15c0: 7100c51f     	cmp	w8, #0x31
+    15c4: 54000100     	b.eq	0x15e4 <JNI_OnLoad+0x5c4>
+    15c8: f0ffffe1     	adrp	x1, 0x0
+    15cc: f0ffffe2     	adrp	x2, 0x0
+    15d0: 91230421     	add	x1, x1, #0x8c1
+    15d4: 911f9042     	add	x2, x2, #0x7e4
+    15d8: 528000c0     	mov	w0, #0x6                // =6
+    15dc: 94000027     	bl	0x1678 <__android_log_print@plt>
+    15e0: 14000009     	b	0x1604 <JNI_OnLoad+0x5e4>
+    15e4: f0ffffe1     	adrp	x1, 0x0
+    15e8: f0ffffe2     	adrp	x2, 0x0
+    15ec: f0ffffe3     	adrp	x3, 0x0
+    15f0: 91230421     	add	x1, x1, #0x8c1
+    15f4: 91266c42     	add	x2, x2, #0x99b
+    15f8: 91229863     	add	x3, x3, #0x8a6
+    15fc: 528000c0     	mov	w0, #0x6                // =6
+    1600: 9400001e     	bl	0x1678 <__android_log_print@plt>
+    1604: f9401708     	ldr	x8, [x24, #0x28]
+    1608: f85f83a9     	ldur	x9, [x29, #-0x8]
+    160c: eb09011f     	cmp	x8, x9
+    1610: 54000121     	b.ne	0x1634 <JNI_OnLoad+0x614>
+    1614: a94a4ff4     	ldp	x20, x19, [sp, #0xa0]
+    1618: a94957f6     	ldp	x22, x21, [sp, #0x90]
+    161c: a9485ff8     	ldp	x24, x23, [sp, #0x80]
+    1620: a9467bfd     	ldp	x29, x30, [sp, #0x60]
+    1624: f9403bf9     	ldr	x25, [sp, #0x70]
+    1628: 9102c3ff     	add	sp, sp, #0xb0
+    162c: d50323bf     	autiasp
+    1630: d65f03c0     	ret
+    1634: 94000017     	bl	0x1690 <__stack_chk_fail@plt>
+
+Disassembly of section .plt:
+
+0000000000001640 <.plt>:
+    1640: d503245f     	bti	c
+    1644: a9bf7bf0     	stp	x16, x30, [sp, #-0x10]!
+    1648: b0000010     	adrp	x16, 0x2000
+    164c: f940ee11     	ldr	x17, [x16, #0x1d8]
+    1650: 91076210     	add	x16, x16, #0x1d8
+    1654: d61f0220     	br	x17
+    1658: d503201f     	nop
+    165c: d503201f     	nop
+
+0000000000001660 <__cxa_finalize@plt>:
+    1660: b0000010     	adrp	x16, 0x2000
+    1664: f940f211     	ldr	x17, [x16, #0x1e0]
+    1668: 91078210     	add	x16, x16, #0x1e0
+    166c: d61f0220     	br	x17
+    1670: d503201f     	nop
+    1674: d503201f     	nop
+
+0000000000001678 <__android_log_print@plt>:
+    1678: b0000010     	adrp	x16, 0x2000
+    167c: f940f611     	ldr	x17, [x16, #0x1e8]
+    1680: 9107a210     	add	x16, x16, #0x1e8
+    1684: d61f0220     	br	x17
+    1688: d503201f     	nop
+    168c: d503201f     	nop
+
+0000000000001690 <__stack_chk_fail@plt>:
+    1690: b0000010     	adrp	x16, 0x2000
+    1694: f940fa11     	ldr	x17, [x16, #0x1f0]
+    1698: 9107c210     	add	x16, x16, #0x1f0
+    169c: d61f0220     	br	x17
+    16a0: d503201f     	nop
+    16a4: d503201f     	nop
+
+00000000000016a8 <__system_property_get@plt>:
+    16a8: b0000010     	adrp	x16, 0x2000
+    16ac: f940fe11     	ldr	x17, [x16, #0x1f8]
+    16b0: 9107e210     	add	x16, x16, #0x1f8
+    16b4: d61f0220     	br	x17
+    16b8: d503201f     	nop
+    16bc: d503201f     	nop
+
+00000000000016c0 <fopen@plt>:
+    16c0: b0000010     	adrp	x16, 0x2000
+    16c4: f9410211     	ldr	x17, [x16, #0x200]
+    16c8: 91080210     	add	x16, x16, #0x200
+    16cc: d61f0220     	br	x17
+    16d0: d503201f     	nop
+    16d4: d503201f     	nop
+
+00000000000016d8 <fputc@plt>:
+    16d8: b0000010     	adrp	x16, 0x2000
+    16dc: f9410611     	ldr	x17, [x16, #0x208]
+    16e0: 91082210     	add	x16, x16, #0x208
+    16e4: d61f0220     	br	x17
+    16e8: d503201f     	nop
+    16ec: d503201f     	nop
+
+00000000000016f0 <fclose@plt>:
+    16f0: b0000010     	adrp	x16, 0x2000
+    16f4: f9410a11     	ldr	x17, [x16, #0x210]
+    16f8: 91084210     	add	x16, x16, #0x210
+    16fc: d61f0220     	br	x17
+    1700: d503201f     	nop
+    1704: d503201f     	nop
+
+0000000000001708 <sync@plt>:
+    1708: b0000010     	adrp	x16, 0x2000
+    170c: f9410e11     	ldr	x17, [x16, #0x218]
+    1710: 91086210     	add	x16, x16, #0x218
+    1714: d61f0220     	br	x17
+    1718: d503201f     	nop
+    171c: d503201f     	nop
+
+0000000000001720 <__system_property_set@plt>:
+    1720: b0000010     	adrp	x16, 0x2000
+    1724: f9411211     	ldr	x17, [x16, #0x220]
+    1728: 91088210     	add	x16, x16, #0x220
+    172c: d61f0220     	br	x17
+    1730: d503201f     	nop
+    1734: d503201f     	nop
+
+0000000000001738 <usleep@plt>:
+    1738: b0000010     	adrp	x16, 0x2000
+    173c: f9411611     	ldr	x17, [x16, #0x228]
+    1740: 9108a210     	add	x16, x16, #0x228
+    1744: d61f0220     	br	x17
+    1748: d503201f     	nop
+    174c: d503201f     	nop

@@ -1,0 +1,13 @@
+{
+  "kernel": "/Users/smales/Development/zenfone8/work/permissive_postboot_analysis/boot/kernel.bin",
+  "kernel_size": 46410240,
+  "kernel_sha256": "69c07fab559acf6d3ec0a7eb0b46c4e81403b9915d222cae4c1e56915bb09a40",
+  "ikcfg_st_offset": 24396896,
+  "gzip_offset": 24396904,
+  "ikcfg_ed_offset": 24437762,
+  "compressed_size": 40858,
+  "compressed_sha256": "8edd376c1cb130ce26985e517a3dcd90d5ca20129a7002fd18c1fa48815d9347",
+  "config_size": 187901,
+  "config_sha256": "e5c6382001230025cd962589e28b8614243e4f1c83e9a2164befa132778679a4",
+  "config": "/Users/smales/Development/zenfone8/work/permissive_postboot_analysis/boot/kernel.config"
+}

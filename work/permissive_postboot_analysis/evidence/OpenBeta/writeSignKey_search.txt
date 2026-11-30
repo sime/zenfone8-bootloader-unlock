@@ -1,0 +1,17 @@
+Literal search: writeSignKey
+Source: producer_analysis/OpenBeta/jadx/sources (1691 Java files)
+producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java:53:        public boolean writeSignKey(byte[] signKey) throws RemoteException {
+producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java:72:    boolean writeSignKey(byte[] signKey) throws RemoteException;
+producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java:83:        static final int TRANSACTION_writeSignKey = 7;
+producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java:150:                    boolean writeSignKey = writeSignKey(parcel.createByteArray());
+producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java:152:                    parcel2.writeInt(writeSignKey ? 1 : 0);
+producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java:284:            public boolean writeSignKey(byte[] signKey) throws RemoteException {
+producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java:291:                        return Stub.getDefaultImpl().writeSignKey(signKey);
+Source: producer_analysis/OpenBeta/jadx_fallback/sources (1691 Java files)
+producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/unlockservice/IAsusUnlockService.java:69:        public boolean writeSignKey(byte[] r1) throws android.os.RemoteException {
+producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/unlockservice/IAsusUnlockService.java:85:        static final int TRANSACTION_writeSignKey = 7;
+producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/unlockservice/IAsusUnlockService.java:339:            public boolean writeSignKey(byte[] r5) throws android.os.RemoteException {
+producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/unlockservice/IAsusUnlockService.java:354:                    boolean r4 = r4.writeSignKey(r5)     // Catch: java.lang.Throwable -> L40
+producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/unlockservice/IAsusUnlockService.java:459:                boolean r3 = r3.writeSignKey(r4)
+producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/unlockservice/IAsusUnlockService.java:519:    boolean writeSignKey(byte[] r1) throws android.os.RemoteException;
+Total: 13 matching lines in 3382 Java files

@@ -1,0 +1,84 @@
+{
+  "policy_relevant_types": [
+    "adbd",
+    "recovery",
+    "shell",
+    "su",
+    "system_file",
+    "update_engine",
+    "update_engine_exec",
+    "writekey",
+    "writekey_exec"
+  ],
+  "scan": {
+    "regular_files": 272,
+    "bytes": 33683403,
+    "case_insensitive": true,
+    "needles": {
+      "asuskey": [
+        {
+          "path": "vendor_file_contexts",
+          "matches": 2
+        },
+        {
+          "path": "vendor_property_contexts",
+          "matches": 1
+        },
+        {
+          "path": "sepolicy",
+          "matches": 1
+        }
+      ],
+      "asuskey2": [],
+      "devinfo": [
+        {
+          "path": "vendor_property_contexts",
+          "matches": 1
+        }
+      ],
+      "writekey": [
+        {
+          "path": "vendor_file_contexts",
+          "matches": 2
+        },
+        {
+          "path": "sepolicy",
+          "matches": 2
+        }
+      ],
+      "ro.boot.verifiedbootstate": [
+        {
+          "path": "plat_property_contexts",
+          "matches": 1
+        },
+        {
+          "path": "system/bin/init",
+          "matches": 1
+        },
+        {
+          "path": "system/bin/fastbootd",
+          "matches": 1
+        },
+        {
+          "path": "system/bin/adbd",
+          "matches": 1
+        }
+      ],
+      "vendor.debug.asuskey.ready": [
+        {
+          "path": "vendor_property_contexts",
+          "matches": 1
+        }
+      ],
+      "flashing unlock": [],
+      "flashing lock": [],
+      "oem unlock": [],
+      "update_engine_sideload": [
+        {
+          "path": "system/bin/recovery",
+          "matches": 1
+        }
+      ]
+    }
+  }
+}

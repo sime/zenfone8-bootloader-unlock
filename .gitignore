@@ -18,6 +18,27 @@ device_identity_snapshot.md
 # RE intermediates — large, regenerable from abl_linuxloader.efi
 work/abl_payload.bin
 work/cmdflash.bin
+work/recovery_analysis/root/
+work/recovery_analysis/ramdisk.*
+work/permissive_postboot_analysis/**/root/
+work/permissive_postboot_analysis/**/ramdisk.*
+work/permissive_postboot_analysis/**/kernel.bin
+work/permissive_postboot_analysis/**/dtb.bin
+work/permissive_postboot_analysis/**/ikconfig_payload.gz
+work/permissive_postboot_analysis/vendor_boot/fragments/
+work/permissive_postboot_analysis/vendor_boot/vendor_ramdisk.combined
+work/permissive_postboot_analysis/system_root/
+work/permissive_postboot_analysis/vendor_root/
+work/permissive_postboot_analysis/adbd_apex/
+work/permissive_postboot_analysis/producer_analysis/
+work/permissive_postboot_analysis/init.disasm.txt
+work/permissive_postboot_analysis/adbd.disasm.txt
+work/permissive_postboot_analysis/*.lz4
+
+# Host-only sanitizer binaries and debugger symbols
+work/firmware_precheck_harness
+work/firmware_precheck_harness_*
+*.dSYM/
 
 # Python
 __pycache__/

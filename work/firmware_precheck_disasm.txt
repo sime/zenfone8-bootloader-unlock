@@ -1,0 +1,676 @@
+IMAGE: /Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi
+SIZE: 2949136 bytes
+SHA256: c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b
+PRECHECK_SHA256: bc59321f50e8e1ae09b1c0ac15e5756d6253f3d86c5d6e49dd1a1357883a7b35
+
+== firmware precheck: raw 0x9b904..0x9bb18 ==
+0009b904  ff0301d1  sub      sp, sp, #0x40
+0009b908  fe5702a9  stp      x30, x21, [sp, #0x20]
+0009b90c  f44f03a9  stp      x20, x19, [sp, #0x30]
+0009b910  280400d0  adrp     x8, #0x121000
+0009b914  f40300aa  mov      x20, x0
+0009b918  f303012a  mov      w19, w1
+0009b91c  e0230091  add      x0, sp, #8
+0009b920  e10314aa  mov      x1, x20
+0009b924  02028052  mov      w2, #0x10
+0009b928  cd430094  bl       #0xac85c
+0009b92c  98a2fd97  bl       #0x438c
+0009b930  010300f0  adrp     x1, #0xfe000
+0009b934  e0230091  add      x0, sp, #8
+0009b938  21241291  add      x1, x1, #0x489
+0009b93c  82008052  mov      w2, #4
+0009b940  e176fe97  bl       #0x394c4
+0009b944  80020034  cbz      w0, #0x9b994
+0009b948  de97fd97  bl       #0x18c0
+0009b94c  1f1c0072  tst      w0, #0xff
+0009b950  400a0054  b.eq     #0x9ba98
+0009b954  23adfd97  bl       #0x6de0
+0009b958  1f1c0072  tst      w0, #0xff
+0009b95c  c1000054  b.ne     #0x9b974
+0009b960  78410094  bl       #0xabf40
+0009b964  1f1c0072  tst      w0, #0xff
+0009b968  60000054  b.eq     #0x9b974
+0009b96c  55d8fd97  bl       #0x11ac0
+0009b970  6f410094  bl       #0xabf2c
+0009b974  73410094  bl       #0xabf40
+0009b978  1f1c0072  tst      w0, #0xff
+0009b97c  e0080054  b.eq     #0x9ba98
+0009b980  410200f0  adrp     x1, #0xe6000
+0009b984  0000b052  mov      w0, #-0x80000000
+0009b988  21202a91  add      x1, x1, #0xa88
+0009b98c  5e96fd97  bl       #0x1304
+0009b990  42000014  b        #0x9ba98
+0009b994  88110090  adrp     x8, #0x2cb000
+0009b998  73060051  sub      w19, w19, #1
+0009b99c  08ed4eb9  ldr      w8, [x8, #0xeec]
+0009b9a0  08050051  sub      w8, w8, #1
+0009b9a4  1f110071  cmp      w8, #4
+0009b9a8  a8020054  b.hi     #0x9b9fc
+0009b9ac  490300f0  adrp     x9, #0x106000
+0009b9b0  29f10a91  add      x9, x9, #0x2bc
+0009b9b4  8a000010  adr      x10, #0x9b9c4
+0009b9b8  2b696838  ldrb     w11, [x9, x8]
+0009b9bc  4a090b8b  add      x10, x10, x11, lsl #2
+0009b9c0  40011fd6  br       x10
+0009b9c4  694e1412  and      w9, w19, #0xfffff000
+0009b9c8  88198052  mov      w8, #0xcc
+0009b9cc  0a198052  mov      w10, #0xc8
+0009b9d0  2801082a  orr      w8, w9, w8
+0009b9d4  29010a2a  orr      w9, w9, w10
+0009b9d8  15000014  b        #0x9ba2c
+0009b9dc  694e1412  and      w9, w19, #0xfffff000
+0009b9e0  68ca8312  mov      w8, #-0x1e54
+0009b9e4  eaca8312  mov      w10, #-0x1e58
+0009b9e8  0f000014  b        #0x9ba24
+0009b9ec  694e1412  and      w9, w19, #0xfffff000
+0009b9f0  28d13c51  sub      w8, w9, #0xf34
+0009b9f4  29e13c51  sub      w9, w9, #0xf38
+0009b9f8  0d000014  b        #0x9ba2c
+0009b9fc  15008012  mov      w21, #-1
+0009ba00  f403152a  mov      w20, w21
+0009ba04  10000014  b        #0x9ba44
+0009ba08  694e1412  and      w9, w19, #0xfffff000
+0009ba0c  68ca8512  mov      w8, #-0x2e54
+0009ba10  eaca8512  mov      w10, #-0x2e58
+0009ba14  04000014  b        #0x9ba24
+0009ba18  694e1412  and      w9, w19, #0xfffff000
+0009ba1c  68ca8712  mov      w8, #-0x3e54
+0009ba20  eaca8712  mov      w10, #-0x3e58
+0009ba24  2801080b  add      w8, w9, w8
+0009ba28  29010a0b  add      w9, w9, w10
+0009ba2c  954a69b8  ldr      w21, [x20, w9, uxtw]
+0009ba30  944a68b8  ldr      w20, [x20, w8, uxtw]
+0009ba34  08aa9052  mov      w8, #0x8550
+0009ba38  bfa60071  cmp      w21, #0x29
+0009ba3c  8002487a  ccmp     w20, w8, #0, eq
+0009ba40  c0030054  b.eq     #0x9bab8
+0009ba44  9f97fd97  bl       #0x18c0
+0009ba48  1f1c0072  tst      w0, #0xff
+0009ba4c  60020054  b.eq     #0x9ba98
+0009ba50  e4acfd97  bl       #0x6de0
+0009ba54  1f1c0072  tst      w0, #0xff
+0009ba58  c1000054  b.ne     #0x9ba70
+0009ba5c  39410094  bl       #0xabf40
+0009ba60  1f1c0072  tst      w0, #0xff
+0009ba64  60000054  b.eq     #0x9ba70
+0009ba68  16d8fd97  bl       #0x11ac0
+0009ba6c  30410094  bl       #0xabf2c
+0009ba70  34410094  bl       #0xabf40
+0009ba74  1f1c0072  tst      w0, #0xff
+0009ba78  00010054  b.eq     #0x9ba98
+0009ba7c  e10200b0  adrp     x1, #0xf8000
+0009ba80  0000b052  mov      w0, #-0x80000000
+0009ba84  21c00a91  add      x1, x1, #0x2b0
+0009ba88  e203142a  mov      w2, w20
+0009ba8c  e303152a  mov      w3, w21
+0009ba90  e403132a  mov      w4, w19
+0009ba94  1c96fd97  bl       #0x1304
+0009ba98  e0031f2a  mov      w0, wzr
+0009ba9c  290400d0  adrp     x9, #0x121000
+0009baa0  e80f40f9  ldr      x8, [sp, #0x18]
+0009baa4  39410094  bl       #0xabf88
+0009baa8  61030054  b.ne     #0x9bb14
+0009baac  f44f43a9  ldp      x20, x19, [sp, #0x30]
+0009bab0  fe5742a9  ldp      x30, x21, [sp, #0x20]
+0009bab4  de430014  b        #0xaca2c
+0009bab8  8297fd97  bl       #0x18c0
+0009babc  1f1c0072  tst      w0, #0xff
+0009bac0  60020054  b.eq     #0x9bb0c
+0009bac4  c7acfd97  bl       #0x6de0
+0009bac8  1f1c0072  tst      w0, #0xff
+0009bacc  c1000054  b.ne     #0x9bae4
+0009bad0  1c410094  bl       #0xabf40
+0009bad4  1f1c0072  tst      w0, #0xff
+0009bad8  60000054  b.eq     #0x9bae4
+0009badc  f9d7fd97  bl       #0x11ac0
+0009bae0  13410094  bl       #0xabf2c
+0009bae4  17410094  bl       #0xabf40
+0009bae8  1f1c0072  tst      w0, #0xff
+0009baec  00010054  b.eq     #0x9bb0c
+0009baf0  410200d0  adrp     x1, #0xe5000
+0009baf4  02aa9052  mov      w2, #0x8550
+0009baf8  21282791  add      x1, x1, #0x9ca
+0009bafc  23058052  mov      w3, #0x29
+0009bb00  0000b052  mov      w0, #-0x80000000
+0009bb04  e403132a  mov      w4, w19
+0009bb08  ff95fd97  bl       #0x1304
+0009bb0c  20008052  mov      w0, #1
+0009bb10  e3ffff17  b        #0x9ba9c
+0009bb14  a295fd97  bl       #0x119c
+
+== 16-byte CopyMem-like wrapper called at 0x9b92c: raw 0x438c..0x4440 ==
+0000438c  ffc300d1  sub      sp, sp, #0x30
+00004390  fe5701a9  stp      x30, x21, [sp, #0x10]
+00004394  f44f02a9  stp      x20, x19, [sp, #0x20]
+00004398  e80800b0  adrp     x8, #0x121000
+0000439c  f30300aa  mov      x19, x0
+000043a0  080140f9  ldr      x8, [x8]
+000043a4  e80700f9  str      x8, [sp, #8]
+000043a8  c20400b4  cbz      x2, #0x4440
+000043ac  f40302aa  mov      x20, x2
+000043b0  f50301aa  mov      x21, x1
+000043b4  c8f4ff97  bl       #0x16d4
+000043b8  1f1c0072  tst      w0, #0xff
+000043bc  40010054  b.eq     #0x43e4
+000043c0  880600d1  sub      x8, x20, #1
+000043c4  7f0208ab  cmn      x19, x8
+000043c8  e3000054  b.lo     #0x43e4
+000043cc  000700b0  adrp     x0, #0xe5000
+000043d0  220700d0  adrp     x2, #0xea000
+000043d4  00780291  add      x0, x0, #0x9e
+000043d8  41068052  mov      w1, #0x32
+000043dc  42900d91  add      x2, x2, #0x364
+000043e0  c7f4ff97  bl       #0x16fc
+000043e4  bcf4ff97  bl       #0x16d4
+000043e8  1f1c0072  tst      w0, #0xff
+000043ec  40010054  b.eq     #0x4414
+000043f0  880600d1  sub      x8, x20, #1
+000043f4  bf0208ab  cmn      x21, x8
+000043f8  e3000054  b.lo     #0x4414
+000043fc  000700b0  adrp     x0, #0xe5000
+00004400  a2070090  adrp     x2, #0xf8000
+00004404  00780291  add      x0, x0, #0x9e
+00004408  61068052  mov      w1, #0x33
+0000440c  427c2391  add      x2, x2, #0x8df
+00004410  bbf4ff97  bl       #0x16fc
+00004414  7f0215eb  cmp      x19, x21
+00004418  40010054  b.eq     #0x4440
+0000441c  11000094  bl       #0x4460
+00004420  e1010054  b.ne     #0x445c
+00004424  e00313aa  mov      x0, x19
+00004428  e10315aa  mov      x1, x21
+0000442c  e20314aa  mov      x2, x20
+00004430  f44f42a9  ldp      x20, x19, [sp, #0x20]
+00004434  fe5741a9  ldp      x30, x21, [sp, #0x10]
+00004438  ffc30091  add      sp, sp, #0x30
+0000443c  6c000014  b        #0x45ec
+
+== non-overlapping copy tail for the 16-byte copy: raw 0x4480..0x44ec ==
+00004480  200080f9  prfm     pldl1keep, [x1]
+00004484  2400028b  add      x4, x1, x2
+00004488  0500028b  add      x5, x0, x2
+0000448c  5f4000f1  cmp      x2, #0x10
+00004490  09020054  b.ls     #0x44d0
+00004494  5f8001f1  cmp      x2, #0x60
+00004498  48060054  b.hi     #0x4560
+0000449c  490400d1  sub      x9, x2, #1
+000044a0  261c40a9  ldp      x6, x7, [x1]
+000044a4  69043037  tbnz     w9, #6, #0x4530
+000044a8  8c347fa9  ldp      x12, x13, [x4, #-0x10]
+000044ac  a9002836  tbz      w9, #5, #0x44c0
+000044b0  282441a9  ldp      x8, x9, [x1, #0x10]
+000044b4  8a2c7ea9  ldp      x10, x11, [x4, #-0x20]
+000044b8  082401a9  stp      x8, x9, [x0, #0x10]
+000044bc  aa2c3ea9  stp      x10, x11, [x5, #-0x20]
+000044c0  061c00a9  stp      x6, x7, [x0]
+000044c4  ac343fa9  stp      x12, x13, [x5, #-0x10]
+000044c8  c0035fd6  ret
+000044cc  1f2003d5  nop
+000044d0  5f2000f1  cmp      x2, #8
+000044d4  e3000054  b.lo     #0x44f0
+000044d8  260040f9  ldr      x6, [x1]
+000044dc  87805ff8  ldur     x7, [x4, #-8]
+000044e0  060000f9  str      x6, [x0]
+000044e4  a7801ff8  stur     x7, [x5, #-8]
+000044e8  c0035fd6  ret
+
+== CompareMem-like wrapper called at 0x9b940: raw 0x394c4..0x395e0 ==
+000394c4  ffc300d1  sub      sp, sp, #0x30
+000394c8  fe5701a9  stp      x30, x21, [sp, #0x10]
+000394cc  f44f02a9  stp      x20, x19, [sp, #0x20]
+000394d0  48070090  adrp     x8, #0x121000
+000394d4  1f0001eb  cmp      x0, x1
+000394d8  080140f9  ldr      x8, [x8]
+000394dc  e80700f9  str      x8, [sp, #8]
+000394e0  40070054  b.eq     #0x395c8
+000394e4  f30302aa  mov      x19, x2
+000394e8  020700b4  cbz      x2, #0x395c8
+000394ec  f40301aa  mov      x20, x1
+000394f0  f50300aa  mov      x21, x0
+000394f4  7820ff97  bl       #0x16d4
+000394f8  350100b5  cbnz     x21, #0x3951c
+000394fc  1f1c0072  tst      w0, #0xff
+00039500  e0000054  b.eq     #0x3951c
+00039504  40060090  adrp     x0, #0x101000
+00039508  020600f0  adrp     x2, #0xfc000
+0003950c  00340c91  add      x0, x0, #0x30d
+00039510  c1068052  mov      w1, #0x36
+00039514  42343291  add      x2, x2, #0xc8d
+00039518  7920ff97  bl       #0x16fc
+0003951c  6e20ff97  bl       #0x16d4
+00039520  340100b5  cbnz     x20, #0x39544
+00039524  1f1c0072  tst      w0, #0xff
+00039528  e0000054  b.eq     #0x39544
+0003952c  40060090  adrp     x0, #0x101000
+00039530  020600b0  adrp     x2, #0xfa000
+00039534  00340c91  add      x0, x0, #0x30d
+00039538  e1068052  mov      w1, #0x37
+0003953c  42bc2b91  add      x2, x2, #0xaef
+00039540  6f20ff97  bl       #0x16fc
+00039544  6420ff97  bl       #0x16d4
+00039548  1f1c0072  tst      w0, #0xff
+0003954c  40010054  b.eq     #0x39574
+00039550  680600d1  sub      x8, x19, #1
+00039554  bf0208ab  cmn      x21, x8
+00039558  e3000054  b.lo     #0x39574
+0003955c  40060090  adrp     x0, #0x101000
+00039560  820500b0  adrp     x2, #0xea000
+00039564  00340c91  add      x0, x0, #0x30d
+00039568  42900d91  add      x2, x2, #0x364
+0003956c  01078052  mov      w1, #0x38
+00039570  6320ff97  bl       #0x16fc
+00039574  5820ff97  bl       #0x16d4
+00039578  1f1c0072  tst      w0, #0xff
+0003957c  40010054  b.eq     #0x395a4
+00039580  680600d1  sub      x8, x19, #1
+00039584  9f0208ab  cmn      x20, x8
+00039588  e3000054  b.lo     #0x395a4
+0003958c  40060090  adrp     x0, #0x101000
+00039590  e20500f0  adrp     x2, #0xf8000
+00039594  00340c91  add      x0, x0, #0x30d
+00039598  21078052  mov      w1, #0x39
+0003959c  427c2391  add      x2, x2, #0x8df
+000395a0  5720ff97  bl       #0x16fc
+000395a4  11000094  bl       #0x395e8
+000395a8  e1010054  b.ne     #0x395e4
+000395ac  e00315aa  mov      x0, x21
+000395b0  e10314aa  mov      x1, x20
+000395b4  e20313aa  mov      x2, x19
+000395b8  f44f42a9  ldp      x20, x19, [sp, #0x20]
+000395bc  fe5741a9  ldp      x30, x21, [sp, #0x10]
+000395c0  ffc30091  add      sp, sp, #0x30
+000395c4  0f000014  b        #0x39600
+000395c8  08000094  bl       #0x395e8
+000395cc  c1000054  b.ne     #0x395e4
+000395d0  f44f42a9  ldp      x20, x19, [sp, #0x20]
+000395d4  e0031faa  mov      x0, xzr
+000395d8  fe5741a9  ldp      x30, x21, [sp, #0x10]
+000395dc  ffc30091  add      sp, sp, #0x30
+
+== flash handler argument capture: raw 0x9e810..0x9e860 ==
+0009e810  fd7bbaa9  stp      x29, x30, [sp, #-0x60]!
+0009e814  97360094  bl       #0xac270
+0009e818  ff830cd1  sub      sp, sp, #0x320
+0009e81c  080400f0  adrp     x8, #0x121000
+0009e820  691100b0  adrp     x9, #0x2cb000
+0009e824  29753b91  add      x9, x9, #0xedd
+0009e828  00e4006f  movi     v0.2d, #0000000000000000
+0009e82c  f503022a  mov      w21, w2
+0009e830  f40301aa  mov      x20, x1
+0009e834  080140f9  ldr      x8, [x8]
+0009e838  f30300aa  mov      x19, x0
+0009e83c  f9030491  add      x25, sp, #0x100
+0009e840  e88f01f9  str      x8, [sp, #0x318]
+0009e844  28054039  ldrb     w8, [x9, #1]
+0009e848  3f010039  strb     wzr, [x9]
+0009e84c  ff8f00b9  str      wzr, [sp, #0x8c]
+0009e850  ffff07a9  stp      xzr, xzr, [sp, #0x78]
+0009e854  1f050071  cmp      w8, #1
+0009e858  20830aad  stp      q0, q0, [x25, #0x150]
+0009e85c  208309ad  stp      q0, q0, [x25, #0x130]
+
+== partition recognition and precheck call: raw 0x9e938..0x9eb2c ==
+0009e938  e1230a91  add      x1, sp, #0x288
+0009e93c  4c370094  bl       #0xac66c
+0009e940  5a030090  adrp     x26, #0x106000
+0009e944  f8031faa  mov      x24, xzr
+0009e948  5a632591  add      x26, x26, #0x958
+0009e94c  771100b0  adrp     x23, #0x2cb000
+0009e950  1f4301f1  cmp      x24, #0x50
+0009e954  00070054  b.eq     #0x9ea34
+0009e958  566b78f8  ldr      x22, [x26, x24]
+0009e95c  14380094  bl       #0xac9ac
+0009e960  ab370094  bl       #0xac80c
+0009e964  18230091  add      x24, x24, #8
+0009e968  40ffffb5  cbnz     x0, #0x9e950
+0009e96c  200300b0  adrp     x0, #0x103000
+0009e970  28008052  mov      w8, #1
+0009e974  00781a91  add      x0, x0, #0x69e
+0009e978  e8ee0eb9  str      w8, [x23, #0xeec]
+0009e97c  4a8cfd97  bl       #0x1aa4
+0009e980  f60300aa  mov      x22, x0
+0009e984  d6360094  bl       #0xac4dc
+0009e988  893b0054  b.ls     #0x9f0f8
+0009e98c  210300b0  adrp     x1, #0x103000
+0009e990  e0230a91  add      x0, sp, #0x288
+0009e994  21781a91  add      x1, x1, #0x69e
+0009e998  2b360094  bl       #0xac244
+0009e99c  600100b4  cbz      x0, #0x9e9c8
+0009e9a0  200300b0  adrp     x0, #0x103000
+0009e9a4  00301191  add      x0, x0, #0x44c
+0009e9a8  3f8cfd97  bl       #0x1aa4
+0009e9ac  d7370094  bl       #0xac908
+0009e9b0  093b0054  b.ls     #0x9f110
+0009e9b4  210300b0  adrp     x1, #0x103000
+0009e9b8  e0230a91  add      x0, sp, #0x288
+0009e9bc  21301191  add      x1, x1, #0x44c
+0009e9c0  21360094  bl       #0xac244
+0009e9c4  600000b5  cbnz     x0, #0x9e9d0
+0009e9c8  a8008052  mov      w8, #5
+0009e9cc  e8ee0eb9  str      w8, [x23, #0xeec]
+0009e9d0  200300b0  adrp     x0, #0x103000
+0009e9d4  00980f91  add      x0, x0, #0x3e6
+0009e9d8  338cfd97  bl       #0x1aa4
+0009e9dc  cb370094  bl       #0xac908
+0009e9e0  09390054  b.ls     #0x9f100
+0009e9e4  210300b0  adrp     x1, #0x103000
+0009e9e8  e0230a91  add      x0, sp, #0x288
+0009e9ec  21980f91  add      x1, x1, #0x3e6
+0009e9f0  15360094  bl       #0xac244
+0009e9f4  c00100b4  cbz      x0, #0x9ea2c
+0009e9f8  200300b0  adrp     x0, #0x103000
+0009e9fc  00482991  add      x0, x0, #0xa52
+0009ea00  298cfd97  bl       #0x1aa4
+0009ea04  f60300aa  mov      x22, x0
+0009ea08  08f87fd3  lsl      x8, x0, #1
+0009ea0c  083d00d1  sub      x8, x8, #0xf
+0009ea10  1f4900b1  cmn      x8, #0x12
+0009ea14  29380054  b.ls     #0x9f118
+0009ea18  210300b0  adrp     x1, #0x103000
+0009ea1c  e0230a91  add      x0, sp, #0x288
+0009ea20  21482991  add      x1, x1, #0xa52
+0009ea24  08360094  bl       #0xac244
+0009ea28  c00600b5  cbnz     x0, #0x9eb00
+0009ea2c  a8008052  mov      w8, #5
+0009ea30  33000014  b        #0x9eafc
+0009ea34  5a030090  adrp     x26, #0x106000
+0009ea38  f8031faa  mov      x24, xzr
+0009ea3c  5aa32691  add      x26, x26, #0x9a8
+0009ea40  1fc300f1  cmp      x24, #0x30
+0009ea44  e00c0054  b.eq     #0x9ebe0
+0009ea48  566b78f8  ldr      x22, [x26, x24]
+0009ea4c  d8370094  bl       #0xac9ac
+0009ea50  6f370094  bl       #0xac80c
+0009ea54  18230091  add      x24, x24, #8
+0009ea58  40ffffb5  cbnz     x0, #0x9ea40
+0009ea5c  200300b0  adrp     x0, #0x103000
+0009ea60  68008052  mov      w8, #3
+0009ea64  00f00f91  add      x0, x0, #0x3fc
+0009ea68  e8ee0eb9  str      w8, [x23, #0xeec]
+0009ea6c  0e8cfd97  bl       #0x1aa4
+0009ea70  f60300aa  mov      x22, x0
+0009ea74  4c360094  bl       #0xac3a4
+0009ea78  89350054  b.ls     #0x9f128
+0009ea7c  210300b0  adrp     x1, #0x103000
+0009ea80  e0230a91  add      x0, sp, #0x288
+0009ea84  21f00f91  add      x1, x1, #0x3fc
+0009ea88  ef350094  bl       #0xac244
+0009ea8c  c00100b4  cbz      x0, #0x9eac4
+0009ea90  200300b0  adrp     x0, #0x103000
+0009ea94  00e81d91  add      x0, x0, #0x77a
+0009ea98  038cfd97  bl       #0x1aa4
+0009ea9c  f60300aa  mov      x22, x0
+0009eaa0  08f87fd3  lsl      x8, x0, #1
+0009eaa4  081d00d1  sub      x8, x8, #7
+0009eaa8  1f2900b1  cmn      x8, #0xa
+0009eaac  69370054  b.ls     #0x9f198
+0009eab0  210300b0  adrp     x1, #0x103000
+0009eab4  e0230a91  add      x0, sp, #0x288
+0009eab8  21e81d91  add      x1, x1, #0x77a
+0009eabc  e2350094  bl       #0xac244
+0009eac0  600000b5  cbnz     x0, #0x9eacc
+0009eac4  88008052  mov      w8, #4
+0009eac8  e8ee0eb9  str      w8, [x23, #0xeec]
+0009eacc  200300b0  adrp     x0, #0x103000
+0009ead0  00982891  add      x0, x0, #0xa26
+0009ead4  f48bfd97  bl       #0x1aa4
+0009ead8  f60300aa  mov      x22, x0
+0009eadc  0b360094  bl       #0xac308
+0009eae0  89320054  b.ls     #0x9f130
+0009eae4  210300b0  adrp     x1, #0x103000
+0009eae8  e0230a91  add      x0, sp, #0x288
+0009eaec  21982891  add      x1, x1, #0xa26
+0009eaf0  d5350094  bl       #0xac244
+0009eaf4  600000b5  cbnz     x0, #0x9eb00
+0009eaf8  48008052  mov      w8, #2
+0009eafc  e8ee0eb9  str      w8, [x23, #0xeec]
+0009eb00  34d3fd97  bl       #0x137d0
+0009eb04  681100b0  adrp     x8, #0x2cb000
+0009eb08  1f1c0072  tst      w0, #0xff
+0009eb0c  08817b39  ldrb     w8, [x8, #0xee0]
+0009eb10  20040054  b.eq     #0x9eb94
+0009eb14  08040035  cbnz     w8, #0x9eb94
+0009eb18  e00314aa  mov      x0, x20
+0009eb1c  e103152a  mov      w1, w21
+0009eb20  79f3ff97  bl       #0x9b904
+0009eb24  1f1c0072  tst      w0, #0xff
+0009eb28  c1050054  b.ne     #0x9ebe0
+
+== precheck failure response: raw 0x9eb2c..0x9eb94 ==
+0009eb2c  658bfd97  bl       #0x18c0
+0009eb30  1f1c0072  tst      w0, #0xff
+0009eb34  00020054  b.eq     #0x9eb74
+0009eb38  aaa0fd97  bl       #0x6de0
+0009eb3c  1f1c0072  tst      w0, #0xff
+0009eb40  c1000054  b.ne     #0x9eb58
+0009eb44  ff340094  bl       #0xabf40
+0009eb48  1f1c0072  tst      w0, #0xff
+0009eb4c  60000054  b.eq     #0x9eb58
+0009eb50  dccbfd97  bl       #0x11ac0
+0009eb54  f6340094  bl       #0xabf2c
+0009eb58  fa340094  bl       #0xabf40
+0009eb5c  1f1c0072  tst      w0, #0xff
+0009eb60  a0000054  b.eq     #0x9eb74
+0009eb64  810200f0  adrp     x1, #0xf1000
+0009eb68  e2230a91  add      x2, sp, #0x288
+0009eb6c  21f43191  add      x1, x1, #0xc7d
+0009eb70  fb340094  bl       #0xabf5c
+0009eb74  62020090  adrp     x2, #0xea000
+0009eb78  e0830491  add      x0, sp, #0x120
+0009eb7c  42cc2b91  add      x2, x2, #0xaf3
+0009eb80  e3230a91  add      x3, sp, #0x288
+0009eb84  01108052  mov      w1, #0x80
+0009eb88  fb9afd97  bl       #0x5774
+0009eb8c  e0830491  add      x0, sp, #0x120
+0009eb90  30060014  b        #0xa0450
+
+== bypass join and post-precheck authorization path: raw 0x9eb94..0x9ec60 ==
+0009eb94  68020034  cbz      w8, #0x9ebe0
+0009eb98  4a8bfd97  bl       #0x18c0
+0009eb9c  1f1c0072  tst      w0, #0xff
+0009eba0  00020054  b.eq     #0x9ebe0
+0009eba4  8fa0fd97  bl       #0x6de0
+0009eba8  1f1c0072  tst      w0, #0xff
+0009ebac  c1000054  b.ne     #0x9ebc4
+0009ebb0  e4340094  bl       #0xabf40
+0009ebb4  1f1c0072  tst      w0, #0xff
+0009ebb8  60000054  b.eq     #0x9ebc4
+0009ebbc  c1cbfd97  bl       #0x11ac0
+0009ebc0  db340094  bl       #0xabf2c
+0009ebc4  df340094  bl       #0xabf40
+0009ebc8  1f1c0072  tst      w0, #0xff
+0009ebcc  a0000054  b.eq     #0x9ebe0
+0009ebd0  a10200d0  adrp     x1, #0xf4000
+0009ebd4  0000b052  mov      w0, #-0x80000000
+0009ebd8  21c80591  add      x1, x1, #0x172
+0009ebdc  ca89fd97  bl       #0x1304
+0009ebe0  fca8fd97  bl       #0x8fd0
+0009ebe4  1f1c0072  tst      w0, #0xff
+0009ebe8  60030054  b.eq     #0x9ec54
+0009ebec  e0230a91  add      x0, sp, #0x288
+0009ebf0  492f0094  bl       #0xaa914
+0009ebf4  1f1c0072  tst      w0, #0xff
+0009ebf8  40010054  b.eq     #0x9ec20
+0009ebfc  f5d2fd97  bl       #0x137d0
+0009ec00  1f1c0072  tst      w0, #0xff
+0009ec04  e0000054  b.eq     #0x9ec20
+0009ec08  82f0fd97  bl       #0x1ae10
+0009ec0c  1f1c0072  tst      w0, #0xff
+0009ec10  81000054  b.ne     #0x9ec20
+0009ec14  93f0fd97  bl       #0x1ae60
+0009ec18  1f1c0072  tst      w0, #0xff
+0009ec1c  c0250054  b.eq     #0x9f0d4
+0009ec20  f4c0fe97  bl       #0x4eff0
+0009ec24  08781f12  and      w8, w0, #0xfffffffe
+0009ec28  1f090071  cmp      w8, #2
+0009ec2c  41010054  b.ne     #0x9ec54
+0009ec30  74360094  bl       #0xac600
+0009ec34  f60300aa  mov      x22, x0
+0009ec38  db350094  bl       #0xac3a4
+0009ec3c  29270054  b.ls     #0x9f120
+0009ec40  210300b0  adrp     x1, #0x103000
+0009ec44  e0230a91  add      x0, sp, #0x288
+0009ec48  21201091  add      x1, x1, #0x408
+0009ec4c  7e350094  bl       #0xac244
+0009ec50  e00a00b4  cbz      x0, #0x9edac
+0009ec54  7b370094  bl       #0xaca40
+0009ec58  f60300aa  mov      x22, x0
+0009ec5c  08f87fd3  lsl      x8, x0, #1
+
+== locked flashing refusal: raw 0x9f0d4..0x9f0f8 ==
+0009f0d4  420200d0  adrp     x2, #0xe9000
+0009f0d8  641100b0  adrp     x4, #0x2cc000
+0009f0dc  42583191  add      x2, x2, #0xc56
+0009f0e0  84d00991  add      x4, x4, #0x274
+0009f0e4  e0c30891  add      x0, sp, #0x230
+0009f0e8  e3230a91  add      x3, sp, #0x288
+0009f0ec  53350094  bl       #0xac638
+0009f0f0  e0c30891  add      x0, sp, #0x230
+0009f0f4  d7040014  b        #0xa0450
+
+== getvar secure use of 0x137d0: raw 0x9d010..0x9d09c ==
+0009d010  f0affd97  bl       #0x8fd0
+0009d014  930200d0  adrp     x19, #0xef000
+0009d018  1f1c0072  tst      w0, #0xff
+0009d01c  73ae2691  add      x19, x19, #0x9ab
+0009d020  c0000054  b.eq     #0x9d038
+0009d024  e00200f0  adrp     x0, #0xfc000
+0009d028  810200d0  adrp     x1, #0xef000
+0009d02c  00a80b91  add      x0, x0, #0x2ea
+0009d030  21ac2691  add      x1, x1, #0x9ab
+0009d034  db330094  bl       #0xa9fa0
+0009d038  751100d0  adrp     x21, #0x2cb000
+0009d03c  620200d0  adrp     x2, #0xeb000
+0009d040  b5d23e91  add      x21, x21, #0xfb4
+0009d044  630200d0  adrp     x3, #0xeb000
+0009d048  b6020291  add      x22, x21, #0x80
+0009d04c  421c1191  add      x2, x2, #0x447
+0009d050  63141291  add      x3, x3, #0x485
+0009d054  e00316aa  mov      x0, x22
+0009d058  fa3b0094  bl       #0xac040
+0009d05c  600200f0  adrp     x0, #0xec000
+0009d060  e10316aa  mov      x1, x22
+0009d064  007c3a91  add      x0, x0, #0xe9f
+0009d068  ce330094  bl       #0xa9fa0
+0009d06c  20030090  adrp     x0, #0x101000
+0009d070  e10315aa  mov      x1, x21
+0009d074  00542a91  add      x0, x0, #0xa95
+0009d078  ca330094  bl       #0xa9fa0
+0009d07c  d5d9fd97  bl       #0x137d0
+0009d080  480200b0  adrp     x8, #0xe6000
+0009d084  1f1c0072  tst      w0, #0xff
+0009d088  08fd1f91  add      x8, x8, #0x7ff
+0009d08c  a00200b0  adrp     x0, #0xf2000
+0009d090  6102889a  csel     x1, x19, x8, eq
+0009d094  007c3291  add      x0, x0, #0xc9f
+0009d098  c2330094  bl       #0xa9fa0
+
+== lock-state helper used by disable_checkfw: raw 0x1ae10..0x1ae5c ==
+0001ae10  ff8300d1  sub      sp, sp, #0x20
+0001ae14  fe0b00f9  str      x30, [sp, #0x10]
+0001ae18  280800f0  adrp     x8, #0x121000
+0001ae1c  080140f9  ldr      x8, [x8]
+0001ae20  e80700f9  str      x8, [sp, #8]
+0001ae24  c81400b0  adrp     x8, #0x2b3000
+0001ae28  08897a39  ldrb     w8, [x8, #0xea2]
+0001ae2c  e80700b9  str      w8, [sp, #4]
+0001ae30  e90740f9  ldr      x9, [sp, #8]
+0001ae34  280800f0  adrp     x8, #0x121000
+0001ae38  080140f9  ldr      x8, [x8]
+0001ae3c  080109eb  subs     x8, x8, x9
+0001ae40  41000054  b.ne     #0x1ae48
+0001ae44  02000014  b        #0x1ae4c
+0001ae48  d598ff97  bl       #0x119c
+0001ae4c  e00740b9  ldr      w0, [sp, #4]
+0001ae50  fe0b40f9  ldr      x30, [sp, #0x10]
+0001ae54  ff830091  add      sp, sp, #0x20
+0001ae58  c0035fd6  ret
+
+== second post-precheck state helper: raw 0x1ae60..0x1aeac ==
+0001ae60  ff8300d1  sub      sp, sp, #0x20
+0001ae64  fe0b00f9  str      x30, [sp, #0x10]
+0001ae68  280800f0  adrp     x8, #0x121000
+0001ae6c  080140f9  ldr      x8, [x8]
+0001ae70  e80700f9  str      x8, [sp, #8]
+0001ae74  c81400b0  adrp     x8, #0x2b3000
+0001ae78  088d7a39  ldrb     w8, [x8, #0xea3]
+0001ae7c  e80700b9  str      w8, [sp, #4]
+0001ae80  e90740f9  ldr      x9, [sp, #8]
+0001ae84  280800f0  adrp     x8, #0x121000
+0001ae88  080140f9  ldr      x8, [x8]
+0001ae8c  080109eb  subs     x8, x8, x9
+0001ae90  41000054  b.ne     #0x1ae98
+0001ae94  02000014  b        #0x1ae9c
+0001ae98  c198ff97  bl       #0x119c
+0001ae9c  e00740b9  ldr      w0, [sp, #4]
+0001aea0  fe0b40f9  ldr      x30, [sp, #0x10]
+0001aea4  ff830091  add      sp, sp, #0x20
+0001aea8  c0035fd6  ret
+
+== disable_checkfw locked gate and flag write: raw 0xa49fc..0xa4a3c ==
+000a49fc  05d9fd97  bl       #0x1ae10
+000a4a00  1f1c0072  tst      w0, #0xff
+000a4a04  00010054  b.eq     #0xa4a24
+000a4a08  281100f0  adrp     x8, #0x2cb000
+000a4a0c  29008052  mov      w9, #1
+000a4a10  09813b39  strb     w9, [x8, #0xee0]
+000a4a14  4d1d0094  bl       #0xabf48
+000a4a18  21010054  b.ne     #0xa4a3c
+000a4a1c  fe0b40f9  ldr      x30, [sp, #0x10]
+000a4a20  751d0014  b        #0xabff4
+000a4a24  491d0094  bl       #0xabf48
+000a4a28  a1000054  b.ne     #0xa4a3c
+000a4a2c  fe0b40f9  ldr      x30, [sp, #0x10]
+000a4a30  80020090  adrp     x0, #0xf4000
+000a4a34  00bc0a91  add      x0, x0, #0x2af
+000a4a38  a51d0014  b        #0xac0cc
+
+== partition jump table at 0x1062bc ==
+type 1: byte=0x00 target=0x9b9c4
+type 2: byte=0x11 target=0x9ba08
+type 3: byte=0x06 target=0x9b9dc
+type 4: byte=0x15 target=0x9ba18
+type 5: byte=0x0a target=0x9b9ec
+
+== UTF-16LE recognized partition tables ==
+table 0x106958
+  0x106958: 0x103cf0 'abl'
+  0x106960: 0x1033e6 'xbl_config'
+  0x106968: 0x10344c 'uefisecapp'
+  0x106970: 0x10369e 'keymaster'
+  0x106978: 0x103950 'uefi'
+  0x106980: 0x10333e 'multiimgoem'
+  0x106988: 0x103a62 'imagefv'
+  0x106990: 0x103782 'aop_config'
+  0x106998: 0x103a52 'storsec'
+  0x1069a0: 0x103b06 'devcfg'
+table 0x1069a8
+  0x1069a8: 0x10377a 'aop'
+  0x1069b0: 0x103a26 'tz'
+  0x1069b8: 0x1033fc 'qupfw'
+  0x1069c0: 0x103b14 'featenabler'
+  0x1069c8: 0x103824 'cpucp'
+  0x1069d0: 0x103230 'shrm'
+
+== security-state strings and initial global bytes ==
+0xef9ab: b'no' (no)
+0xe67ff: b'yes' (yes)
+0xf42af: b'CmdDisableCheckfw not allowed in Lock State' (CmdDisableCheckfw not allowed in Lock State)
+0xe9c56: b'Flashing of %s is not allowed in %a state' (Flashing of %s is not allowed in %a state)
+0xfe489: b'\x7fELF'
+0x2cbee0 initial byte: 0x0
+raw little-endian qword 0x2cbee0 hits: none
+raw little-endian qword 0x2cbeec hits: none
+
+== constant-base code accesses to selector/bypass globals ==
+0x9b99c: partition selector EA=0x2cbeec ldr w8, [x8, #0xeec]
+0x9e978: partition selector EA=0x2cbeec str w8, [x23, #0xeec]
+0x9e9cc: partition selector EA=0x2cbeec str w8, [x23, #0xeec]
+0x9ea68: partition selector EA=0x2cbeec str w8, [x23, #0xeec]
+0x9eac8: partition selector EA=0x2cbeec str w8, [x23, #0xeec]
+0x9eafc: partition selector EA=0x2cbeec str w8, [x23, #0xeec]
+0x9eb0c: disable_checkfw byte EA=0x2cbee0 ldrb w8, [x8, #0xee0]
+0xa4a10: disable_checkfw byte EA=0x2cbee0 strb w9, [x8, #0xee0]
+
+== direct BL xrefs to 0x9b904 (aligned raw scan) ==
+0x9eb20: bl #0x9b904

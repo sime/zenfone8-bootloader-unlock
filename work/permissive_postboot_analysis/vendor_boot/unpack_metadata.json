@@ -1,0 +1,49 @@
+{
+  "image": "/Users/smales/Development/zenfone8/work/raw/zf10_52_vendor_boot.img",
+  "image_size": 100663296,
+  "image_sha256": "c1ad6dc3a08183e1d787a69b8dd844a5cf3cb6d065bfb75773951237ef9c0e44",
+  "header_version": 4,
+  "header_size": 2128,
+  "page_size": 4096,
+  "kernel_addr": 32768,
+  "ramdisk_addr": 16777216,
+  "vendor_ramdisk_size": 8742369,
+  "vendor_ramdisk_offset": 4096,
+  "vendor_ramdisk_sha256": "b79c7c0330d20e3333b012df9b980721695ae887b3e53020c8497b97d0760d9e",
+  "cmdline": "video=vfb:640x400,bpp=32,memsize=3072000 qcom_geni_serial.con_enabled=0 firmware_class.path=/vendor/firmware bootconfig",
+  "tags_addr": 256,
+  "board": "",
+  "dtb_size": 2874347,
+  "dtb_offset": 8749056,
+  "dtb_addr": 32505856,
+  "dtb_sha256": "749c1f425e7f1579ebab88de6e5f7c9ac33d2236e0252ba9dd209b0cf6d723f5",
+  "ramdisk_table_offset": 11624448,
+  "ramdisk_table_count": 1,
+  "ramdisk_table_entry_size": 108,
+  "ramdisk_table_size": 108,
+  "bootconfig_offset": 11628544,
+  "bootconfig_size": 85,
+  "bootconfig_end_exclusive": 11628629,
+  "bootconfig_sha256": "fbab70e49b81a2c679a7802d8e27712323ed79a2a7116bab037cf29b5198cba6",
+  "ramdisk_table": [
+    {
+      "index": 0,
+      "ramdisk_size": 8742369,
+      "ramdisk_offset": 0,
+      "ramdisk_type": 1,
+      "ramdisk_name": "",
+      "board_id": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "codec": "lz4",
+      "compressed_sha256": "b79c7c0330d20e3333b012df9b980721695ae887b3e53020c8497b97d0760d9e",
+      "cpio_size": 29493504,
+      "cpio_sha256": "648d95e4b20a4190a0f492a8fd3019da9e65660ce2fc3c23f95d9d59735a2bde",
+      "cpio_entry_count_including_trailer": 304,
+      "root": "/Users/smales/Development/zenfone8/work/permissive_postboot_analysis/vendor_boot/fragments/00_fragment_0/root"
+    }
+  ]
+}

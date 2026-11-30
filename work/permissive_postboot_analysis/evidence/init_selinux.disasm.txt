@@ -1,0 +1,17 @@
+Source: init.disasm.txt; inclusive VA range 0x1362c0..0x1362fc
+  1362c0: 540000a1     	b.ne	0x1362d4 <_ZNSt3__16vectorIPKcNS_9allocatorIS2_EEE24__emplace_back_slow_pathIJS2_EEEvDpOT_+0x2d18>
+  1362c4: 528000c0     	mov	w0, #0x6                // =6
+  1362c8: aa1f03e1     	mov	x1, xzr
+  1362cc: 9402fa99     	bl	0x1f4d30 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+  1362d0: 37003500     	tbnz	w0, #0x0, 0x136970 <_ZNSt3__16vectorIPKcNS_9allocatorIS2_EEE24__emplace_back_slow_pathIJS2_EEEvDpOT_+0x33b4>
+  1362d4: 94030349     	bl	0x1f6ff8 <security_getenforce@plt>
+  1362d8: 7100041f     	cmp	w0, #0x1
+  1362dc: 54000100     	b.eq	0x1362fc <_ZNSt3__16vectorIPKcNS_9allocatorIS2_EEE24__emplace_back_slow_pathIJS2_EEEvDpOT_+0x2d40>
+  1362e0: 52800020     	mov	w0, #0x1                // =1
+  1362e4: 9403034b     	bl	0x1f7010 <security_setenforce@plt>
+  1362e8: 340000a0     	cbz	w0, 0x1362fc <_ZNSt3__16vectorIPKcNS_9allocatorIS2_EEE24__emplace_back_slow_pathIJS2_EEEvDpOT_+0x2d40>
+  1362ec: 528000c0     	mov	w0, #0x6                // =6
+  1362f0: aa1f03e1     	mov	x1, xzr
+  1362f4: 9402fa8f     	bl	0x1f4d30 <_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc@plt>
+  1362f8: 37003880     	tbnz	w0, #0x0, 0x136a08 <_ZNSt3__16vectorIPKcNS_9allocatorIS2_EEE24__emplace_back_slow_pathIJS2_EEEvDpOT_+0x344c>
+  1362fc: 6f00e400     	movi	v0.2d, #0000000000000000

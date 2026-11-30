@@ -1,0 +1,156 @@
+Offline SELinux policy query evidence
+policy: /Users/smales/Development/zenfone8/work/recovery_analysis/root/sepolicy
+sha256: 7ca8580f9bb3a02b897f5949b40ec49a9651c560a262fa7a409555ce55903299
+tool: SETools 4.5.1 (659ec47aba0126e3a198362ed1659bf600c067eb), libsepol 3.8 (71aec30d068789e856e7cc429b620ae1cfa890f1)
+version=30 mls=True types=2908 allows=56331 handle_unknown=deny
+permissive types: none
+asuskey_block_device attributes: dev_type
+update_engine_common expanded members: recovery, update_engine
+dev_type expanded member count: 205; contains asuskey_block_device: true
+
+## recovery all blk_file rules
+command: sesearch --allow -s recovery -c blk_file
+exit=0
+allow recovery boot_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow recovery dev_type:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow recovery recovery_block_device:blk_file getattr;
+allow recovery root_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow recovery system_block_device:blk_file getattr;
+allow recovery vendor_ab_block_device:blk_file getattr;
+allow recovery vendor_custom_ab_block_device:blk_file getattr;
+allow recovery vendor_gpt_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow recovery vendor_mdtp_device:blk_file getattr;
+allow recovery vendor_modem_block_device:blk_file getattr;
+allow recovery vendor_xbl_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common boot_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common dm_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common misc_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common recovery_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common super_block_device_type:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common system_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_custom_ab_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_modem_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_ssd_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_uefi_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_xbl_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+
+## adbd all blk_file rules
+command: sesearch --allow -s adbd -c blk_file
+exit=0
+
+## update_engine all blk_file rules
+command: sesearch --allow -s update_engine -c blk_file
+exit=0
+allow update_engine boot_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine loop_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine misc_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine recovery_block_device:blk_file getattr;
+allow update_engine root_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine system_block_device:blk_file getattr;
+allow update_engine vendor_ab_block_device:blk_file getattr;
+allow update_engine vendor_custom_ab_block_device:blk_file getattr;
+allow update_engine vendor_gpt_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine vendor_mdtp_device:blk_file getattr;
+allow update_engine vendor_modem_block_device:blk_file getattr;
+allow update_engine vendor_xbl_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common boot_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common dm_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common misc_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common recovery_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common super_block_device_type:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common system_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_custom_ab_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_modem_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_ssd_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_uefi_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow update_engine_common vendor_xbl_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+
+## shell all blk_file rules
+command: sesearch --allow -s shell -c blk_file
+exit=0
+allow shell dev_type:blk_file getattr;
+
+## su all blk_file rules
+command: sesearch --allow -s su -c blk_file
+exit=0
+
+## all sources allowed asuskey blk_file access
+command: sesearch --allow -t asuskey_block_device -c blk_file
+exit=0
+allow apexd dev_type:blk_file getattr;
+allow dumpstate dev_type:blk_file getattr;
+allow e2fs dev_type:blk_file getattr;
+allow fsck dev_type:blk_file getattr;
+allow fsck_untrusted dev_type:blk_file getattr;
+allow init dev_type:blk_file { getattr ioctl lock map open read watch watch_reads };
+allow recovery dev_type:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shell dev_type:blk_file getattr;
+allow ueventd dev_type:blk_file { create getattr relabelfrom relabelto setattr unlink };
+allow vendor_init dev_type:blk_file getattr;
+allow writekey asuskey_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+
+## writekey blk_file rules
+command: sesearch --allow -s writekey -c blk_file
+exit=0
+allow writekey asuskey_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };
+
+## recovery type transitions
+command: sesearch --type_transition -s recovery
+exit=0
+type_transition recovery crash_dump_exec:process crash_dump;
+type_transition recovery postinstall_exec:process postinstall;
+type_transition recovery postinstall_file:process postinstall;
+
+## recovery process rules
+command: sesearch --allow -s recovery -c process
+exit=0
+allow domain crash_dump:process { rlimitinh sigchld siginh transition };
+allow domain init:process sigchld;
+allow recovery kernel:process setsched;
+allow recovery recovery:process { fork getattr getcap getpgid getsched getsession setcap setfscreate setpgid setrlimit setsched sigchld sigkill signal signull sigstop };
+allow update_engine_common postinstall:process { rlimitinh siginh sigkill signal sigstop transition };
+
+## recovery file execute rules
+command: sesearch --allow -s recovery -c file -p execute,entrypoint,execute_no_trans
+exit=0
+allow coredomain system_file:file { execute getattr map open read };
+allow domain crash_dump_exec:file { execute getattr map open read };
+allow domain system_file:file { execute getattr map open read };
+allow domain system_lib_file:file { execute getattr map open read };
+allow domain system_linker_exec:file { execute getattr map open read };
+allow domain vendor_file_type:file { execute getattr map open read };
+allow domain vndk_sp_file:file { execute getattr map open read };
+allow recovery rootfs:file { entrypoint execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow recovery system_file:file execute_no_trans;
+allow recovery tmpfs:file { append create execute execute_no_trans getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow recovery toolbox_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow recovery vendor_file:file { execute getattr map open read };
+allow update_engine_common postinstall_exec:file { execute getattr map open read };
+allow update_engine_common postinstall_file:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+allow update_engine_common shell_exec:file { execute execute_no_trans getattr ioctl lock map open read watch watch_reads };
+
+## all property_service rules targeting vendor_asus_unlock_prop
+command: sesearch --allow -t vendor_asus_unlock_prop -c property_service
+exit=0
+allow init property_type:property_service set;
+allow vendor_init vendor_asus_unlock_prop:property_service set;
+allow writekey vendor_asus_unlock_prop:property_service set;
+
+## set permission targeting vendor_asus_unlock_prop
+command: sesearch --allow -t vendor_asus_unlock_prop -c property_service -p set
+exit=0
+allow init property_type:property_service set;
+allow vendor_init vendor_asus_unlock_prop:property_service set;
+allow writekey vendor_asus_unlock_prop:property_service set;
+
+## recovery rules targeting vendor_asus_unlock_prop
+command: sesearch --allow -s recovery -t vendor_asus_unlock_prop -c property_service
+exit=0
+
+## adbd rules targeting vendor_asus_unlock_prop
+command: sesearch --allow -s adbd -t vendor_asus_unlock_prop -c property_service
+exit=0
+
+## shell rules targeting vendor_asus_unlock_prop
+command: sesearch --allow -s shell -t vendor_asus_unlock_prop -c property_service
+exit=0

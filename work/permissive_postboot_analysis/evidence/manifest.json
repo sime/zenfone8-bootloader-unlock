@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "purpose": "Focused, regenerable evidence for PERMISSIVE_POSTBOOT_AUDIT.md",
+  "file_count": 28,
+  "files": [
+    {
+      "source": "producer_analysis/DMClient/jadx/resources/AndroidManifest.xml",
+      "destination": "DMClient/AndroidManifest.xml",
+      "size": 20489,
+      "sha256": "e096127403f8070b0edc292aa305ff9c99e7f71b741a9017eb480e52dbfae2ff"
+    },
+    {
+      "source": "producer_analysis/DMClient/jadx/sources/com/asus/dm/c2dm/UnlockService.java",
+      "destination": "DMClient/UnlockService.java",
+      "size": 8426,
+      "sha256": "7ba0cd4a7e979ec45ffda351bf3188bcadc148fb3e7d4e80cae782959fd71b65"
+    },
+    {
+      "source": "producer_analysis/DMClient/UnlockService.fallback.java",
+      "destination": "DMClient/UnlockService.fallback.java",
+      "size": 13156,
+      "sha256": "c2b5c3d2a6f54835c03aa0bbd90a50848bb5a440aa5242053ea64c440791d9f0"
+    },
+    {
+      "source": "producer_analysis/DMClient/jadx/sources/e2/h.java",
+      "destination": "DMClient/AuthorizationHelper.java",
+      "size": 33234,
+      "sha256": "fe280b6a7263d1fd28524574da9f9e4d2bad0cd0508e8115a91ad8b20300a113"
+    },
+    {
+      "source": "producer_analysis/OpenBeta/jadx/resources/AndroidManifest.xml",
+      "destination": "OpenBeta/AndroidManifest.xml",
+      "size": 2651,
+      "sha256": "a45c4eb191ed54365f4672476bb1e0ab42cab89024a9862a63ef1b015bea415c"
+    },
+    {
+      "source": "producer_analysis/OpenBeta/jadx/sources/com/asus/unlockservice/IAsusUnlockService.java",
+      "destination": "OpenBeta/IAsusUnlockService.java",
+      "size": 12848,
+      "sha256": "cf66c26b3fdae8e1f47f8df1027a2ab92e7475afd420b6eb2f3c367ca9e2a513"
+    },
+    {
+      "source": "producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/unlockservice/IAsusUnlockService.java",
+      "destination": "OpenBeta/IAsusUnlockService.fallback.java",
+      "size": 24131,
+      "sha256": "76ab04a394cea611b857f87da1796be2309928547f3433a08a9fa94e5f96b8cd"
+    },
+    {
+      "source": "producer_analysis/OpenBeta/jadx/sources/com/asus/openbeta2/utils/Utils.java",
+      "destination": "OpenBeta/Utils.java",
+      "size": 8310,
+      "sha256": "c9dd141b0a20e0d743f0d342e6f6d403fd22cf416ed25db1bd96b8e56e81c384"
+    },
+    {
+      "source": "producer_analysis/OpenBeta/jadx/sources/com/asus/openbeta2/utils/BindService.java",
+      "destination": "OpenBeta/BindService.java",
+      "size": 3618,
+      "sha256": "16ede9204ed1525a71bef4a041c14f29f7cb35742362b59e83ca4520e9f58a2b"
+    },
+    {
+      "source": "producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/openbeta2/utils/Utils.java",
+      "destination": "OpenBeta/Utils.fallback.java",
+      "size": 15920,
+      "sha256": "9f3cf0f1e80add12aebf51fbe032516c83da2bf426c472c89af71314e49e2370"
+    },
+    {
+      "source": "producer_analysis/OpenBeta/jadx_fallback/sources/com/asus/openbeta2/utils/BindService.java",
+      "destination": "OpenBeta/BindService.fallback.java",
+      "size": 4926,
+      "sha256": "fb89c6bed8677eec388fd3291873151541dd79d461a962e690a42deeeeedc490"
+    },
+    {
+      "source": "producer_analysis/libunlock32.disasm.txt",
+      "destination": "native/libunlock32.disasm.txt",
+      "size": 129,
+      "sha256": "e908e6bf0418382c0dbeca20727c3e6b4bd096f8d6dc810f60fc36b3242a0d28"
+    },
+    {
+      "source": "producer_analysis/libunlock32.elf.txt",
+      "destination": "native/libunlock32.elf.txt",
+      "size": 3453,
+      "sha256": "c0bdf8bcbfd110d7f59d2fb949422f93a7c969c4e52b56ad37687e77258b028d"
+    },
+    {
+      "source": "producer_analysis/libunlock32.thumb.txt",
+      "destination": "native/libunlock32.thumb.txt",
+      "size": 9674,
+      "sha256": "9946885075360d8995672e44889cc2082ed643c3199514bff6402dcaeba4c266"
+    },
+    {
+      "source": "producer_analysis/libunlock64.disasm.txt",
+      "destination": "native/libunlock64.disasm.txt",
+      "size": 20744,
+      "sha256": "f25de5638094cb91134c5fb25c0e0b3334bbc4cd0dd55116336611c3c057e483"
+    },
+    {
+      "source": "producer_analysis/libunlock64.elf.txt",
+      "destination": "native/libunlock64.elf.txt",
+      "size": 3855,
+      "sha256": "4e8b58e9ff858fa3be48162e31f1654bd17c8a6640a377b09c766383504c016b"
+    },
+    {
+      "source": "system_root/system/etc/init/init.asus.unlock.rc",
+      "destination": "config/init.asus.unlock.rc",
+      "size": 265,
+      "sha256": "bc5411c98a65a6c63eedc9c84a3c30d660580fc4fa6e72e7896450b1b3eee541"
+    },
+    {
+      "source": "system_root/system/build.prop",
+      "destination": "config/system.build.prop",
+      "size": 12883,
+      "sha256": "c79f4fe536c8039bbd5427f226b6067caee6f88de96670b5ee0154b81acebc76"
+    },
+    {
+      "source": "system_root/system/etc/selinux/plat_file_contexts",
+      "destination": "config/plat_file_contexts",
+      "size": 42939,
+      "sha256": "7a18fe6f482b014df82c7b7b0cb03338ce63dfc8c2da4e2217bf6c81f98d032c"
+    },
+    {
+      "source": "vendor_root/etc/init/hw/init.asus.rc",
+      "destination": "config/vendor.init.asus.rc",
+      "size": 27210,
+      "sha256": "e12957606dba22a2621eadda5b225eaa99b5b5149fd83d7329316f04d1d77ed5"
+    },
+    {
+      "source": "vendor_root/build.prop",
+      "destination": "config/vendor.build.prop",
+      "size": 15783,
+      "sha256": "56f9026267941c4970698c5d622954f923da193a80f764701d7cc810d189f69f"
+    },
+    {
+      "source": "vendor_root/etc/ueventd.rc",
+      "destination": "config/vendor.ueventd.rc",
+      "size": 32730,
+      "sha256": "f35c8338c166e0a48269d7d436058cc39384522cc97aa5e60481ecf856dcaa64"
+    },
+    {
+      "source": "vendor_root/etc/selinux/vendor_file_contexts",
+      "destination": "config/vendor_file_contexts",
+      "size": 108089,
+      "sha256": "e755b5e601384e4650f517a3b0db1a9ef562fca03de82268b5f3b938571224cb"
+    },
+    {
+      "source": "vendor_root/etc/selinux/vendor_property_contexts",
+      "destination": "config/vendor_property_contexts",
+      "size": 48243,
+      "sha256": "6c7655b9a5b86a84d1576694863c3c2a746d1c6de9bcbdb332d85a4dbff8046b"
+    },
+    {
+      "source": "adbd_apex/root/etc/init.rc",
+      "destination": "config/adbd_apex.init.rc",
+      "size": 181,
+      "sha256": "8c4616cf413f243405836e49366a665b7fc363941fd334d7b9a2e760eea05003"
+    },
+    {
+      "source": [
+        "producer_analysis/OpenBeta/jadx/sources",
+        "producer_analysis/OpenBeta/jadx_fallback/sources"
+      ],
+      "destination": "OpenBeta/writeSignKey_search.txt",
+      "needle": "writeSignKey",
+      "java_files": 3382,
+      "matching_lines": 13,
+      "size": 2382,
+      "sha256": "dec9c825b237074f53d306f72591dafbb383a35bc05aab221fc2e3a91487a019"
+    },
+    {
+      "source": "init.disasm.txt",
+      "destination": "init_selinux.disasm.txt",
+      "range": [
+        1270464,
+        1270524
+      ],
+      "instructions": 16,
+      "size": 1369,
+      "sha256": "5135ba85a17b90f6da25b969a1e9d566842fc0aafd0152a25213e2a1bf0e5bb5"
+    },
+    {
+      "source": "adbd.disasm.txt",
+      "destination": "adbd_uid.disasm.txt",
+      "range": [
+        631776,
+        631840
+      ],
+      "instructions": 17,
+      "size": 937,
+      "sha256": "8541926ff06448f1f1a8f39ece4b6e6905d709cbb06efa6eaeea45041816b0bb"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+; writeNativeSign candidate, Thumb; first RX LOAD maps file offset = VA - 0x1000
+000019d0: 2de9f043   push.w     {r4, r5, r6, r7, r8, sb, lr}
+000019d4: 97b0       sub        sp, #0x5c
+000019d6: 5449       ldr        r1, [pc, #0x150]
+000019d8: 9046       mov        r8, r2
+000019da: 544a       ldr        r2, [pc, #0x150]
+000019dc: 0546       mov        r5, r0
+000019de: 5448       ldr        r0, [pc, #0x150]
+000019e0: 7944       add        r1, pc
+000019e2: 7a44       add        r2, pc
+000019e4: 7844       add        r0, pc
+000019e6: 0068       ldr        r0, [r0]
+000019e8: 0068       ldr        r0, [r0]
+000019ea: 1690       str        r0, [sp, #0x58]
+000019ec: 0620       movs       r0, #6
+000019ee: 00f000e9   blx        #0x1bf0
+000019f2: 2868       ldr        r0, [r5]
+000019f4: 4146       mov        r1, r8
+000019f6: 0022       movs       r2, #0
+000019f8: d0f8e032   ldr.w      r3, [r0, #0x2e0]
+000019fc: 2846       mov        r0, r5
+000019fe: 9847       blx        r3
+00001a00: 10b3       cbz        r0, #0x1a48
+00001a02: 8146       mov        sb, r0
+00001a04: 4b48       ldr        r0, [pc, #0x12c]
+00001a06: 4c49       ldr        r1, [pc, #0x130]
+00001a08: 7844       add        r0, pc
+00001a0a: 7944       add        r1, pc
+00001a0c: 00f008e9   blx        #0x1c20
+00001a10: 10b3       cbz        r0, #0x1a58
+00001a12: 0746       mov        r7, r0
+00001a14: 2868       ldr        r0, [r5]
+00001a16: 4146       mov        r1, r8
+00001a18: d0f8ac22   ldr.w      r2, [r0, #0x2ac]
+00001a1c: 2846       mov        r0, r5
+00001a1e: 9047       blx        r2
+00001a20: 4649       ldr        r1, [pc, #0x118]
+00001a22: 0446       mov        r4, r0
+00001a24: 464a       ldr        r2, [pc, #0x118]
+00001a26: 0620       movs       r0, #6
+00001a28: 7944       add        r1, pc
+00001a2a: 2346       mov        r3, r4
+00001a2c: 7a44       add        r2, pc
+00001a2e: 00f0e0e8   blx        #0x1bf0
+00001a32: 012c       cmp        r4, #1
+00001a34: 1adb       blt        #0x1a6c
+00001a36: 4e46       mov        r6, sb
+00001a38: 16f9010b   ldrsb      r0, [r6], #1
+00001a3c: 3946       mov        r1, r7
+00001a3e: 00f0f8e8   blx        #0x1c30
+00001a42: 013c       subs       r4, #1
+00001a44: f8d1       bne        #0x1a38
+00001a46: 1be0       b          #0x1a80
+00001a48: 4349       ldr        r1, [pc, #0x10c]
+00001a4a: 0620       movs       r0, #6
+00001a4c: 434a       ldr        r2, [pc, #0x10c]
+00001a4e: 7944       add        r1, pc
+00001a50: 7a44       add        r2, pc
+00001a52: 00f0cee8   blx        #0x1bf0
+00001a56: 20e0       b          #0x1a9a
+00001a58: 3c49       ldr        r1, [pc, #0xf0]
+00001a5a: 0620       movs       r0, #6
+00001a5c: 3c4a       ldr        r2, [pc, #0xf0]
+00001a5e: 3d4b       ldr        r3, [pc, #0xf4]
+00001a60: 7944       add        r1, pc
+00001a62: 7a44       add        r2, pc
+00001a64: 7b44       add        r3, pc
+00001a66: 00f0c4e8   blx        #0x1bf0
+00001a6a: 0ee0       b          #0x1a8a
+00001a6c: 44b1       cbz        r4, #0x1a80
+00001a6e: 3549       ldr        r1, [pc, #0xd4]
+00001a70: 0620       movs       r0, #6
+00001a72: 354a       ldr        r2, [pc, #0xd4]
+00001a74: 0023       movs       r3, #0
+00001a76: 7944       add        r1, pc
+00001a78: 0094       str        r4, [sp]
+00001a7a: 7a44       add        r2, pc
+00001a7c: 00f0b8e8   blx        #0x1bf0
+00001a80: 3846       mov        r0, r7
+00001a82: 00f0dee8   blx        #0x1c40
+00001a86: 00f0e4e8   blx        #0x1c50
+00001a8a: 2868       ldr        r0, [r5]
+00001a8c: 4146       mov        r1, r8
+00001a8e: 4a46       mov        r2, sb
+00001a90: 0023       movs       r3, #0
+00001a92: d0f80073   ldr.w      r7, [r0, #0x300]
+00001a96: 2846       mov        r0, r5
+00001a98: b847       blx        r7
+00001a9a: 314c       ldr        r4, [pc, #0xc4]
+00001a9c: 3149       ldr        r1, [pc, #0xc4]
+00001a9e: 7c44       add        r4, pc
+00001aa0: 7944       add        r1, pc
+00001aa2: 2046       mov        r0, r4
+00001aa4: 00f0dce8   blx        #0x1c60
+00001aa8: 2f49       ldr        r1, [pc, #0xbc]
+00001aaa: 0620       movs       r0, #6
+00001aac: 2f4a       ldr        r2, [pc, #0xbc]
+00001aae: 2346       mov        r3, r4
+00001ab0: 7944       add        r1, pc
+00001ab2: 7a44       add        r2, pc
+00001ab4: 00f09ce8   blx        #0x1bf0
+00001ab8: 02ac       add        r4, sp, #8
+00001aba: 5021       movs       r1, #0x50
+00001abc: 2046       mov        r0, r4
+00001abe: 00f06ee8   blx        #0x1b9c
+00001ac2: 2b4e       ldr        r6, [pc, #0xac]
+00001ac4: 44f24025   movw       r5, #0x4240
+00001ac8: 6ff00407   mvn        r7, #4
+00001acc: c0f20f05   movt       r5, #0xf
+00001ad0: 7e44       add        r6, pc
+00001ad2: 2846       mov        r0, r5
+00001ad4: 00f0cce8   blx        #0x1c70
+00001ad8: 3046       mov        r0, r6
+00001ada: 2146       mov        r1, r4
+00001adc: 00f098e8   blx        #0x1c10
+00001ae0: 18b1       cbz        r0, #0x1aea
+00001ae2: bdf80800   ldrh.w     r0, [sp, #8]
+00001ae6: 3128       cmp        r0, #0x31
+00001ae8: 09d0       beq        #0x1afe
+00001aea: 0137       adds       r7, #1
+00001aec: f1d3       blo        #0x1ad2
+00001aee: 2149       ldr        r1, [pc, #0x84]
+00001af0: 0620       movs       r0, #6
+00001af2: 214a       ldr        r2, [pc, #0x84]
+00001af4: 7944       add        r1, pc
+00001af6: 7a44       add        r2, pc
+00001af8: 00f07ae8   blx        #0x1bf0
+00001afc: 08e0       b          #0x1b10
+00001afe: 1f49       ldr        r1, [pc, #0x7c]
+00001b00: 0620       movs       r0, #6
+00001b02: 1f4a       ldr        r2, [pc, #0x7c]
+00001b04: 1f4b       ldr        r3, [pc, #0x7c]
+00001b06: 7944       add        r1, pc
+00001b08: 7a44       add        r2, pc
+00001b0a: 7b44       add        r3, pc
+00001b0c: 00f070e8   blx        #0x1bf0
+00001b10: 1698       ldr        r0, [sp, #0x58]
+00001b12: 1d49       ldr        r1, [pc, #0x74]
+00001b14: 7944       add        r1, pc
+00001b16: 0968       ldr        r1, [r1]
+00001b18: 0968       ldr        r1, [r1]
+00001b1a: 8142       cmp        r1, r0
+00001b1c: 02d1       bne        #0x1b24
+00001b1e: 17b0       add        sp, #0x5c
+00001b20: bde8f083   pop.w      {r4, r5, r6, r7, r8, sb, pc}
+00001b24: 00f06ce8   blx        #0x1c00
+; JNI_OnLoad, Thumb; first RX LOAD maps file offset = VA - 0x1000
+000017c4: b0b5       push       {r4, r5, r7, lr}
+000017c6: 82b0       sub        sp, #8
+000017c8: 2949       ldr        r1, [pc, #0xa4]
+000017ca: 0546       mov        r5, r0
+000017cc: 294a       ldr        r2, [pc, #0xa4]
+000017ce: 2a48       ldr        r0, [pc, #0xa8]
+000017d0: 7944       add        r1, pc
+000017d2: 7a44       add        r2, pc
+000017d4: 7844       add        r0, pc
+000017d6: 0068       ldr        r0, [r0]
+000017d8: 0068       ldr        r0, [r0]
+000017da: 0190       str        r0, [sp, #4]
+000017dc: 0020       movs       r0, #0
+000017de: 0090       str        r0, [sp]
+000017e0: 0620       movs       r0, #6
+000017e2: 00f006ea   blx        #0x1bf0
+000017e6: 2868       ldr        r0, [r5]
+000017e8: 0424       movs       r4, #4
+000017ea: c0f20104   movt       r4, #1
+000017ee: 6946       mov        r1, sp
+000017f0: 2246       mov        r2, r4
+000017f2: 8369       ldr        r3, [r0, #0x18]
+000017f4: 2846       mov        r0, r5
+000017f6: 9847       blx        r3
+000017f8: 10b1       cbz        r0, #0x1800
+000017fa: 204a       ldr        r2, [pc, #0x80]
+000017fc: 7a44       add        r2, pc
+000017fe: 24e0       b          #0x184a
+00001800: 009d       ldr        r5, [sp]
+00001802: 2868       ldr        r0, [r5]
+00001804: 1e49       ldr        r1, [pc, #0x78]
+00001806: 8269       ldr        r2, [r0, #0x18]
+00001808: 7944       add        r1, pc
+0000180a: 2846       mov        r0, r5
+0000180c: 9047       blx        r2
+0000180e: 70b1       cbz        r0, #0x182e
+00001810: 0146       mov        r1, r0
+00001812: 2868       ldr        r0, [r5]
+00001814: 0523       movs       r3, #5
+00001816: d0f85cc3   ldr.w      ip, [r0, #0x35c]
+0000181a: 2846       mov        r0, r5
+0000181c: 1a4a       ldr        r2, [pc, #0x68]
+0000181e: 7a44       add        r2, pc
+00001820: e047       blx        ip
+00001822: b0f1ff3f   cmp.w      r0, #-1
+00001826: 05dd       ble        #0x1834
+00001828: 184a       ldr        r2, [pc, #0x60]
+0000182a: 7a44       add        r2, pc
+0000182c: 0fe0       b          #0x184e
+0000182e: 154a       ldr        r2, [pc, #0x54]
+00001830: 7a44       add        r2, pc
+00001832: 01e0       b          #0x1838
+00001834: 164a       ldr        r2, [pc, #0x58]
+00001836: 7a44       add        r2, pc
+00001838: 1649       ldr        r1, [pc, #0x58]
+0000183a: 0620       movs       r0, #6
+0000183c: 164b       ldr        r3, [pc, #0x58]
+0000183e: 7944       add        r1, pc
+00001840: 7b44       add        r3, pc
+00001842: 00f0d6e9   blx        #0x1bf0
+00001846: 154a       ldr        r2, [pc, #0x54]
+00001848: 7a44       add        r2, pc
+0000184a: 4ff0ff34   mov.w      r4, #-1
+0000184e: 1449       ldr        r1, [pc, #0x50]
+00001850: 0620       movs       r0, #6
+00001852: 7944       add        r1, pc
+00001854: 00f0cce9   blx        #0x1bf0
+00001858: 0198       ldr        r0, [sp, #4]
+0000185a: 1249       ldr        r1, [pc, #0x48]
+0000185c: 7944       add        r1, pc
+0000185e: 0968       ldr        r1, [r1]
+00001860: 0968       ldr        r1, [r1]
+00001862: 8142       cmp        r1, r0
+00001864: 02d1       bne        #0x186c
+00001866: 2046       mov        r0, r4
+00001868: 02b0       add        sp, #8
+0000186a: b0bd       pop        {r4, r5, r7, pc}
+0000186c: 00f0c8e9   blx        #0x1c00
+00001870: e5eeffff   mcr        p15, #7, pc, c5, c15, #7
+00001874: 36eeffff   mrc        p15, #1, apsr_nzcv, c6, c15, #7
+00001878: ac15       asrs       r4, r5, #0x16
+0000187a: 0000       movs       r0, r0

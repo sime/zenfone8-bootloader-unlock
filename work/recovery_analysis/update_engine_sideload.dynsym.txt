@@ -1,0 +1,621 @@
+
+work/recovery_analysis/root/system/bin/update_engine_sideload:	file format elf64-littleaarch64
+
+DYNAMIC SYMBOL TABLE:
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __libc_init
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __cxa_atexit
+0000000000000000      DF *UND*	0000000000000000              operator new(unsigned long)
+0000000000000000      DF *UND*	0000000000000000              android::base::GetBoolProperty(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool)
+0000000000000000      DF *UND*	0000000000000000              operator delete(void*)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __stack_chk_fail
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strlen
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memcpy
+0000000000000000      DF *UND*	0000000000000000              std::__1::__basic_string_common<true>::__throw_length_error() const
+0000000000000000      DF *UND*	0000000000000000              android::base::GetProperty(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(char const*, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(char const*)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              update_bootloader_message(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000000000      DF *UND*	0000000000000000              clear_bootloader_message(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000000000      DF *UND*	0000000000000000              long android::base::GetIntProperty<long>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, long, long, long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(unsigned long, unsigned long, char const*, unsigned long) const
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> std::__1::operator+<char, std::__1::char_traits<char>, std::__1::allocator<char>>(char const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::sentry::sentry(std::__1::basic_ostream<char, std::__1::char_traits<char>>&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::ios_base::getloc() const
+0000000000000000      DO *UND*	0000000000000000              std::__1::ctype<char>::id
+0000000000000000      DF *UND*	0000000000000000              std::__1::locale::use_facet(std::__1::locale::id&) const
+0000000000000000      DF *UND*	0000000000000000              std::__1::locale::~locale()
+0000000000000000      DF *UND*	0000000000000000              std::__1::ios_base::clear(unsigned int)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::sentry::~sentry()
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memset
+0000000000000000      DF *UND*	0000000000000000 (LIBLOG_R)   __android_log_set_logger
+0000000000000000      DF *UND*	0000000000000000              __cxa_guard_acquire
+0000000000000000      DF *UND*	0000000000000000 (LIBLOG_R)   __android_log_stderr_logger
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __open_2
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       syscall
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sscanf
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       unlink
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       close
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __errno
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       time
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       open
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fchmod
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strerror
+0000000000000000      DF *UND*	0000000000000000 (LIBLOG)     __android_log_print
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       dup
+0000000000000000  w   DF *UND*	0000000000000000 (LIBC_Q)     android_fdsan_close_with_tag
+0000000000000000  w   DF *UND*	0000000000000000 (LIBC_Q)     android_fdsan_create_owner_tag
+0000000000000000      DF *UND*	0000000000000000              __cxa_guard_release
+0000000000000000      DF *UND*	0000000000000000              android::base::EndsWith(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000 (LIBLOG)     __android_log_write
+0000000000000000      DF *UND*	0000000000000000 (LIBLOG)     __android_log_assert
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       abort
+0000000000000000      DF *UND*	0000000000000000              std::__1::__vector_base_common<true>::__throw_length_error() const
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memcmp
+0000000000000000  w   DF *UND*	0000000000000000 (LIBC_Q)     android_fdsan_exchange_owner_tag
+0000000000000000      DF *UND*	0000000000000000              std::__1::ios_base::init(void*)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::basic_streambuf()
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       gettimeofday
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       localtime_r
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(int)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(unsigned int)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::~basic_streambuf()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_iostream<char, std::__1::char_traits<char>>::~basic_iostream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ios<char, std::__1::char_traits<char>>::~basic_ios()
+0000000000000000      DF *UND*	0000000000000000              android::base::WriteFully(android::base::borrowed_fd, void const*, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::push_back(char)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::resize(unsigned long, char)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_iostream<char, std::__1::char_traits<char>>::~basic_iostream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_iostream<char, std::__1::char_traits<char>>::~basic_iostream()
+0000000000000000      DF *UND*	0000000000000000              non-virtual thunk to std::__1::basic_iostream<char, std::__1::char_traits<char>>::~basic_iostream()
+0000000000000000      DF *UND*	0000000000000000              non-virtual thunk to std::__1::basic_iostream<char, std::__1::char_traits<char>>::~basic_iostream()
+0000000000000000      DF *UND*	0000000000000000              virtual thunk to std::__1::basic_iostream<char, std::__1::char_traits<char>>::~basic_iostream()
+0000000000000000      DF *UND*	0000000000000000              virtual thunk to std::__1::basic_iostream<char, std::__1::char_traits<char>>::~basic_iostream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_istream<char, std::__1::char_traits<char>>::~basic_istream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_istream<char, std::__1::char_traits<char>>::~basic_istream()
+0000000000000000      DF *UND*	0000000000000000              virtual thunk to std::__1::basic_istream<char, std::__1::char_traits<char>>::~basic_istream()
+0000000000000000      DF *UND*	0000000000000000              virtual thunk to std::__1::basic_istream<char, std::__1::char_traits<char>>::~basic_istream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::~basic_ostream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::~basic_ostream()
+0000000000000000      DF *UND*	0000000000000000              virtual thunk to std::__1::basic_ostream<char, std::__1::char_traits<char>>::~basic_ostream()
+0000000000000000      DF *UND*	0000000000000000              virtual thunk to std::__1::basic_ostream<char, std::__1::char_traits<char>>::~basic_ostream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::imbue(std::__1::locale const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::setbuf(char*, long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::sync()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::showmanyc()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::xsgetn(char*, long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::uflow()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_streambuf<char, std::__1::char_traits<char>>::xsputn(char const*, long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_string()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::operator=(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(char const*)
+0000000000000000      DF *UND*	0000000000000000              std::__1::to_string(int)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned long, char const*)
+0000000000000000      DF *UND*	0000000000000000              std::__1::to_string(unsigned long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::__shared_weak_count::__release_weak()
+0000000000000000      DF *UND*	0000000000000000 (LIBLOG_M)   __android_log_error_write
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(unsigned long)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memmove
+0000000000000000      DF *UND*	0000000000000000              std::__1::__shared_weak_count::~__shared_weak_count()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::~basic_ostream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::__shared_weak_count::__get_deleter(std::type_info const&) const
+0000000000000000      DF *UND*	0000000000000000              __cxa_pure_virtual
+0000000000000000      DF *UND*	0000000000000000              android::RefBase::decStrong(void const*) const
+0000000000000000      DF *UND*	0000000000000000              android::hardware::boot::V1_0::IBootControl::getService(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool)
+0000000000000000      DF *UND*	0000000000000000              android::sp_report_race()
+0000000000000000      DF *UND*	0000000000000000              android::hardware::details::return_status::onValueRetrieval() const
+0000000000000000      DF *UND*	0000000000000000              android::hardware::details::return_status::~return_status()
+0000000000000000      DF *UND*	0000000000000000              android::hardware::Status::description() const
+0000000000000000      DF *UND*	0000000000000000              android::hardware::hidl_string::hidl_string()
+0000000000000000      DF *UND*	0000000000000000              android::hardware::hidl_string::c_str() const
+0000000000000000      DF *UND*	0000000000000000              android::hardware::hidl_string::~hidl_string()
+0000000000000000      DF *UND*	0000000000000000              android::hardware::boot::V1_2::IBootControl::castFrom(android::sp<android::hardware::boot::V1_0::IBootControl> const&, bool)
+0000000000000000      DF *UND*	0000000000000000              android::RefBase::incStrong(void const*) const
+0000000000000000      DF *UND*	0000000000000000              android::hardware::hidl_string::operator=(android::hardware::hidl_string const&)
+0000000000000000      DF *UND*	0000000000000000              android::base::boot_clock::now()
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fopen
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fputs
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fclose
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       vsnprintf
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::SlotSuffixForSlotNumber(unsigned int)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned long, char const*, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(bool)
+0000000000000000      DO *UND*	0000000000000000              vtable for android::fs_mgr::PartitionOpener
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::New(android::fs_mgr::IPartitionOpener const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::NewForUpdate(android::fs_mgr::IPartitionOpener const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int, bool)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::Export()
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::FlashPartitionTable(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::fs_mgr::LpMetadata const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::UpdatePartitionTable(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::fs_mgr::LpMetadata const&, unsigned int)
+0000000000000000      DF *UND*	0000000000000000              get_bootloader_message_blk_device(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::FindPartition(std::__1::basic_string_view<char, std::__1::char_traits<char>>) const
+0000000000000000      DF *UND*	0000000000000000              android::base::ErrnoNumberAsString(int)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::RemoveGroupAndPartitions(std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::AddGroup(std::__1::basic_string_view<char, std::__1::char_traits<char>>, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::AddPartition(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>, unsigned int)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::ResizePartition(android::fs_mgr::Partition*, unsigned long, std::__1::vector<android::fs_mgr::Interval, std::__1::allocator<android::fs_mgr::Interval>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::AllocatableSpace() const
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::HasBlockDevice(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::ListGroups() const
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::ListPartitionsInGroup(std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::VerifyExtentsAgainstSourceMetadata(android::fs_mgr::MetadataBuilder const&, unsigned int, android::fs_mgr::MetadataBuilder const&, unsigned int, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(void const*)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       clock_gettime
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       memchr
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::basic_string(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long, unsigned long, std::__1::allocator<char> const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::stoi(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long*, int)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       chmod
+0000000000000000      DF *UND*	0000000000000000              SHA256_Init
+0000000000000000      DF *UND*	0000000000000000              SHA256_Update
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __read_chk
+0000000000000000      DF *UND*	0000000000000000              SHA256_Final
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::rfind(char, unsigned long) const
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::assign(char const*, unsigned long)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fcntl
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getenv
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       kill
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       read
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       clearenv
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       setenv
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       dup2
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       signal
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       exit
+0000000000000000      DF *UND*	0000000000000000 (LIBC_N)     __write_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fread
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::__grow_by(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ferror
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       feof
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fseek
+0000000000000000      DF *UND*	0000000000000000 (LIBC_N)     __fread_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ioctl
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fstat
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       lseek
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __vsnprintf_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       lstat
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       mount
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       umount
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       usleep
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       umount2
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __memcpy_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strftime
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __strlen_chk
+0000000000000000      DF *UND*	0000000000000000              std::__1::stol(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long*, int)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strncmp
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fsync
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       lseek64
+0000000000000000      DF *UND*	0000000000000000              BIO_new_mem_buf
+0000000000000000      DF *UND*	0000000000000000              PEM_read_bio_PUBKEY
+0000000000000000      DF *UND*	0000000000000000              EVP_PKEY_free
+0000000000000000      DF *UND*	0000000000000000              BIO_free
+0000000000000000      DF *UND*	0000000000000000              EVP_PKEY_id
+0000000000000000      DF *UND*	0000000000000000              EVP_PKEY_get0_EC_KEY
+0000000000000000      DF *UND*	0000000000000000              ECDSA_verify
+0000000000000000      DF *UND*	0000000000000000              EVP_PKEY_get0_RSA
+0000000000000000      DF *UND*	0000000000000000              RSA_size
+0000000000000000      DF *UND*	0000000000000000              RSA_public_decrypt
+0000000000000000      DF *UND*	0000000000000000              OpenArchive(char const*, ZipArchive**)
+0000000000000000      DF *UND*	0000000000000000              ErrorCodeString(int)
+0000000000000000      DF *UND*	0000000000000000              StartIteration(ZipArchive*, void**, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000              CloseArchive(ZipArchive*)
+0000000000000000      DF *UND*	0000000000000000              Next(void*, ZipEntry*, std::__1::basic_string_view<char, std::__1::char_traits<char>>*)
+0000000000000000      DF *UND*	0000000000000000              ExtractToMemory(ZipArchive*, ZipEntry const*, unsigned char*, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              EndIteration(void*)
+0000000000000000      DF *UND*	0000000000000000              PEM_read_bio_X509
+0000000000000000      DF *UND*	0000000000000000              X509_get_pubkey
+0000000000000000      DF *UND*	0000000000000000              X509_free
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(unsigned short)
+0000000000000000      DF *UND*	0000000000000000              std::__1::to_string(unsigned int)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_istream<char, std::__1::char_traits<char>>::~basic_istream()
+0000000000000000      DF *UND*	0000000000000000              std::__1::locale::locale(std::__1::locale const&)
+0000000000000000      DO *UND*	0000000000000000              std::__1::codecvt<char, char, mbstate_t>::id
+0000000000000000      DF *UND*	0000000000000000              std::__1::locale::has_facet(std::__1::locale::id&) const
+0000000000000000      DF *UND*	0000000000000000              operator delete[](void*)
+0000000000000000      DF *UND*	0000000000000000              operator new[](unsigned long)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fseeko
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ftello
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fwrite
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fflush
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_istream<char, std::__1::char_traits<char>>::sentry::sentry(std::__1::basic_istream<char, std::__1::char_traits<char>>&, bool)
+0000000000000000      DF *UND*	0000000000000000              fec_close
+0000000000000000      DF *UND*	0000000000000000              fec_open
+0000000000000000      DF *UND*	0000000000000000              fec_ecc_get_metadata
+0000000000000000      DF *UND*	0000000000000000              fec_get_status
+0000000000000000      DF *UND*	0000000000000000              fec_read
+0000000000000000      DF *UND*	0000000000000000              fec_seek
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       malloc
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       free
+0000000000000000      DF *UND*	0000000000000000              android::base::EqualsIgnoreCase(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000              EVP_sha1
+0000000000000000      DF *UND*	0000000000000000              EVP_sha256
+0000000000000000      DF *UND*	0000000000000000              EVP_sha384
+0000000000000000      DF *UND*	0000000000000000              EVP_sha512
+0000000000000000      DF *UND*	0000000000000000              EVP_blake2b256
+0000000000000000      DF *UND*	0000000000000000              android::base::ShouldLog(android::base::LogSeverity, char const*)
+0000000000000000      DF *UND*	0000000000000000              android::base::LogMessage::LogMessage(char const*, unsigned int, android::base::LogSeverity, char const*, int)
+0000000000000000      DF *UND*	0000000000000000              android::base::LogMessage::stream()
+0000000000000000      DF *UND*	0000000000000000              android::base::LogMessage::~LogMessage()
+0000000000000000      DF *UND*	0000000000000000              EVP_MD_size
+0000000000000000      DF *UND*	0000000000000000              android::base::StringPrintf(char const*, ...)
+0000000000000000      DF *UND*	0000000000000000              EVP_MD_CTX_create
+0000000000000000      DF *UND*	0000000000000000              EVP_DigestInit_ex
+0000000000000000      DF *UND*	0000000000000000              EVP_DigestUpdate
+0000000000000000      DF *UND*	0000000000000000              EVP_DigestFinal_ex
+0000000000000000      DF *UND*	0000000000000000              EVP_MD_CTX_destroy
+0000000000000000      DF *UND*	0000000000000000              android::base::StartsWith(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000              LZ4_createStreamHC
+0000000000000000      DF *UND*	0000000000000000              LZ4_compress_HC_destSize
+0000000000000000      DF *UND*	0000000000000000              LZ4_compress_destSize
+0000000000000000      DF *UND*	0000000000000000              LZ4_freeStreamHC
+0000000000000000      DF *UND*	0000000000000000              LZ4_decompress_safe_partial
+0000000000000000      DF *UND*	0000000000000000              void std::__1::__sort<std::__1::__less<unsigned int, unsigned int>&, unsigned int*>(unsigned int*, unsigned int*, std::__1::__less<unsigned int, unsigned int>&)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       stat
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strtoll
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       localtime
+0000000000000000      DO *UND*	0000000000000000              std::__1::cerr
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::put(char)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::flush()
+0000000000000000      DO *UND*	0000000000000000 (LIBC)       stderr
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fprintf
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fputc
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fdopen
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ftruncate
+0000000000000000      DF *UND*	0000000000000000              std::__1::__basic_string_common<true>::__throw_out_of_range() const
+0000000000000000      DF *UND*	0000000000000000              android::base::ReadFully(android::base::borrowed_fd, void*, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              void std::__1::__sort<std::__1::__less<int, int>&, int*>(int*, int*, std::__1::__less<int, int>&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::__next_prime(unsigned long)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __system_property_find
+0000000000000000      DF *UND*	0000000000000000 (LIBC_O)     __system_property_read_callback
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strcasecmp
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __FD_SET_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       select
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __FD_ISSET_chk
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::compare(char const*) const
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       puts
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pipe
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fork
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       setresgid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       setresuid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sigemptyset
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sigprocmask
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       execv
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       _exit
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       execvp
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       waitpid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       signalfd
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sigaddset
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sigismember
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sigdelset
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       waitid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       log2
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __memset_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strtoimax
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __system_property_set
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __system_property_foreach
+0000000000000000      DF *UND*	0000000000000000              android::base::Split(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::base::Tokenize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::base::StartsWith(std::__1::basic_string_view<char, std::__1::char_traits<char>>, char)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find(char, unsigned long) const
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sysconf
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       access
+0000000000000000      DF *UND*	0000000000000000              android::base::ReadFileToString(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*, bool)
+0000000000000000      DF *UND*	0000000000000000              int android::base::GetIntProperty<int>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, int, int, int)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fnmatch
+0000000000000000      DO *UND*	0000000000000000              std::nothrow
+0000000000000000      DF *UND*	0000000000000000              operator new(unsigned long, std::nothrow_t const&)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       opendir
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       readdir
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       closedir
+0000000000000000      DF *UND*	0000000000000000              android::base::StringReplace(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>, bool)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::erase(unsigned long, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              android::base::Basename(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strtoull
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __strchr_chk
+0000000000000000      DF *UND*	0000000000000000              android::base::Trim(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_once
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getauxval
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getpagesize
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       posix_memalign
+0000000000000000      DF *UND*	0000000000000000              std::__1::this_thread::sleep_for(std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000000000l>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::base::RemoveFileIfExists(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000000000      DF *UND*	0000000000000000              android::base::WriteStringToFile(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::SlotNumberForSlotSuffix(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::ReadFromImageFile(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::chrono::steady_clock::now()
+0000000000000000      DF *UND*	0000000000000000              std::__1::system_category()
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::FindPartition(android::fs_mgr::LpMetadata const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::ReadMetadata(android::fs_mgr::IPartitionOpener const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::GetPartitionGroupName(LpMetadataPartitionGroup const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::GetPartitionName(LpMetadataPartition const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(long long)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       flock
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::RemovePartition(std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::GetBlockDevicePartitionName(unsigned long) const
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::UpdatePartitionTable(android::fs_mgr::IPartitionOpener const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::fs_mgr::LpMetadata const&, unsigned int)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::WriteToImageFile(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::fs_mgr::LpMetadata const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(std::__1::basic_streambuf<char, std::__1::char_traits<char>>*)
+0000000000000000      DF *UND*	0000000000000000              android::hardware::boot::V1_1::IBootControl::castFrom(android::sp<android::hardware::boot::V1_0::IBootControl> const&, bool)
+0000000000000000      DF *UND*	0000000000000000              android::hardware::operator<<(std::__1::basic_ostream<char, std::__1::char_traits<char>>&, android::hardware::hidl_string const&)
+0000000000000000      DF *UND*	0000000000000000              android::hardware::hidl_string::hidl_string(android::hardware::hidl_string const&)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       calloc
+0000000000000000      DF *UND*	0000000000000000              android::base::SetProperty(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::base::WaitForProperty(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::chrono::duration<long long, std::__1::ratio<1l, 1000l>>)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sendto
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       recvfrom
+0000000000000000      DF *UND*	0000000000000000              std::__1::stod(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long*)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strcpy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strcat
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       connect
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       socket
+0000000000000000      DF *UND*	0000000000000000              std::__1::__shared_weak_count::__release_shared()
+0000000000000000      DF *UND*	0000000000000000 (LIBC_R)     _Unwind_Resume
+0000000000000000      DF *UND*	0000000000000000              std::__1::generic_category()
+0000000000000000      DF *UND*	0000000000000000              __cxa_allocate_exception
+0000000000000000      DF *UND*	0000000000000000              __cxa_throw
+0000000000000000      DF *UND*	0000000000000000              __cxa_free_exception
+0000000000000000      DF *UND*	0000000000000000              std::__1::system_error::system_error(std::__1::error_code, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000              std::__1::system_error::~system_error()
+0000000000000000      DO *UND*	0000000000000000              vtable for __cxxabiv1::__si_class_type_info
+0000000000000000      DO *UND*	0000000000000000              typeinfo for std::__1::__shared_weak_count
+0000000000000000      DF *UND*	0000000000000000              __gxx_personality_v0
+0000000000000000      DF *UND*	0000000000000000              std::runtime_error::what() const
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       mkdir
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       readlink
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       rename
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       statvfs
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::reserve(unsigned long)
+0000000000000000      DO *UND*	0000000000000000              typeinfo for std::__1::system_error
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::ChangePartitionGroup(android::fs_mgr::Partition*, std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::FindGroup(std::__1::basic_string_view<char, std::__1::char_traits<char>>) const
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::ChangeGroupSize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::logical_block_size() const
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::GetFreeRegions() const
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::Interval::Intersect(std::__1::vector<android::fs_mgr::Interval, std::__1::allocator<android::fs_mgr::Interval>> const&, std::__1::vector<android::fs_mgr::Interval, std::__1::allocator<android::fs_mgr::Interval>> const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::GetPartitionSlotSuffix(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_getspecific
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_setspecific
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_key_create
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_self
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_equal
+0000000000000000      DF *UND*	0000000000000000              std::__1::mutex::lock()
+0000000000000000      DF *UND*	0000000000000000              std::__1::mutex::unlock()
+0000000000000000      DF *UND*	0000000000000000              std::__1::mutex::~mutex()
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::write(char const*, long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::append(unsigned long, char)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::insert(unsigned long, unsigned long, char)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __vsprintf_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strtol
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __strncpy_chk2
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       rand
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __umask_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       rewind
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fscanf
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getpid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getuid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       srand
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       inotify_init1
+0000000000000000      DF *UND*	0000000000000000              android::base::Dirname(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       inotify_add_watch
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       poll
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pread
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strcmp
+0000000000000000      DF *UND*	0000000000000000              android::base::Realpath(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> android::base::Join<std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>, char>(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, char)
+0000000000000000      DF *UND*	0000000000000000              std::__1::to_string(long long)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fallocate
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       write
+0000000000000000      DF *UND*	0000000000000000              unsigned int android::base::GetUintProperty<unsigned int>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sleep
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_lock
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       posix_openpt
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       grantpt
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       unlockpt
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       ptsname_r
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_sigmask
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sigaction
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       basename
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_unlock
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       setsid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __memmove_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       raise
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       writev
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       asprintf
+0000000000000000      DO *UND*	0000000000000000 (LIBC)       _ctype_
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::GetBlockDevicePartitionName(LpMetadataBlockDevice const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::GetMetadataSuperBlockDevice(android::fs_mgr::LpMetadata const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::ReadMetadata(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       uname
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::AddPartition(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::PartitionOpener::GetInfo(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::fs_mgr::BlockDeviceInfo*) const
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       statfs
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::GetBlockDevicePartitionNames(android::fs_mgr::LpMetadata const&)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::New(android::fs_mgr::LpMetadata const&, android::fs_mgr::IPartitionOpener const*)
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       statfs64
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_ostream<char, std::__1::char_traits<char>>::operator<<(unsigned long long)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::New(std::__1::vector<android::fs_mgr::BlockDeviceInfo, std::__1::allocator<android::fs_mgr::BlockDeviceInfo>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned int, unsigned int)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::MetadataBuilder::AddLinearExtent(android::fs_mgr::Partition*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              android::fs_mgr::Partition::RemoveExtents()
+0000000000000000      DF *UND*	0000000000000000              android::base::Readlink(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_last_of(char const*, unsigned long, unsigned long) const
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fstat64
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pipe2
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       stat64
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       mmap
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       munmap
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       posix_fallocate
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pwrite
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       log
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       exp
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strstr
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       realloc
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __gnu_strerror_r
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __strncat_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getrlimit
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned long, unsigned long, char const*, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::replace(unsigned long, unsigned long, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long, unsigned long)
+0000000000000000      DF *UND*	0000000000000000              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>::find_first_of(char const*, unsigned long, unsigned long) const
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutexattr_init
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_init
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutexattr_destroy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_destroy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_mutex_trylock
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_condattr_init
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_condattr_setclock
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_init
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_condattr_destroy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_destroy
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_wait
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_timedwait
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_cond_broadcast
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sched_yield
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       nanosleep
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       geteuid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       pthread_key_delete
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       gmtime_r
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __strlcpy_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       prctl
+0000000000000000      DF *UND*	0000000000000000 (LIBC_R)     _Unwind_Backtrace
+0000000000000000      DF *UND*	0000000000000000 (LIBC_R)     _Unwind_GetIP
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       strrchr
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       dlopen
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       dlerror
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       dlsym
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       socketpair
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getgid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       getegid
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       eventfd
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       sigfillset
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __FD_CLR_chk
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       epoll_create1
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       epoll_create
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       epoll_wait
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       epoll_ctl
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       __system_property_serial
+0000000000000000      DF *UND*	0000000000000000 (LIBC)       fgets
+00000000001b6ca8 g    DF .text	000000000000005c              property_list
+00000000002582e8 g    DF .text	000000000000013c              atrace_async_begin_body
+00000000001b9c9c g    DF .text	000000000000012c              android::fs_mgr::GetEntryForMountPoint(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000001c1340  w   DF .text	00000000000003f0              std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>::__swap_out_circular_buffer(std::__1::__split_buffer<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>&>&, android::fs_mgr::FstabEntry*)
+00000000001bbaa8 g    DF .text	0000000000001274              android::fs_mgr::ReadFstabFromDt(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*, bool)
+000000000011cf80  w   DF .text	00000000000001e4              std::__1::vector<unsigned char, std::__1::allocator<unsigned char>>::__append(unsigned long, unsigned char const&)
+0000000000257bd4 g    DF .text	0000000000000038              native_handle_delete
+00000000001be728  w   DF .text	00000000000001b4              bool android::base::ParseUint<unsigned long>(char const*, unsigned long*, unsigned long, bool)
+000000000025c370  w   DO .data.rel.ro	0000000000000050              construction vtable for std::__1::basic_ostream<char, std::__1::char_traits<char>>-in-std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+0000000000258c08 g    DF .text	000000000000013c              atrace_int_body
+00000000001c0c0c  w   DF .text	0000000000000390              void std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>::__emplace_back_slow_path<android::fs_mgr::FstabEntry&>(android::fs_mgr::FstabEntry&)
+000000000025c258  w   DO .data.rel.ro	0000000000000050              VTT for std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+0000000000219588 g    DF .text	00000000000000f8              klog_writev
+000000000024e654 g    DF .text	00000000000001f0              mkdtemp
+000000000025726c g    DF .text	000000000000036c              init_rs_char
+00000000001ed74c g    DF .text	00000000000000c4              socket_local_client
+000000000024c1e4 g    DF .text	0000000000000144              ashmem_get_size_region
+00000000001c4670 g    DF .text	00000000000001d4              fs_mgr_get_other_slot_suffix()
+00000000001c57a4 g    DF .text	000000000000144c              deflate
+00000000001b6974 g    DF .text	0000000000000060              property_get
+00000000002591a0 g    DF .text	0000000000000030              multiuser_get_shared_gid
+0000000000266860 g    DO .data	0000000000000008              atrace_enabled_tags
+00000000001c33cc g    DF .text	000000000000036c              fs_mgr_parse_proc_bootconfig(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000258224 g    DF .text	00000000000000c4              atrace_end_body
+0000000000258a3c g    DF .text	00000000000001cc              atrace_instant_for_track_body
+00000000001be58c  w   DF .text	000000000000013c              bool android::base::ParseInt<int>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, int*, int, int)
+00000000001bab58 g    DF .text	0000000000000208              android::fs_mgr::EnableMandatoryFlags(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*)
+000000000016a5c0  w   DF .text	00000000000001cc              void std::__1::vector<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>::__emplace_back_slow_path<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&&)
+00000000001c43c8  w   DF .text	00000000000002a8              void std::__1::vector<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>::__emplace_back_slow_path<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, char const (&) [1]>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&&, char const (&) [1])
+00000000001bad60 g    DF .text	00000000000007d0              android::fs_mgr::ReadFstabFromFile(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*)
+000000000024c0ec g    DF .text	00000000000000f8              ashmem_unpin_region
+00000000001c06f4  w   DF .text	0000000000000518              void std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>::__emplace_back_slow_path<android::fs_mgr::FstabEntry>(android::fs_mgr::FstabEntry&&)
+00000000001bd538 g    DF .text	0000000000000a0c              android::fs_mgr::GetBootDevices()
+000000000024e57c g    DF .text	00000000000000d8              futimes
+000000000025c1e0  w   DO .data.rel.ro	0000000000000078              vtable for std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+000000000025d860  w   DO .data.rel.ro	0000000000000050              construction vtable for std::__1::basic_istream<char, std::__1::char_traits<char>>-in-std::__1::basic_ifstream<char, std::__1::char_traits<char>>
+0000000000169d1c  w   DF .text	00000000000003a8              std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>::reserve(unsigned long)
+000000000021990c g    DF .text	0000000000000254              android_get_control_file
+000000000024bff4 g    DF .text	00000000000000f8              ashmem_pin_region
+00000000001c2d04  w   DF .text	0000000000000128              void std::__1::vector<android::fs_mgr::FstabEntry*, std::__1::allocator<android::fs_mgr::FstabEntry*>>::__emplace_back_slow_path<android::fs_mgr::FstabEntry*>(android::fs_mgr::FstabEntry*&&)
+00000000001c4e48 g    DF .text	0000000000000314              deflateInit2_
+000000000025c2a8  w   DO .data.rel.ro	0000000000000078              construction vtable for std::__1::basic_iostream<char, std::__1::char_traits<char>>-in-std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+0000000000258fbc g    DF .text	0000000000000060              multiuser_get_sdk_sandbox_uid
+000000000026685c g    DO .data	0000000000000004              atrace_marker_fd
+00000000000991a5  w   DO .rodata	000000000000000c              android::gsi::kDsuScratch
+00000000001b67e8 g    DF .text	000000000000018c              property_get_bool
+000000000024bee4 g    DF .text	0000000000000110              ashmem_set_prot_region
+0000000000219680 g    DF .text	000000000000013c              klog_write
+00000000002580e8 g    DF .text	0000000000000008              atrace_setup
+000000000026a6d9 g    DO .bss	0000000000000001              atrace_is_ready
+00000000001ba470 g    DF .text	0000000000000148              android::fs_mgr::GetEntriesForMountPoint(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000217d0c  w   DF .text	000000000000011c              std::__1::__tree_iterator<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::__tree_node<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, void*>*, long> std::__1::__tree<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::__map_value_compare<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, true>, std::__1::allocator<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>::find<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+0000000000257954 g    DF .text	0000000000000098              native_handle_create
+00000000001bdf44 g    DF .text	0000000000000158              get_android_dt_dir()
+00000000001c2fbc  w   DF .text	00000000000000f0              std::__1::pair<std::__1::__tree_iterator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::__tree_node<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, void*>*, long>, bool> std::__1::__tree<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>::__emplace_unique_key_args<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000001ed5ac g    DF .text	0000000000000104              socket_make_sockaddr_un(char const*, int, sockaddr_un*, unsigned int*)
+000000000024b660 g    DF .text	0000000000000084              ashmem_valid
+00000000001be454  w   DF .text	0000000000000138              bool android::base::ParseInt<long>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, long*, long, long)
+00000000001b8f80 g    DF .text	0000000000000d1c              android::fs_mgr::TransformFstabForDsu(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&)
+00000000002580f0 g    DF .text	0000000000000134              atrace_begin_body
+00000000001eb4ac g    DF .text	0000000000000068              get_block_device_size
+00000000001ba6d0  w   DF .text	0000000000000488              std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>::insert(std::__1::__wrap_iter<android::fs_mgr::FstabEntry const*>, android::fs_mgr::FstabEntry const&)
+00000000001c8f24 g    DF .text	000000000000006c              crc32
+0000000000257c0c g    DF .text	00000000000000f4              atrace_init
+0000000000258908 g    DF .text	0000000000000134              atrace_instant_body
+00000000002579ec g    DF .text	0000000000000170              native_handle_clone
+00000000001b6ad8 g    DF .text	0000000000000114              property_get_int32
+0000000000217e28  w   DF .text	00000000000000cc              std::__1::__tree<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::__map_value_compare<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, true>, std::__1::allocator<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>::erase(std::__1::__tree_const_iterator<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::__tree_node<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, void*>*, long>)
+00000000001ed6b0 g    DF .text	000000000000009c              socket_local_client_connect
+00000000002590e0 g    DF .text	0000000000000060              multiuser_get_ext_gid
+00000000001c515c g    DF .text	000000000000011c              deflateEnd
+000000000025c7f0  w   DO .data.rel.ro	0000000000000050              vtable for std::__1::basic_ostringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+000000000025d840  w   DO .data.rel.ro	0000000000000020              VTT for std::__1::basic_ifstream<char, std::__1::char_traits<char>>
+00000000001cb5dc g    DF .text	00000000000000a0              inflateEnd
+0000000000258f70 g    DF .text	000000000000004c              multiuser_get_uid
+0000000000257d00 g    DF .text	0000000000000028              atrace_get_enabled_tags
+00000000001be8dc  w   DF .text	0000000000000210              std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> android::base::Join<std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>, char const*>(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, char const*)
+00000000001e9df4  w   DF .text	0000000000000444              void std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>::__emplace_back_slow_path<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000001c9310 g    DF .text	000000000000219c              inflate
+0000000000258f48 g    DF .text	0000000000000028              multiuser_get_app_id
+0000000000257d28 g    DF .text	0000000000000060              atrace_update_tags
+0000000000258084 g    DF .text	0000000000000064              atrace_set_tracing_enabled
+00000000001bb530 g    DF .text	0000000000000578              android::fs_mgr::SkipMountingPartitions(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*, bool)
+00000000001c3dc0 g    DF .text	0000000000000154              fs_mgr_get_boot_config_from_bootconfig_source(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000001c2794  w   DF .text	0000000000000570              std::__1::__wrap_iter<android::fs_mgr::FstabEntry*> std::__1::__rotate_forward<std::__1::__wrap_iter<android::fs_mgr::FstabEntry*>>(std::__1::__wrap_iter<android::fs_mgr::FstabEntry*>, std::__1::__wrap_iter<android::fs_mgr::FstabEntry*>, std::__1::__wrap_iter<android::fs_mgr::FstabEntry*>)
+000000000025d8b0  w   DO .data.rel.ro	0000000000000080              vtable for std::__1::basic_filebuf<char, std::__1::char_traits<char>>
+00000000001c3f14 g    DF .text	000000000000015c              fs_mgr_get_boot_config_from_kernel_cmdline(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000001be09c g    DF .text	00000000000001dc              android::fs_mgr::GetVerityDeviceName(android::fs_mgr::FstabEntry const&)
+000000000025c3c0  w   DO .data.rel.ro	0000000000000080              vtable for std::__1::basic_stringbuf<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+000000000025c860  w   DO .data.rel.ro	0000000000000050              construction vtable for std::__1::basic_ostream<char, std::__1::char_traits<char>>-in-std::__1::basic_ostringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+0000000000259080 g    DF .text	0000000000000060              multiuser_get_cache_gid
+0000000000258424 g    DF .text	000000000000013c              atrace_async_end_body
+00000000001bcdc8 g    DF .text	0000000000000770              android::fs_mgr::ReadDefaultFstab(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*)
+00000000001c3738 g    DF .text	0000000000000344              fs_mgr_get_boot_config_from_bootconfig(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000001b6bec g    DF .text	0000000000000008              property_set
+000000000025901c g    DF .text	0000000000000064              multiuser_convert_sdk_sandbox_to_app_uid
+000000000024bc38 g    DF .text	00000000000002ac              ashmem_create_region
+0000000000219578 g    DF .text	0000000000000010              klog_set_level
+0000000000258734 g    DF .text	00000000000001d4              atrace_async_for_track_end_body
+000000000025c840  w   DO .data.rel.ro	0000000000000020              VTT for std::__1::basic_ostringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+0000000000259140 g    DF .text	0000000000000060              multiuser_get_ext_cache_gid
+00000000002182d0 g    DF .text	0000000000000110              partition_wiped
+00000000001be278 g    DF .text	00000000000001dc              is_dt_compatible()
+00000000001c30ac g    DF .text	0000000000000320              fs_mgr_parse_cmdline(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+00000000001b69d4 g    DF .text	0000000000000104              property_get_int64
+000000000024e844 g    DF .text	00000000000001bc              __system_property_get
+00000000001c3a7c g    DF .text	0000000000000344              fs_mgr_get_boot_config_from_kernel(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000258d44 g    DF .text	0000000000000138              atrace_int64_body
+0000000000099193  w   DO .rodata	000000000000000d              android::gsi::kDsuUserdata
+00000000001c48d8 g    DF .text	00000000000003e4              fs_mgr_update_for_slotselect(std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*)
+00000000001c2e2c  w   DF .text	0000000000000190              std::__1::pair<std::__1::__tree_iterator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::__tree_node<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, void*>*, long>, bool> std::__1::__tree<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>::__emplace_unique_impl<std::__1::basic_string_view<char, std::__1::char_traits<char>>&>(std::__1::basic_string_view<char, std::__1::char_traits<char>>&)
+000000000025d7f0  w   DO .data.rel.ro	0000000000000050              vtable for std::__1::basic_ifstream<char, std::__1::char_traits<char>>
+0000000000257b5c g    DF .text	0000000000000078              native_handle_close
+00000000001eb514 g    DF .text	00000000000000a8              ext4_parse_sb
+0000000000257910 g    DF .text	0000000000000044              native_handle_init
+00000000001c4070 g    DF .text	0000000000000358              fs_mgr_get_boot_config(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+0000000000258f2c g    DF .text	000000000000001c              multiuser_get_user_id
+00000000001c05b4  w   DF .text	00000000000000bc              std::__1::__vector_base<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>::~__vector_base()
+00000000001beaec  w   DF .text	0000000000000204              void std::__1::vector<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>::__emplace_back_slow_path<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&&)
+000000000025c320  w   DO .data.rel.ro	0000000000000050              construction vtable for std::__1::basic_istream<char, std::__1::char_traits<char>>-in-std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>
+000000000016a4a0  w   DF .text	0000000000000120              std::__1::vector<char, std::__1::allocator<char>>::__append(unsigned long)
+00000000002591d0 g    DF .text	0000000000000050              multiuser_get_shared_app_gid
+0000000000258560 g    DF .text	00000000000001d4              atrace_async_for_track_begin_body
+00000000001b6d30 g    DF .text	0000000000002250              android::fs_mgr::ParseFstabFromString(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool, std::__1::vector<android::fs_mgr::FstabEntry, std::__1::allocator<android::fs_mgr::FstabEntry>>*)
+00000000001c9154 g    DF .text	00000000000001a8              inflateInit2_
+000000000025722c g    DF .text	0000000000000040              free_rs_char
+00000000001c4844 g    DF .text	0000000000000094              fs_mgr_get_slot_suffix()

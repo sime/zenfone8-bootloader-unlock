@@ -1,0 +1,6 @@
+# Byte-preserved tool transcripts, upstream snapshots, and extracted evidence
+# retain whitespace present in their sources. Reports and scripts are checked normally.
+work/firmware_precheck_results.txt whitespace=-trailing-space
+work/recovery_analysis/*.strings.txt whitespace=-trailing-space
+work/permissive_postboot_analysis/aosp_source/** whitespace=-trailing-space
+work/permissive_postboot_analysis/evidence/** whitespace=-trailing-space

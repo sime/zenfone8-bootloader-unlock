@@ -1,0 +1,18 @@
+Source: adbd.disasm.txt; inclusive VA range 0x9a3e0..0x9a420
+   9a3e0: 7100051f     	cmp	w8, #0x1
+   9a3e4: 540009c1     	b.ne	0x9a51c <_Z9adbd_maini+0x4a4>
+   9a3e8: 9404ea4a     	bl	0x1d4d10 <__android_log_is_debuggable@plt>
+   9a3ec: 35000080     	cbnz	w0, 0x9a3fc <_Z9adbd_maini+0x384>
+   9a3f0: aa1303e0     	mov	x0, x19
+   9a3f4: 52801801     	mov	w1, #0xc0               // =192
+   9a3f8: 94043ab1     	bl	0x1a8ebc <minijail_use_caps>
+   9a3fc: aa1303e0     	mov	x0, x19
+   9a400: 5280fa01     	mov	w1, #0x7d0              // =2000
+   9a404: 94043a62     	bl	0x1a8d8c <minijail_change_gid>
+   9a408: aa1303e0     	mov	x0, x19
+   9a40c: 5280fa01     	mov	w1, #0x7d0              // =2000
+   9a410: 94043a4c     	bl	0x1a8d40 <minijail_change_uid>
+   9a414: aa1303e0     	mov	x0, x19
+   9a418: 94043abf     	bl	0x1a8f14 <minijail_enter>
+   9a41c: 6f00e400     	movi	v0.2d, #0000000000000000
+   9a420: 9101c3e8     	add	x8, sp, #0x70

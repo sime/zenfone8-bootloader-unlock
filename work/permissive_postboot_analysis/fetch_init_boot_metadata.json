@@ -1,0 +1,73 @@
+{
+  "source_url": "https://dlcdnets.asus.com/pub/ASUS/ZenFone/AI2302/UL-ASUS_AI2302-ASUS-33.0220.0220.52-1.1.4-2308-user.zip",
+  "payload_version": 2,
+  "payload_header_offset": 4284,
+  "manifest_size": 259913,
+  "manifest_signature_size": 267,
+  "payload_data_base": 264488,
+  "partition": "init_boot",
+  "image": "/Users/smales/Development/zenfone8/work/raw/zf10_52_init_boot.img",
+  "expected_size": 8388608,
+  "actual_size": 8388608,
+  "expected_sha256": "9fd95ab11d99ce7ee4dd23c208bd27d50f4e0d2c798bc299db44e98e129412eb",
+  "actual_sha256": "9fd95ab11d99ce7ee4dd23c208bd27d50f4e0d2c798bc299db44e98e129412eb",
+  "final_verified": true,
+  "operations": [
+    {
+      "index": 0,
+      "type": 8,
+      "data_offset": 34527843,
+      "absolute_offset": 34792331,
+      "data_length": 1466320,
+      "data_sha256_expected": "d5d28580d2891a505bf3b7c23a2dfc941dc8ec9f5ccdf041815233f1854812ba",
+      "data_sha256_actual": "d5d28580d2891a505bf3b7c23a2dfc941dc8ec9f5ccdf041815233f1854812ba",
+      "data_sha256_verified": true,
+      "codec": "xz",
+      "decoded_length": 2097152,
+      "decoded_sha256": "a91589a6a311d11049178bd0a3a9378675c26d3cac98540aaf381e608f077890",
+      "output_offset": 0
+    },
+    {
+      "index": 1,
+      "type": 1,
+      "data_offset": 35994163,
+      "absolute_offset": 36258651,
+      "data_length": 48,
+      "data_sha256_expected": "7eecfbad6aa3bdcb0ba96a393aaec559def85ae7f972a6e30807b962ddd83c4a",
+      "data_sha256_actual": "7eecfbad6aa3bdcb0ba96a393aaec559def85ae7f972a6e30807b962ddd83c4a",
+      "data_sha256_verified": true,
+      "codec": "bzip2",
+      "decoded_length": 2097152,
+      "decoded_sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "output_offset": 2097152
+    },
+    {
+      "index": 2,
+      "type": 1,
+      "data_offset": 35994211,
+      "absolute_offset": 36258699,
+      "data_length": 48,
+      "data_sha256_expected": "7eecfbad6aa3bdcb0ba96a393aaec559def85ae7f972a6e30807b962ddd83c4a",
+      "data_sha256_actual": "7eecfbad6aa3bdcb0ba96a393aaec559def85ae7f972a6e30807b962ddd83c4a",
+      "data_sha256_verified": true,
+      "codec": "bzip2",
+      "decoded_length": 2097152,
+      "decoded_sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "output_offset": 4194304
+    },
+    {
+      "index": 3,
+      "type": 1,
+      "data_offset": 35994259,
+      "absolute_offset": 36258747,
+      "data_length": 73,
+      "data_sha256_expected": "52fc488df9ca54d40d2fa1336a25c294d354fb6490dc6aafda5a4d3cd699f7f9",
+      "data_sha256_actual": "52fc488df9ca54d40d2fa1336a25c294d354fb6490dc6aafda5a4d3cd699f7f9",
+      "data_sha256_verified": true,
+      "codec": "bzip2",
+      "decoded_length": 2097152,
+      "decoded_sha256": "99b76ad45bcc760a15350f3dd1cf0a7e94527bd86a23319f0c936404d76409a7",
+      "output_offset": 6291456
+    }
+  ]
+}

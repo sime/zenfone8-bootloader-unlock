@@ -1,0 +1,18 @@
+{
+  "image": "/Users/smales/Development/zenfone8/work/raw/zf10_52_boot.img",
+  "image_size": 100663296,
+  "image_sha256": "253876123e19a4f36707aebdf6cd745c9a2707b9238d9ccfe4014e04532ee492",
+  "header_version": 4,
+  "header_size": 1584,
+  "page_size_assumed_from_v4_layout": 4096,
+  "kernel_size": 46410240,
+  "kernel_offset": 4096,
+  "kernel_sha256": "69c07fab559acf6d3ec0a7eb0b46c4e81403b9915d222cae4c1e56915bb09a40",
+  "ramdisk_size": 0,
+  "ramdisk_offset": 46415872,
+  "ramdisk_end_exclusive": 46415872,
+  "os_version": 0,
+  "reserved_hex": "00000000000000000000000000000000",
+  "cmdline": "",
+  "signature_size": 0
+}

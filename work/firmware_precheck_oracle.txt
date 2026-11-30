@@ -1,0 +1,16 @@
+{
+  "length_range": [
+    0,
+    20480
+  ],
+  "partition_types": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "combinations": 102405,
+  "mismatches": 0,
+  "mismatch_details": []
+}

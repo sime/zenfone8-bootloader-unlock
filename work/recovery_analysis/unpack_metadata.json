@@ -1,0 +1,18 @@
+{
+  "source_image": "/Users/smales/Development/zenfone8/work/raw/zf10_52_recovery.img",
+  "source_size": 104857600,
+  "source_sha256": "1af0e4ac59f9034c56eee81112e93eaabdb3eb6c5fb1583fc3a2f054aecbe53f",
+  "boot_header_version": 4,
+  "boot_header_size": 1584,
+  "kernel_size": 0,
+  "ramdisk_size": 17079649,
+  "ramdisk_offset": 4096,
+  "ramdisk_end_exclusive": 17083745,
+  "ramdisk_lz4_sha256": "73682282afbc83221a844f44da18a17a9fa105fbfc710347a3f44b6b3df7d511",
+  "ramdisk_cpio_size": 33755648,
+  "ramdisk_cpio_sha256": "a861ec76d3bd5a988edb509b07218c51033a6c55858c4b97678af08d41dca4ef",
+  "os_version": 0,
+  "reserved_hex": "00000000000000000000000000000000",
+  "cmdline": "",
+  "bytes_after_ramdisk_before_first_boot_signature": "000000"
+}

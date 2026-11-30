@@ -1,0 +1,2 @@
+
+work/permissive_postboot_analysis/producer_analysis/unlock_libs/system/fake-libs/libunlock.asus.so:	file format elf32-littlearm
