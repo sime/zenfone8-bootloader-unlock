@@ -10,6 +10,13 @@ encode-then-compare (`SecRSAVerifySig` mode 1, raw hashid). The verdict
 does **not** depend on this runbook. This runbook only *confirms the token
 format* from a real, officially-unlocked device.
 
+**2026-11-30 update.** Two related audits are now done and change *what* a
+donor dump would confirm, not the verdict: `work/KEY_AUDIT.md` (no
+detectable key-generation weakness) and `work/RD_XTS_AUDIT.md` (the RD/xts
+route is a **second, independent token universe** with its own key, store
+and plaintext format — see §4a below, new). `ZF10_PORTABILITY.md` §5.12
+summarises both.
+
 **Notation:** **[F]** = byte-verified against the `.52`/`.65` boot chain;
 **[I]** = inference, to be settled by the ground truth itself.
 
@@ -51,9 +58,10 @@ format* from a real, officially-unlocked device.
 
 | Priority | Target | Why |
 |---|---|---|
-| 1 | `asuskey2` partition, full image | primary token store; `read_asuskey` (PE VA 0x2c670) reads a 0x100-byte signature from it |
-| 2 | `asuskey` and `asuskey3` partitions, if present | sibling stores [I]; if `asuskey2` is empty, the token may live here |
-| 3 | `devinfo` (or the ZF10's DevInfo-equivalent state partition) | optional; records the unlock *result*, useful as a consistency check |
+| 1 | `asuskey2` partition, full image | primary token store for the **bootloader unlock** path; `read_asuskey` (PE VA 0x2c670) reads a 0x100-byte signature from it |
+| 2 | `asuskey` partition, full image | **[F, 2026-11-30]** the **RD/xts** token store: `verify_RD_unlock` (`0xaf530`) reads 0x100 bytes via `0x12030` with the UTF-16 name `L"asuskey"` (@PE `0x10338a`). Different key and format from `asuskey2` — §4a |
+| 3 | `asuskey3` partition, if present | sibling store [I]; purpose still unknown |
+| 4 | `devinfo` (or the ZF10's DevInfo-equivalent state partition) | optional; records the unlock *result*, useful as a consistency check |
 | — | anything else | not needed; do not touch |
 
 Hash every dump (`shasum -a 256`) at acquisition time and record sizes.
@@ -78,6 +86,43 @@ parses as a strict raw-mode EM. With e = 3 the public-key operation is
 two modular multiplications per offset, so a full 1-byte-stride scan of
 a multi-MB dump is seconds-to-minutes.
 
+## 4a. The second token universe: RD/xts (`asuskey`, CN=Timo) — new 2026-11-30
+
+**[F]** `oem xts-unlock` does not use anything above. Per
+`work/RD_XTS_AUDIT.md` (and `ZF10_PORTABILITY.md` §5.12):
+
+| aspect | bootloader unlock (above) | RD / xts |
+|---|---|---|
+| consumer | `is_unlock(0)` | `verify_RD_unlock` `0xaf530`, called by `CmdOemXtsUnlock` `0xab764` |
+| token item | `asuskey2` via `read_asuskey` `0x2c670` | **`asuskey`** (UTF-16 `L"asuskey"` @`0x10338a`) via `0x12030` |
+| crypto | SecRSADxe `SecRSAVerifySig` mode 1, raw | **OpenSSL 1.1.1d** `RSA_public_decrypt(..., RSA_PKCS1_PADDING=1)` |
+| anchor cert | AsusUnlock @`0x121438`, RSA-2048 **e = 3** | **CN=Timo** @`0x2b2419` len `0x3d5`, RSA-2048 **e = 65537** |
+| expected plaintext | ISN-derived buffer [I] | lowercase ASCII **`"%x"` of a 32-bit device value** from `0x178b0` |
+
+Consequences for a donor dump:
+
+- `work/verify_token.py` is **specific to the left column** (AsusUnlock
+  e = 3, raw-mode EM). It will reject every RD/xts token even a genuine one;
+  do not read that as "no token present".
+- To recover an RD/xts plaintext instead:
+
+  ```sh
+  dd if=work/raw/zf10_52_linuxloader.efi of=timo_rd.der bs=1 \
+      skip=$((0x2b2419)) count=$((0x3d5))
+  openssl x509 -inform DER -in timo_rd.der -noout -pubkey > timo_rd_pub.pem
+  openssl pkeyutl -verifyrecover -in rd_token.bin \
+      -pubin -inkey timo_rd_pub.pem \
+      -pkeyopt rsa_padding_mode:pkcs1 -out rd_plain.bin
+  xxd rd_plain.bin     # expect short ASCII lowercase hex, e.g. "1a2b3c4d"
+  ```
+
+- The 32-bit value behind that hex string is still **[I]** (read by `0x178b0`
+  through the boot-storage device path, so it is device-specific, not
+  attacker-chosen). The ABL prints it as `[BL] RD unlocked : sn_buf =%a` on a
+  successful verify, so a factory/UART log from the donor would settle it.
+- Same hard limit as everywhere else: this confirms format only. e = 65537
+  with strict type-01 padding gives no forgery route either.
+
 ## 5. Getting the donor's ISN (non-destructive options, preferred first)
 
 1. **Device label / retail box** — ASUS prints the ISN (serial-type
@@ -85,7 +130,9 @@ a multi-MB dump is seconds-to-minutes.
 2. **The ASUS unlock app's receipt / account page** for the donor — the
    app displayed the ISN when the unlock was requested.
 3. **[I, fallback only]** `fastboot oem get-hwid` on the donor — the ABL
-   handler (entry 0xa45bc [0xC8]-offsets) drives `is_unlock` with a
+   handler (**PE VA `0xa5cf8`**, the token-verify driver; an earlier revision
+   of this runbook quoted `0xa45bc` from the pre-correction command table,
+   see `ZF10_PORTABILITY.md` §5.8) drives `is_unlock` with a
    runtime cert index; per the disassembly it is a query that only
    *reads* state and prints, but it re-runs the full RSA verify on a
    production device, so treat as last resort and only with the owner
@@ -96,6 +143,8 @@ a multi-MB dump is seconds-to-minutes.
 Tool: `work/verify_token.py` (self-tested against a synthetic RSA-2048
 e = 3 key; embeds the AsusUnlock public key, sha256(n)
 `49b95060b9bfb998c9123427d8e496fc55b8602f9bb9fd61debf0d4b647cae38`).
+**Scope: the `asuskey2`/AsusUnlock path only.** For `asuskey` (RD/xts) tokens
+use the OpenSSL recipe in §4a instead.
 
 ```sh
 # 0. sanity (no dumps needed)
@@ -122,7 +171,7 @@ hex/ASCII regardless of PASS — that *is* the format answer.
 |---|---|---|
 | PASS, plaintext = ISN (±NUL padding) | reconstruction fully confirmed [F] | record in §5.5 as ground-truthed; close this runbook |
 | PASS, plaintext = other bytes | the signed unit is a struct, not bare ISN | reverse the struct against fn 0x1a010/0x21ee0 (identity getter); update §5.5 |
-| REJECT everywhere in asuskey2 | token elsewhere or wrapped | repeat `--explore` on `asuskey`/`asuskey3`; if still nothing, the file lives on another volume (§4) — dump list revisited |
+| REJECT everywhere in asuskey2 | token elsewhere or wrapped | `asuskey` is the **RD/xts** store, so analyse it with §4a (OpenSSL/CN=Timo), not with `--explore`; `asuskey3` may still be scanned with `--explore`. If both come up empty, the file lives on another volume (§4) — dump list revisited |
 | PASS only with `--cert` variants | ASUS rotated the key on the donor's firmware | extract the donor ABL's type-0 cert (§5.5 recipe) and compare modulus hashes |
 | dump all zeros | token never persisted (RAM-only verify at unlock time, like the ZF8 `asuskey2` flash stash) | note it; the partition is then not the store; §5.5's volume-reader hunt continues on the donor via the namespace GUID |
 

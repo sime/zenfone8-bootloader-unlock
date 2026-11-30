@@ -1,7 +1,8 @@
 # ZenFone 10 (ASUS_AI2302) — Unlocking it, with the ZF8 findings as reference
 
 **Date:** 2026-11-19 (updated same day: ABL deep-dive, DXE unpack, padding
-audit, `.65`/`.109` cross-build confirmation)
+audit, `.65`/`.109` cross-build confirmation; **2026-11-30**: weak-key audit +
+RD/xts verifier audit, §5.12 — the last `[I]` gate is now `[F]`)
 **Branch:** `zenfone10-portability`
 **Goal:** unlock the ZenFone 10 bootloader. The ZenFone 8 findings
 (`RESEARCH_HANDOFF.md` §12: `oem gen-random` → `flash asuskey2` →
@@ -19,7 +20,12 @@ full deterministic 0xFF PKCS#1 v1.5 padding, full-buffer memcmp. **No
 local-unlock avenue survives**; unlocking requires a token signed with
 ASUS's private key (§5.6). Confirmed unchanged in every newer build
 inspected — A14 `.65`, A15 `.65` and A15 `.109` (Jun 2025, newest on the
-CDN) — all carry verifier modules byte-identical to `.52` (§5.7).
+CDN) — all carry verifier modules byte-identical to `.52` (§5.7). Two later
+additions (§5.12, 2026-11-30): the AsusUnlock key shows **no detectable
+generation weakness** (ROCA / small factors / close primes / small d / shared
+factors / public-corpus batch gcd), and the `oem xts-unlock` gate is now
+**[F]** certificate-anchored — strict OpenSSL `RSA_public_decrypt` under a
+*different* key (CN=Timo, e = 65537). The verdict is unchanged.
 
 Notation: **[F]** = fact verified against binaries; **[I]** = inference.
 Coordinates: from §5.5 onward, addresses are **PE VAs** of
@@ -74,8 +80,18 @@ All `dlcdnets.asus.com` direct links; sizes from HTTP headers.
 | `UL-ASUS_I006D-ASUS-33.0210.0210.296-1.1.26-2305-user.zip` | ZF8 control | 3,400,904,610 | ZF8 A13 full — "do 2023 ASUS bootloaders keep the protocol?" |
 
 Gone from CDN (404): launch builds `33.0220.0220.10`/`.17`, A13 `.101`,
-A15 `.140` (the latest, Sep 2026 — XDA `Firmware updates` thread 4620127
-confirms).
+A15 `.140` (the latest full package ASUS publishes). *(**Date correction
+2026-11-30:** an earlier revision said "Sep 2026", citing XDA thread
+4620127. ASUS's own release note `[250918] ZenFone 10
+_WW/EU_35.0604.0404.140` and the ASUS download page both date `.140`
+**2025-09-18**, Android 15, security patch 2025-09-05 — so `.109` (Jun
+2025) → `.140` is a three-month gap, not fifteen. `.140` was never fetched
+or inspected, so the cross-build verdict in §5.7 covers `.52`/`.65`/`.109`
+only. Its release notes also state "To enhance security, downgrading to a
+previous version is not supported", consistent with the XBL anti-rollback
+enforcement in §5.9. ASUS's published support list (updated 2026-04-29)
+gives ZF10 hardware support ended 2025, 2 OS upgrades (Android 15 final),
+security updates nominally through 2027.)*
 
 ---
 
@@ -578,19 +594,25 @@ from a VerifiedBoot-protocol query `0x137d0` (Locate `8E5EFF91`, iface slot
 are produced by the ASUS token flows. On a fused unit (`vb_state != 0`, flags
 clear) the command refuses.
 
-**`oem xts-unlock` is certificate-anchored too.** `0xab818` calls `0xaf530`,
-which reads a token and references an embedded DER X.509 (`0x2b2419`,
-SEQUENCE length `0x3d1`) before it will set the xts flag (`0x1af00`) and then
-`+0xd=1`. So it is a second certificate-anchored route, **not** a tokenless
-one. *(**[I]** that `0xaf530` cryptographically verifies a signature over the
-token — it does not call the ABL `SecRSAVerifySig` chain but parses its own
-embedded cert.)*
+**`oem xts-unlock` is certificate-anchored too [F — confirmed 2026-11-30].**
+`CmdOemXtsUnlock` (`0xab764`, handler VA `0xab818`) calls `verify_RD_unlock`
+(`0xaf530`) directly — there is **no separate xts-specific verifier** — and
+only on its success sets the xts/authorization flag (`0x1af00`, `+0xea2`) and
+then `+0xd=1` (`0xac958`). `0xaf530` reads a 0x100-byte token from the
+**`asuskey`** item (UTF-16 `L"asuskey"` @`0x10338a`, reader `0x12030`) and
+RSA-verifies it against the embedded DER X.509 at **`0x2b2419`** (len `0x3d5`;
+CN=Timo, RSA-2048, **e = 65537**). So it is a second certificate-anchored
+route, **not** a tokenless one. *(**[I] → [F]:** the earlier revision left it
+open whether `0xaf530` really verifies a signature. It does — OpenSSL 1.1.1d
+`RSA_public_decrypt(..., RSA_PKCS1_PADDING=1)`, full chain and the two
+candidate bypasses audited in §5.12 and `work/RD_XTS_AUDIT.md`.)*
 
 **Open threads for live (GhostLock) validation [I].** (a) the byte semantics
 of `vb_state` (VB method `+0x38`) and of `+0xea2`/`+0xea3`; (b) the token
-byte-layout that `0xaf530`/`is_unlock` verify; (c) the runtime value of
-`SecurityFlag`. None is expected to change the verdict; each is a concrete
-dump target.
+byte-layout that `is_unlock` verifies, and the identity of the 32-bit device
+value (`0x178b0`) whose lowercase hex is the RD/xts expected plaintext
+(§5.12); (c) the runtime value of `SecurityFlag`. None is expected to change
+the verdict; each is a concrete dump target.
 
 ### 5.9 Downgrade surface (Avenue 4: launch builds + rollback)
 
@@ -683,6 +705,85 @@ unlock:
 4. **Live validation** of the open `[I]` items in §5.8 (`vb_state` /
    `+0xea2`/`+0xea3` semantics, runtime `SecurityFlag`) via GhostLock dumps,
    only if scheduled; no on-device candidate unlock path exists.
+5. **Weak-key + RD/xts audits** — ✅ done 2026-11-30 (§5.12). No detectable
+   key-generation weakness, and the last `[I]` gate (`0xaf530`) is now `[F]`.
+   Optional leftovers: a *larger* public-corpus batch gcd (coverage-limited,
+   §5.12) and live validation. Neither is expected to open an avenue.
+
+### 5.12 Weak-key audit and RD/xts verifier audit (2026-11-30)
+
+Two independent checks of the only ideas left after §5.6–§5.10: perhaps the
+AsusUnlock key was *generated* weakly (so brute force becomes meaningful), and
+perhaps the unaudited `0xaf530` gate does not really verify. Both are negative.
+Full write-ups: `work/KEY_AUDIT.md`, `work/RD_XTS_AUDIT.md`.
+
+**Material correction for future readers.** `work/abl_linuxloader.efi` is the
+**ZF8** ABL (lahaina/SM8350, `CN=ZS590KS` signing certs), *not* the ZF10
+`linuxloader10.efi`. The ZF10 PE used for §5.12 was rebuilt from the CDN:
+`work/fetch_part.py` on the A13 `.52` package → `abl` (729,088 B, manifest
+sha256 `51ee6aca…` == §5.1), `work/extract_abl.py` → `payload.bin`, PE at
+`payload.bin+0xb8` → `work/raw/zf10_52_linuxloader.efi` (2,949,136 B, sha256
+`c6367be5…`; `raw/` is gitignored, so re-derive it). All five cert offsets in
+Appendix A reproduced exactly, which cross-validates both the doc and the
+carve.
+
+**Key generation [F].** `work/key_audit.py` (+ `key_audit_selftest.py`) over
+the 8 distinct RSA moduli in the ZF8+ZF10 ABLs, AsusUnlock type-0 modulus
+confirmed by both documented hashes (`49b95060…` / `cda39824…`):
+
+| check | result |
+|---|---|
+| ROCA (Infineon 2015–17 keygen) | not ROCA — 6–11 of 19 subgroup residues, the random-key profile |
+| trial division | no factor < 2,000,000 |
+| Fermat, 1e6 iterations | no suspiciously close p/q |
+| Wiener (e = 65537 keys) | no small private exponent (n/a for e = 3) |
+| pairwise gcd, 28 pairs | no shared prime |
+| FactorDB | `C` = composite, no known factors, for all three unlock-circuit moduli |
+
+The negatives are meaningful because the controls are positive: a synthetic
+Infineon-style modulus is flagged **19/19**, and the Wiener control initially
+**failed, exposing a real convergent-swap bug** that was fixed before any
+"no small d" claim. `work/batch_gcd.py` extends the shared-factor test to
+public keys harvested from Certificate Transparency (product-tree batch gcd,
+per-key drill-down, planted-prime selftest passes): first run 14,797 unique
+moduli, **0 hits** — a *small sample*, not a strong negative; see
+`work/KEY_AUDIT.md` for the final corpus size after the scaled run.
+
+**RD/xts verifier [F].** `0xaf530` = `verify_RD_unlock`; its whole chain was
+decompiled (Ghidra 12.1.4 via REA) and the decisive call sites re-read with
+Capstone because Ghidra's function boundaries are unreliable in the OpenSSL
+region:
+
+```
+read token (0x12030, L"asuskey" @0x10338a, 0x100 bytes)
+  → 0xaf380: d2i_X509 → X509_get_pubkey → EVP_PKEY_get1_RSA
+             RSA_public_decrypt(0x100, token, plain, rsa, RSA_PKCS1_PADDING=1)
+             (args instruction-exact at 0xaf3dc–0xaf3f4; w4 = 1)
+  → sn_buf = AsciiSPrint("%x", dev32)        fmt @0xf9931, dev32 from 0x178b0
+  → CompareMem(plain, sn_buf, AsciiStrnLen(sn_buf, 0x1000))   0x394c4
+```
+
+The image embeds **OpenSSL 1.1.1d** (`asus_openssl_1.1.1d` build paths), and
+the anchor is the **CN=Timo RSA-2048 e = 65537** cert — so the e = 3 question
+does not apply to this route at all, and padding is OpenSSL's strict type-01
+check. Two candidate holes were specifically hunted and closed:
+
+- **The decrypt return value is ignored** (`0xaf5e8` is followed by
+  `mov x0, sp`, never a test). Harmless: OpenSSL only `memcpy`s into the
+  output *after* every padding check, and the plaintext buffer was zeroed on
+  entry, so failure leaves zeros and `CompareMem` against an ASCII hex string
+  differs on byte one. **Fail-closed.**
+- **Vacuous `CompareMem`** (EDK2 returns "equal" for length 0, and the length
+  is `strlen(sn_buf)`) would have accepted any token if the expected string
+  could be empty. Unreachable: `"%x"` always emits ≥ 1 char.
+
+One latent robustness bug, **not** an avenue: `RSA_public_decrypt` can return
+up to 245 bytes into a 64-byte stack slot (`sp+0x50`; canary `sp+0x98`, saved
+`x30` `sp+0xa0`). Reaching that `memcpy` needs a validly padded token (ASUS's
+private key, or a ~2⁻⁷⁰ random hit), and the canary check catches it.
+
+**Net (2026-11-30):** no weak key, no weak verifier, no remaining unaudited
+gate. The conclusion of §5.6 stands with every gate now at **[F]**.
 
 ---
 
@@ -697,7 +798,7 @@ Rows marked ↦ were re-derived this revision and are given in **PE VA**.
 | handler cluster / CmdFlashing | `0xa3000`-`0xa9000`; `0xab808` |
 | `oem asus-unlock` handler ↦ | PE `0xa484c` (token-auth flow); `oem asus-lock` `0xa45cc`; `oem asusfwck-dvp-info` `0xa3fd4` |
 | `oem get-hwid` (token-verify driver) ↦ | PE `0xa5cf8`; token prints `0xa3714`, `0xa4734`, `0xa48cc` |
-| `verify_RD_unlock` / RD token strings | `0xaf51c`; success print `0xaf7cc` |
+| `verify_RD_unlock` / RD token strings ↦ | PE `0xaf530` (entry `sub sp,sp,#0xc0`); success print call `0xaf7e0`, fail print call `0xaf700`; strings `0xf63c2` / `0xf851a` |
 | is_unlock ↦ | PE VA `0x2d090` (frame 0x1d0, arg @`[sp,0x84]`); ISN identity `0x1a010`+`0x21ee0`; token `0x2c670`; verify `0x471c0`→`0x46d80`→`0x46010` |
 | read_asuskey (token) ↦ | PE VA `0x2c670`; backend volume reader PE VA `0x11010` (LocateHandleBuffer on gEfiSimpleFileSystemProtocol); namespace GUID `30f09946…` @PE `0x103e40` |
 | ImageFromPartition wrapper ↦ | PE VA `0x21ee0` (label string in-module; old `[0xC8]` `0x21ed0`); identity/partition handle via `0x1a010(&p, 0x15)` (old `0x1a000`) |
@@ -708,7 +809,8 @@ Rows marked ↦ were re-derived this revision and are given in **PE VA**.
 | embedded unlock cert (type 0) ↦ | PE VA `0x121438` len `0x3dd`, standard X.509, RSA-2048 e=3; sha256(00‖n) `cda39824…` / sha256(n) `49b95060…` (byte-verified via `openssl x509 -inform DER`; verbatim at the same VA through A15 `.109`) |
 | asuskey2 struct / key defaults | `0x2b2348`-`0x2b2366` (keylen 0x40 slot at `0x2b234c`, keys `0x2b2354`/`0x2b235d`) |
 | asuskey2 flash handler writes | `0x9f238`-`0xa13c4` region; `receive asuskey2 data` `0xefc32`-family |
-| .data X.509s (ASUS CN=Timo etc.) | `0x2b2412`, `0x2b27ea` (A13; A14 +0x10) |
+| .data X.509s (ASUS CN=Timo etc.) ↦ | PE `0x2b2419` (len `0x3d5`, e=65537 — the RD/xts anchor) and PE `0x2b27ee`, both CN=Timo 2023-02-27; re-derived 2026-11-30 by parsing each cert in place (supersedes `0x2b2412`/`0x2b27ea`) |
+| RD/xts verify chain ↦ | `verify_RD_unlock` PE `0xaf530`; RSA wrapper PE `0xaf380` (OpenSSL 1.1.1d `RSA_public_decrypt`, `w4=1` at `0xaf3ec`); thunks `0xafc28` (→`0xaf380`), `0xafc3c` (→reader `0x12030`), `0xafc34` (→`AsciiStrnLen`), `0xafc1c` (→free); expected plaintext = `AsciiSPrint("%x", dev32)`, fmt @`0xf9931`, dev32 from `0x178b0`; compare = EDK2 `CompareMem` `0x394c4`; token name UTF-16 `L"asuskey"` @`0x10338a`; xts caller `CmdOemXtsUnlock` PE `0xab764` |
 | auth globals page | `0x2cb000+0xed0..0xedf` (asus-unlock stores its arg ptr at +0xed0) |
 | fastboot flash-subdispatch strings | `flashing unlock` `0xff567`(ctx) — xrefs `0x9c49c/0x9c4b8`; `unlock_critical` `0xe8b4d` |
 | fastboot command table ↦ | PE `0x1062e8`; records `{name@+0, fn@+8}`; e.g. `flashing unlock`→`0xa1dc4`, `oem asus-unlock`→`0xa484c`, `oem xts-unlock`→`0xab818` |
@@ -757,4 +859,13 @@ Primary research: models GLM 5.3 / DeepSeek V4.1 Flash (analysis) — all
 and, from §5.5/§5.7, by decompiler output (Ghidra-backed REA:
 `analyze_function` pseudocode + native value-flow) recorded in the session
 logs on this branch. No claims above rest on forum sources; those appear
-only in §1 priors.
+only in §1 priors and in the §2 `.140` release-date/EOL correction (ASUS
+release notes + ASUS product support list, retrieved 2026-11-30).
+
+2026-11-30 additions (§5.12, the §5.8 xts `[I]`→`[F]` upgrade, and the two
+re-derived Appendix A rows): model **Kimi K3.1 Pro** (Braiins Pilot). Method:
+ZF10 `.52` `abl` re-fetched from the ASUS CDN and manifest-hash-verified,
+Ghidra 12.1.4 decompilation via REA, Capstone re-disassembly of every
+security-decisive call site, and new tooling with positive controls
+(`work/key_audit.py`, `work/key_audit_selftest.py`, `work/batch_gcd.py`).
+No new claim rests on inference or on forum sources.
