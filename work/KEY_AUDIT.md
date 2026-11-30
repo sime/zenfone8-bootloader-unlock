@@ -57,36 +57,82 @@ certs. Union corpus: **8 distinct moduli**.
 
 ## Batch gcd against a public corpus (2026-11-30, `work/batch_gcd.py`)
 
-The one extension with real discriminating power, implemented and run twice
-(the second run accumulates onto the first — the cache is never truncated):
+### Final multi-log run
 
-- **Corpus: 157,221 unique 2048-bit RSA moduli** harvested live from
-  Certificate Transparency (Cloudflare `nimbus2026`, tree size 6.85B;
-  `get-entries`, leaf certs parsed out of RFC 6962 `leaf_input`; precerts,
-  non-RSA, non-2048-bit and duplicates discarded). Final run requested
-  2,000,000 entries in 20 randomized 100,000-entry slices, gzip-enabled,
-  16 workers, and **accumulated** onto the earlier 15,012.
-- **Retrieval loss, stated plainly:** 2,814 of 7,820 ranges (**36%**) were
-  lost after 4 retries each, so ≈1.28M entries were actually parsed rather
-  than 2M. Fetch time 2,851s; **the batch gcd itself takes 4s** — collection
-  is the entire cost, and re-running tops the corpus up.
+- **Corpus: 260,156 unique 2048-bit RSA moduli.** The final 12-log harvest
+  added **99,045** keys to the accumulated cache. Cache verification found
+  exactly 260,156 complete 256-byte records, all unique.
+- **Sources:** the 12 largest readable CT logs by tree size, spanning five
+  operators: Cloudflare (2), Google (2), TrustAsia (2), Sectigo (4), and
+  DigiCert (2). Sectigo Mammoth2026h2 was skipped when its STH request failed.
+  The parser accepts both RFC 6962 leaf certificates and precertificates.
+- **Exact coverage:** 242,688 entry indices were targeted (79 spans of 256
+  per log; the nominal `--entries 240000` is rounded up into whole spans).
+  **242,432 entries in 947 spans were covered.** One TrustAsia log2026a span
+  (256 entries) remained unresolved after six failed span attempts ending in
+  HTTP 429 (initial pass plus the serial retry pass). The other 11 logs had no
+  failed span attempts. Transient request failures that later succeeded are
+  not counted. Thus 99.895% of targeted spans completed, with the missing
+  span stated rather than silently omitted.
+- **Collection:** randomized slices, gzip, 24 workers, at most two concurrent
+  requests per log, 1,337s. The subsequent GCD took **6s**.
 - **Method:** product-tree batch gcd per 4096-modulus chunk against all 8
   ASUS target moduli, with per-key drill-down on any hit (`gmpy2`/GMP 6.3).
-- **Control:** `--selftest` plants a corpus key sharing a known 1024-bit
-  prime with a synthetic target and recovers exactly that prime. **PASS**,
-  re-verified after every fetcher change — so a real shared prime would
-  have been caught.
-- **Result: 0 shared-prime hits across all 157,221 keys.**
-  `work/batch_gcd_results.json`.
+- **Controls:** `--selftest` passes both (a) recovery of a planted 1024-bit
+  shared prime and (b) a fake-server test proving that variable-length CT
+  responses are paginated without holes. A live four-log test then covered
+  exactly 1,024/1,024 entries with no unresolved spans.
+- **Result: 0 shared-prime hits across all 260,156 keys.**
+  `work/batch_gcd_results.json` records 8 targets and an empty hit list.
 
-**Coverage honesty:** 157k keys is a large multiple of the first pass but
-still a small, single-log, RSA-2048-only sample of the public key universe.
-The correct reading is "no shared factor in a 157k-key CT sample", **not**
-"no shared factor exists". A stronger negative needs multiple CT logs,
-internet-scan corpora, and the 36% retrieval loss clawed back. Rerun with
-`python3 work/batch_gcd.py --entries N --workers 16` (corpus cache lives
-outside the repo in the opencode temp dir; `--gcd-only` re-tests the cached
-corpus without fetching).
+Per-log accounting for the final harvest ("new" means first added to the
+cache during this run; cross-log duplicates are counted once):
+
+| CT log | entries covered | new moduli | unresolved spans |
+|---|---:|---:|---:|
+| Cloudflare Nimbus2026 | 20,224 | 6,087 | 0 |
+| Google Argon2026h2 | 20,224 | 15,007 | 0 |
+| TrustAsia log2026b | 20,224 | 8,137 | 0 |
+| TrustAsia log2026a | 19,968 | 5,932 | 1 |
+| Google Xenon2026h2 | 20,224 | 7,893 | 0 |
+| Sectigo Tiger2026h2 | 20,224 | 5,348 | 0 |
+| DigiCert Wyvern2026h2 | 20,224 | 8,682 | 0 |
+| DigiCert Sphinx2026h2 | 20,224 | 6,475 | 0 |
+| Sectigo Elephant2026h2 | 20,224 | 7,859 | 0 |
+| Cloudflare Nimbus2027 | 20,224 | 13,720 | 0 |
+| Sectigo Tiger2027h1 | 20,224 | 6,961 | 0 |
+| Sectigo Elephant2027h1 | 20,224 | 6,944 | 0 |
+| **Total** | **242,432** | **99,045** | **1** |
+
+### Internet-scan corpora
+
+No internet-scan keys are included. Rapid7 Sonar and Censys require accounts;
+Stanford's public repository links to those external gated datasets rather
+than offering an anonymous TLS-modulus download. No credentials were used
+and no active internet-wide scan was performed. CT is therefore the complete
+source of this corpus, not a hybrid CT/scan corpus.
+
+### Earlier single-log baseline and coverage correction
+
+The preceding Cloudflare-only run collected 157,221 unique moduli and also
+found 0 hits. It lost 2,814 of 7,820 requested spans (36%), took 2,851s, and
+its GCD took 4s. An earlier revision claimed "≈1.28M entries actually
+parsed"; that was only `5,006 successful spans × 256`, a requested-span upper
+bound. Variable short responses meant the actual number was unrecorded and
+lower, and the old fetcher skipped unconsumed tails. This reduces the old
+run's stated coverage but **does not invalidate its collected moduli or GCD
+result**. The final run uses the corrected paginating fetcher and exact
+successful-span counts above.
+
+**Coverage honesty:** 260k keys from 12 logs is still a small, CT-only,
+RSA-2048-only sample, biased toward public TLS certificates rather than
+embedded-device keys. It assumes conventional balanced RSA-2048 generation;
+exotic unbalanced cross-size matches are not evaluated. The correct reading
+is **"no shared factor in this 260,156-key multi-log CT sample"**, not "no
+shared factor exists". Rerun with `python3 work/batch_gcd.py --entries N
+--logs 12 --workers 24 --per-log 2` to accumulate more keys, or `--gcd-only`
+to re-test the cache without network access. The cache lives outside the repo
+in the opencode temp dir.
 
 ## Limits — read before citing
 

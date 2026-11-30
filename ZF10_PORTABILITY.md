@@ -707,8 +707,9 @@ unlock:
    only if scheduled; no on-device candidate unlock path exists.
 5. **Weak-key + RD/xts audits** — ✅ done 2026-11-30 (§5.12). No detectable
    key-generation weakness, and the last `[I]` gate (`0xaf530`) is now `[F]`.
-   Optional leftovers: a *larger* public-corpus batch gcd (coverage-limited,
-   §5.12) and live validation. Neither is expected to open an avenue.
+   The follow-up multi-log corpus is also done (12 logs, 260,156 keys, 0 hits).
+   Optional leftovers: a credentialed internet-scan corpus, a still larger CT
+   crawl, and live validation. None is expected to open an avenue.
 
 ### 5.12 Weak-key audit and RD/xts verifier audit (2026-11-30)
 
@@ -745,11 +746,18 @@ Infineon-style modulus is flagged **19/19**, and the Wiener control initially
 **failed, exposing a real convergent-swap bug** that was fixed before any
 "no small d" claim. `work/batch_gcd.py` extends the shared-factor test to
 public keys harvested from Certificate Transparency (product-tree batch gcd,
-per-key drill-down, planted-prime selftest passes): **157,221 unique public
-moduli, 0 hits**. Retrieval loss is stated in `work/KEY_AUDIT.md` (36% of
-ranges lost; ≈1.28M CT entries parsed, fetch 2,851s, gcd 4s) — a single-log,
-RSA-2048-only sample, so this is "no shared factor in a 157k-key sample",
-not proof none exists.
+per-key drill-down, planted-prime and variable-response selftests pass):
+**260,156 unique public moduli from 12 CT logs spanning five operators,
+0 hits**. The final harvest covered 242,432 of 242,688 targeted entries; one
+256-entry TrustAsia span remained unresolved after HTTP 429 retries. Fetch
+1,337s, GCD 6s. No internet-scan keys were included because the located
+Rapid7/Censys datasets are account-gated. **Coverage correction:** the
+"≈1.28M entries parsed" figure for the earlier 157,221-key single-log baseline
+was a requested-span upper bound, not a measurement; variable short responses
+make the true number unknown and lower. Its cached-key count and GCD result
+are unaffected. Full per-log accounting is in `work/KEY_AUDIT.md`. This is
+still only a CT, RSA-2048 sample: "no shared factor in 260,156 keys", not
+proof that none exists.
 
 **RD/xts verifier [F].** `0xaf530` = `verify_RD_unlock`; its whole chain was
 decompiled (Ghidra 12.1.4 via REA) and the decisive call sites re-read with
