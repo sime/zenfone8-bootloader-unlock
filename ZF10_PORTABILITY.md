@@ -834,6 +834,25 @@ checks. **Result: pre-authorization invalid reads and potential DoS, not a
 write, flash-write, or unlock primitive.** Host sanitizer faults are not
 claimed as observed target crashes.
 
+**Complete fastboot command inventory [F; bounded CFG plus curated callees].**
+`work/ABL_COMMAND_MATRIX.md` recovers all 100 `{name, handler}` records at
+`0x1062d8` and classifies every handler. The deterministic Capstone/validator
+pair in `work/abl_command_matrix.py` and
+`work/abl_command_matrix_validate.py` reproduces 12,571 directly reachable
+instructions, 17 indirect sites, and the shared-handler mapping exactly; its
+semantic spot checks byte-verify security-relevant mirror stores, fixed
+rollback/UART arguments, the outlined secure-state gate thunk, and three stub
+handlers. Direct-CFG coverage is triage, not a transitive proof about callees.
+The curated matrix finds no tokenless setter for unlock `+0xd` or
+unlock-critical `+0xe`: ordinary unlock/critical operations retain the
+secure/A/B gate, while `reset-dev_info`, `reset-rollback`, and UART operations
+reach distinct non-unlock fields. `factory-reset`/`factory-reset2` are ungated
+potentially destructive requests, not safe probes. `fuse-info`, `backup-fac`,
+and `restore-fac` are stubs in this build, and `slot_b_enable` changes only RAM
+global `0x2cbed8` without a persistence request. These distinctions close the
+old provisional handler-name guesses without converting unrelated state writes
+into an unlock.
+
 **Exceptional `flash:` paths [F; physical-media/TA outcomes open].**
 `work/ABL_SPECIAL_FLASH_PATHS.md` corrects any assumption that `0x9f0d4` is a
 universal locked-name rejection. Names for which `0xaa914(name)==0` branch
