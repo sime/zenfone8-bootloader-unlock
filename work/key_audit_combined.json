@@ -1,0 +1,188 @@
+{
+  "keys": [
+    {
+      "label": "zf10_52_linuxloader.efi@0x121438",
+      "e": 3,
+      "bits": 2048,
+      "subject": "1.2.840.113549.1.9.1=AsusUnlock,CN=AsusUnlock,OU=AsusUnlock,O=Asus,L=Taipei,ST=Taiwan,C=TW",
+      "not_before": "2015-06-10 03:41:11+00:00",
+      "sha256_n": "49b95060b9bfb998c9123427d8e496fc55b8602f9bb9fd61debf0d4b647cae38",
+      "sha256_00n": "cda39824c2ef5c22bb14b6fc940c9ca4dca1896cf315b713fb5948ea715a13a8",
+      "labels": [
+        "zf10_52_linuxloader.efi@0x121438",
+        "abl_linuxloader.efi@0x1e52a8"
+      ]
+    },
+    {
+      "label": "zf10_52_linuxloader.efi@0x121815",
+      "e": 3,
+      "bits": 2048,
+      "subject": "O=ASUS,ST=Some-State,C=AU",
+      "not_before": "2016-07-01 02:27:12+00:00",
+      "sha256_n": "9708522a6a0858112843d241cb3a57a5ec232fe10e3d5154970272bd58ed018e",
+      "sha256_00n": "38878718ad8b79500882142b7f9a828cf40139eb07205e123a8f956ec4ed860a",
+      "labels": [
+        "zf10_52_linuxloader.efi@0x121815",
+        "abl_linuxloader.efi@0x1e5685"
+      ]
+    },
+    {
+      "label": "zf10_52_linuxloader.efi@0x121b4c",
+      "e": 65537,
+      "bits": 2048,
+      "subject": "O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+      "not_before": "2017-06-22 02:32:06+00:00",
+      "sha256_n": "e3a64cfd5c6baba89a0250dee4b8d7148441900e40f4c6c2f6efe6bb86307ac6",
+      "sha256_00n": "5fd2e130a90bbcfa4403df683b20374fc14411f9ea78a35fc939df1a4a7853fa",
+      "labels": [
+        "zf10_52_linuxloader.efi@0x121b4c",
+        "abl_linuxloader.efi@0x1e59bc"
+      ]
+    },
+    {
+      "label": "zf10_52_linuxloader.efi@0x2b2419",
+      "e": 65537,
+      "bits": 2048,
+      "subject": "1.2.840.113549.1.9.1=Timo_Xu@asus.com,CN=Timo,OU=Phone,O=ASUS,L=SuZhou,ST=JiangSu,C=CN",
+      "not_before": "2023-02-27 08:05:34+00:00",
+      "sha256_n": "f6bde963f8403fb926c3fda47b9ebbc771329bf006fd6debf38d5daabc46efaf",
+      "sha256_00n": "22c53b9046717ff4388b7f84810f82f8fc15efbc3792f56cad99e5877893efb5",
+      "labels": [
+        "zf10_52_linuxloader.efi@0x2b2419"
+      ]
+    },
+    {
+      "label": "zf10_52_linuxloader.efi@0x2b27ee",
+      "e": 65537,
+      "bits": 2048,
+      "subject": "1.2.840.113549.1.9.1=Timo_Xu@asus.com,CN=Timo,OU=Phone,O=ASUS,L=SuZhou,ST=JiangSu,C=CN",
+      "not_before": "2023-02-27 08:10:39+00:00",
+      "sha256_n": "2d80767774a94310a0aa8f6c5990651801359f5da70f79f3bf282766c8c71bc2",
+      "sha256_00n": "6a34915f4c85ab7e6835595474304fee435c2a6913f96a232bbcc0d3fd817155",
+      "labels": [
+        "zf10_52_linuxloader.efi@0x2b27ee"
+      ]
+    },
+    {
+      "label": "abl_linuxloader.efi@0x1e66be",
+      "e": 65537,
+      "bits": 2048,
+      "subject": "1.2.840.113549.1.9.1=admin@asus.com,CN=ZS590KS,OU=FW R&D Center,O=ASUSTek COMPUTER INC.,L=Suzhou,ST=Jiangsu,C=CN",
+      "not_before": "2020-11-30 10:15:39+00:00",
+      "sha256_n": "9fe73f480bf264e9e8924100175faf9061f48be92d9027be5cf59b246bbb5376",
+      "sha256_00n": "92e70b4168e9f4cc1305318c1d3611b8d58b6877f1e36c9f98c59f3cedd0591f",
+      "labels": [
+        "abl_linuxloader.efi@0x1e66be",
+        "asus_bl_cert.der"
+      ]
+    },
+    {
+      "label": "abl_linuxloader.efi@0x1e6ac9",
+      "e": 65537,
+      "bits": 2048,
+      "subject": "1.2.840.113549.1.9.1=admin@asus.com,CN=ZS590KS,OU=FW R&D Center,O=ASUSTek COMPUTER INC.,L=Suzhou,ST=Jiangsu,C=CN",
+      "not_before": "2020-11-30 10:24:01+00:00",
+      "sha256_n": "fd02c5c20ef513697a6d504a49b5bf8a99cbb67b700fa24209cb6871695e0f7b",
+      "sha256_00n": "8201061b68181f4c9e1ef04a9f27b46b5e9721cecde44274c877ec1af5268949",
+      "labels": [
+        "abl_linuxloader.efi@0x1e6ac9"
+      ]
+    },
+    {
+      "label": "abl_linuxloader.efi@0x1e6ed4",
+      "e": 65537,
+      "bits": 2048,
+      "subject": "1.2.840.113549.1.9.1=admin@asus.com,CN=ZS590KS,OU=FW R&D Center,O=ASUSTek COMPUTER INC.,L=Suzhou,ST=Jiangsu,C=CN",
+      "not_before": "2020-11-30 10:24:49+00:00",
+      "sha256_n": "687f14ec329f7f22aae12cd08f4cd5a8f3e95e8cbff0e21ae49d4f452cda7c75",
+      "sha256_00n": "ef1e3f2c79656e6920da4e9a64546e3e3f8d807a5e6559cd5ca6fae80d89094d",
+      "labels": [
+        "abl_linuxloader.efi@0x1e6ed4"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "label": [
+        "zf10_52_linuxloader.efi@0x121438",
+        "abl_linuxloader.efi@0x1e52a8"
+      ],
+      "sha256_n": "49b95060b9bfb998c9123427d8e496fc55b8602f9bb9fd61debf0d4b647cae38",
+      "roca_residue_hits": 8,
+      "small_factors": [],
+      "fermat": null
+    },
+    {
+      "label": [
+        "zf10_52_linuxloader.efi@0x121815",
+        "abl_linuxloader.efi@0x1e5685"
+      ],
+      "sha256_n": "9708522a6a0858112843d241cb3a57a5ec232fe10e3d5154970272bd58ed018e",
+      "roca_residue_hits": 7,
+      "small_factors": [],
+      "fermat": null
+    },
+    {
+      "label": [
+        "zf10_52_linuxloader.efi@0x121b4c",
+        "abl_linuxloader.efi@0x1e59bc"
+      ],
+      "sha256_n": "e3a64cfd5c6baba89a0250dee4b8d7148441900e40f4c6c2f6efe6bb86307ac6",
+      "roca_residue_hits": 9,
+      "small_factors": [],
+      "fermat": null,
+      "wiener_d": null
+    },
+    {
+      "label": [
+        "zf10_52_linuxloader.efi@0x2b2419"
+      ],
+      "sha256_n": "f6bde963f8403fb926c3fda47b9ebbc771329bf006fd6debf38d5daabc46efaf",
+      "roca_residue_hits": 11,
+      "small_factors": [],
+      "fermat": null,
+      "wiener_d": null
+    },
+    {
+      "label": [
+        "zf10_52_linuxloader.efi@0x2b27ee"
+      ],
+      "sha256_n": "2d80767774a94310a0aa8f6c5990651801359f5da70f79f3bf282766c8c71bc2",
+      "roca_residue_hits": 7,
+      "small_factors": [],
+      "fermat": null,
+      "wiener_d": null
+    },
+    {
+      "label": [
+        "abl_linuxloader.efi@0x1e66be",
+        "asus_bl_cert.der"
+      ],
+      "sha256_n": "9fe73f480bf264e9e8924100175faf9061f48be92d9027be5cf59b246bbb5376",
+      "roca_residue_hits": 8,
+      "small_factors": [],
+      "fermat": null,
+      "wiener_d": null
+    },
+    {
+      "label": [
+        "abl_linuxloader.efi@0x1e6ac9"
+      ],
+      "sha256_n": "fd02c5c20ef513697a6d504a49b5bf8a99cbb67b700fa24209cb6871695e0f7b",
+      "roca_residue_hits": 6,
+      "small_factors": [],
+      "fermat": null,
+      "wiener_d": null
+    },
+    {
+      "label": [
+        "abl_linuxloader.efi@0x1e6ed4"
+      ],
+      "sha256_n": "687f14ec329f7f22aae12cd08f4cd5a8f3e95e8cbff0e21ae49d4f452cda7c75",
+      "roca_residue_hits": 8,
+      "small_factors": [],
+      "fermat": null,
+      "wiener_d": null
+    }
+  ]
+}

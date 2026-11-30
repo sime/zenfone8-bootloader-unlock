@@ -1,0 +1,33 @@
+{
+  "corpus_size": 14797,
+  "targets": [
+    [
+      "abl_linuxloader.efi@0x1e52a8",
+      "zf10_52_linuxloader.efi@0x121438"
+    ],
+    [
+      "abl_linuxloader.efi@0x1e5685",
+      "zf10_52_linuxloader.efi@0x121815"
+    ],
+    [
+      "abl_linuxloader.efi@0x1e59bc",
+      "zf10_52_linuxloader.efi@0x121b4c"
+    ],
+    [
+      "zf10_52_linuxloader.efi@0x2b2419"
+    ],
+    [
+      "zf10_52_linuxloader.efi@0x2b27ee"
+    ],
+    [
+      "abl_linuxloader.efi@0x1e66be"
+    ],
+    [
+      "abl_linuxloader.efi@0x1e6ac9"
+    ],
+    [
+      "abl_linuxloader.efi@0x1e6ed4"
+    ]
+  ],
+  "hits": []
+}
