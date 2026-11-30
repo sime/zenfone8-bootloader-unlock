@@ -12,8 +12,8 @@
   },
   "validation": {
     "status": "PASS",
-    "checks_passed": 132,
-    "checks_total": 132,
+    "checks_passed": 133,
+    "checks_total": 133,
     "generated_artifacts_byte_identical_before_and_after": true,
     "focused_cases": 50,
     "focused_passed": 50,
@@ -61,8 +61,6 @@
     "rsa_downgrade_or_unauthenticated_edl_reopened": false,
     "abl_command_matrix_modified": false,
     "firmware_or_compiled_binary_staged": false,
-    "branch": "subagent/zf10-sparse-gpt-host",
-    "local_commit_only": true,
-    "pushed": false
+    "analysis_branch": "subagent/zf10-sparse-gpt-host"
   }
 }

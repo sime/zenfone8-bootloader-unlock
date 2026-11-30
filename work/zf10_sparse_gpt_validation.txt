@@ -3,14 +3,15 @@
   "target": "/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi",
   "target_sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
   "status": "PASS",
-  "checks_passed": 132,
-  "checks_total": 132,
+  "checks_passed": 133,
+  "checks_total": 133,
   "checks": {
     "sole_target_sha256": true,
     "syntax_zf10_sparse_gpt_disasm.py": true,
     "syntax_zf10_sparse_gpt_emulate.py": true,
     "syntax_zf10_gpt_structured_fuzz.py": true,
     "syntax_zf10_sparse_gpt_validate.py": true,
+    "state_watch_exact_security_fields": true,
     "disassembler_exit_zero": true,
     "disassembly_transcript_reproduced_exactly": true,
     "emulation_exit_zero": true,
@@ -162,9 +163,9 @@
     "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
   },
   "commands": [
-    "ZF10_LOADER=/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi python3 /Users/smales/.local/share/opencode/worktree/2824bd/zf10-sparse-gpt-host/work/zf10_sparse_gpt_disasm.py",
-    "ZF10_LOADER=/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi python3 /Users/smales/.local/share/opencode/worktree/2824bd/zf10-sparse-gpt-host/work/zf10_sparse_gpt_emulate.py",
-    "ZF10_LOADER=/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi python3 /Users/smales/.local/share/opencode/worktree/2824bd/zf10-sparse-gpt-host/work/zf10_gpt_structured_fuzz.py --count 1200"
+    "ZF10_LOADER=/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi python3 /Users/smales/Development/zenfone8/work/zf10_sparse_gpt_disasm.py",
+    "ZF10_LOADER=/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi python3 /Users/smales/Development/zenfone8/work/zf10_sparse_gpt_emulate.py",
+    "ZF10_LOADER=/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi python3 /Users/smales/Development/zenfone8/work/zf10_gpt_structured_fuzz.py --count 1200"
   ],
   "boundary": "Host-only revalidation; no attached-device action or physical persistence claim"
 }

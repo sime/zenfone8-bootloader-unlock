@@ -62,6 +62,22 @@ def main():
             record(f"syntax_{script.name}", True)
         except SyntaxError:
             record(f"syntax_{script.name}", False)
+    try:
+        tree = ast.parse(scripts[1].read_text(), filename=str(scripts[1]))
+        state_watch = next(
+            ast.literal_eval(node.value) for node in tree.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "STATE_WATCH"
+                    for target in node.targets))
+    except (StopIteration, SyntaxError, TypeError, ValueError):
+        state_watch = {}
+    record("state_watch_exact_security_fields", state_watch == {
+        "cached_unlock+0xd": 0x2B313D,
+        "unlock_critical+0xe": 0x2B313E,
+        "verity+0x90": 0x2B31C0,
+        "authorization_A+0xd72": 0x2B3EA2,
+        "authorization_B+0xd73": 0x2B3EA3,
+    })
 
     env = dict(os.environ, ZF10_LOADER=str(RAW))
     generated = [WORK / name for name in (

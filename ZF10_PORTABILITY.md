@@ -900,6 +900,35 @@ fields. None of the reviewed `avb_custom_key`, metadata, or generic raw paths
 calls the two normal unlock setters, so these stronger write-attempt results
 still do not establish a general local unlock.
 
+**Sparse/GPT original-instruction host emulation [F; bounded RAM candidate
+only].** `work/ZF10_SPARSE_GPT_HOST.md` and its deterministic Unicorn harnesses
+cover the sparse worker, GPT front end, parser, and write engine. All 24
+focused sparse and 26 focused GPT cases pass their explicit assertions; a
+1,200-execution seeded GPT sweep and 133/133 reproducibility checks also pass.
+Sparse testing found no unexpected emulated RAM write, provider overread, fetch
+fault, or watched security-state change.
+
+The positive GPT result is narrower than an arbitrary write. With accepted GPT
+geometry, a first empty primary entry at index zero reaches a 32-bit offset of
+`0xffffffa8` in patch helper `0x447f0`. For input base `B`, media block size
+`S`, and array span `T=0x4000`, original instructions attempt two eight-byte
+geometry-value stores at `B + 2*S + 0xffffffa8` and
+`B + 2*S + T + 0xffffffa8`. Each of eight focused runs with synthetic witness
+mappings completes sixteen byte stores; six unmapped runs stop at the first
+store at `0x44d40`, so those runs do **not** demonstrate completed RAM
+mutations. The value is derived from media geometry, not arbitrary input. The
+1,200-case sweep records zero witness reads, unexpected writes outside the
+model, instruction-fetch faults, or correctly addressed unlock/critical/A/B
+canary changes. No input-controlled PC path was demonstrated, and the earlier
+PC hypothesis is withdrawn.
+
+This establishes a bounded input-relative RAM-write candidate only. The real
+allocator layout, destination object, unrelated consumers after return, and
+hardware mappings remain **[U]**. Mock `WriteBlocks` acceptance is not media
+persistence; no physical GPT write, authoritative device-state transition, or
+unlock was tested or established. Without a demonstrated consumer of either
+word, this result does not supply the missing unlock-state link.
+
 **Android-stage command-line paths [F, with runtime limits].**
 `work/PERMISSIVE_RESET_AUDIT.md` instruction-verifies `oem set-permissive` →
 cold-reset reason `0x0c` → ` androidboot.selinux=permissive selinux=0` in both

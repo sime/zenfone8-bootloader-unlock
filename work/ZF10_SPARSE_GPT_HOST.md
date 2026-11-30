@@ -123,6 +123,8 @@ The probe executes original target ARM64 instructions in Unicorn. It explicitly 
 
 The principal input base is `0x10000000`; the mock block device normally represents 8 GiB with last LBA `0x1fffff` at 4 KiB. The emulator caps execution at 500,000 instructions per case. RAM hooks classify writes into input, stack, known flags, witness ranges, and unexpected destinations. Host canaries cover cached unlock `+0xd`, unlock-critical `+0xe`, verity `+0x90`, and authorization flags A/B. They are **not** real security state.
 
+The watched authorization addresses are `0x2b3ea2` and `0x2b3ea3`, respectively mirror offsets `+0xd72/+0xd73`; the validator pins every watch address so a page-plus-offset transcription error cannot silently remove them from the oracle.
+
 The model does not execute UFSDxe, SCSI, keymaster TA, the original allocation implementation, or unrelated consumers. Mock success and provider-attempt counts must not be relabeled as device success.
 
 ### 5.2 Focused GPT results
@@ -183,7 +185,7 @@ python3 work/zf10_gpt_structured_fuzz.py --count 1200 > work/zf10_gpt_structured
 python3 work/zf10_sparse_gpt_validate.py > work/zf10_sparse_gpt_validation.txt
 ```
 
-The validator itself reruns the disassembler, all 50 focused cases, and the 1,200-case seeded sweep; requires byte-identical generated artifacts; checks target/function hashes and exact witness addresses/values; and asserts independent-count, block-size, provider-rejection, readback, and no-unlock-canary behavior. The preserved final run is **PASS, 132/132 checks** on Python 3.14.7, Capstone 5.0.9, Unicorn 2.1.4, macOS arm64. This is reproducibility success, not proof of a device security outcome.
+The validator itself reruns the disassembler, all 50 focused cases, and the 1,200-case seeded sweep; requires byte-identical generated artifacts; checks target/function hashes and exact witness addresses/values; and asserts independent-count, block-size, provider-rejection, readback, exact security-watch addresses, and no-unlock-canary behavior. The preserved final run is **PASS, 133/133 checks** on Python 3.14.7, Capstone 5.0.9, Unicorn 2.1.4, macOS arm64. This is reproducibility success, not proof of a device security outcome.
 
 | Artifact | Purpose |
 |---|---|
@@ -197,7 +199,7 @@ The validator itself reruns the disassembler, all 50 focused cases, and the 1,20
 | `work/zf10_gpt_structured_fuzz_results.json` | complete 1,200-record sweep and per-case mutations |
 | `work/zf10_gpt_structured_fuzz.txt` | concise sweep transcript |
 | `work/zf10_sparse_gpt_validate.py` | deterministic end-to-end validator |
-| `work/zf10_sparse_gpt_validation.json` | final 132/132 validation record, artifact hashes, and environment |
+| `work/zf10_sparse_gpt_validation.json` | final 133/133 validation record, artifact hashes, and environment |
 | `work/zf10_sparse_gpt_validation.txt` | final validator stdout transcript |
 | `work/zf10_sparse_gpt_rea_evidence.json` | exported REA/Ghidra semantic evidence bundle |
 | `work/ZF10_SPARSE_GPT_HOST_SHA256SUMS.txt` | final scoped evidence hashes |
