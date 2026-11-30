@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "report": "work/ZF10_SPARSE_GPT_HOST.md",
+  "target": {
+    "name": "zf10_52_linuxloader.efi",
+    "bytes": 2949136,
+    "sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+    "format": "pe",
+    "architecture": "arm64",
+    "matched_rea_open_target_before_close": true
+  },
+  "validation": {
+    "status": "PASS",
+    "checks_passed": 132,
+    "checks_total": 132,
+    "generated_artifacts_byte_identical_before_and_after": true,
+    "focused_cases": 50,
+    "focused_passed": 50,
+    "sparse_cases": 24,
+    "gpt_cases": 26,
+    "gpt_mapped_witness_runs": 8,
+    "gpt_unmapped_write_fault_runs": 6,
+    "gpt_witness_reads": 0,
+    "pc_fetch_faults": 0,
+    "unlock_canary_changes": 0,
+    "seeded_executions": 1200,
+    "seeded_unique_input_hashes": 1008,
+    "seeded_unchanged_base_executions": 74,
+    "seeded_patch_helper_reached": 1067,
+    "seeded_anomalies": 0,
+    "seed": "ZF10-GPT-0x447f0-v1"
+  },
+  "classification": {
+    "bounded_input_relative_gpt_ram_write_candidate": true,
+    "unmapped_first_store_decoded_at": "0x44d40",
+    "mapped_sixteen_store_witnesses_observed": true,
+    "arbitrary_address_or_value_write_demonstrated": false,
+    "input_controlled_pc_demonstrated": false,
+    "input_to_pc_hypothesis": "withdrawn",
+    "physical_media_persistence_demonstrated": false,
+    "unlock_effect_demonstrated": false,
+    "real_runtime_allocation_layout_and_unrelated_consumers": "unresolved"
+  },
+  "rea_closure": {
+    "evidence_bundle": "work/zf10_sparse_gpt_rea_evidence.json",
+    "evidence_records": 12,
+    "residual_unknowns": 0,
+    "target_open_after_close": false,
+    "analysis_snapshot_written": false,
+    "focused_evidence_ids_present": [
+      "ev_a4c015969fec12b1e02876d94a78586341569310c9aa3af9d5f066c3c1159732",
+      "ev_e27379dbab94a92ad810c40586e3c552d97de650018c8aebbb86eb8cabaeea6f",
+      "ev_51b431b4e988ec5004b6dec6372d537dc8af2753aa6c6764901a122e7c90095d"
+    ]
+  },
+  "scope": {
+    "attached_device_accessed": false,
+    "device_write_performed": false,
+    "donor_or_unlocked_device_method_used": false,
+    "rsa_downgrade_or_unauthenticated_edl_reopened": false,
+    "abl_command_matrix_modified": false,
+    "firmware_or_compiled_binary_staged": false,
+    "branch": "subagent/zf10-sparse-gpt-host",
+    "local_commit_only": true,
+    "pushed": false
+  }
+}

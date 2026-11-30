@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "target_sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+  "seed": "ZF10-GPT-0x447f0-v1",
+  "count": 1200,
+  "raw_cases": 600,
+  "structured_cases": 600,
+  "base_input_sha256": "34e3926fe38b68501b0323117cae7c9b1f1fceb5a07ea1c5038873ad2b474ac3",
+  "unique_input_count": 1008,
+  "unchanged_base_cases": 74,
+  "boundary": "Original ARM64 GPT routines under Unicorn; host BlockIo/CRC/provider mocks; no device",
+  "oracle": "unexpected RAM write outside input/stack/flags/witnesses, any unmapped RAM access, host unlock-canary change, or emulator exception",
+  "outcomes": {
+    "patch_returned_0x0": 1058,
+    "patch_returned_0x800000000000000a": 9,
+    "rejected_or_faulted": 133
+  },
+  "functions_reached": {
+    "0x18c0": 1200,
+    "0x3c230": 1200,
+    "0x3ccc0": 1200,
+    "0x3d190": 1200,
+    "0x43c80": 1200,
+    "0x447f0": 1067
+  },
+  "witness_event_counts": {
+    "0": 195,
+    "16": 1005
+  },
+  "witness_reads": 0,
+  "provider_attempts": 5326,
+  "mock_accepted_writes": 5317,
+  "provider_flushes": 1058,
+  "unlock_canary_changes": 0,
+  "unexpected_gpt_write_cases": 0,
+  "anomaly_count": 0,
+  "status": "PASS"
+}

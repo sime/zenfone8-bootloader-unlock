@@ -348,6 +348,8 @@ For the GPT-image route:
 
 The success diagnostic is at `0x3df98`. Reaching any of these calls is still only an ABL-visible attempt. A full GPT-image write is distinct from the single boot-record attribute update in section 5.4, and neither proves active-slot selection or unlock.
 
+**Host-emulation supplement.** `work/ZF10_SPARSE_GPT_HOST.md` records 50 focused original-instruction cases and a 1,200-execution seeded GPT sweep. It confirms a bounded input-relative RAM-write candidate in patch helper `0x447f0`: at empty entry index zero, two eight-byte geometry values are stored at `B + 2*S + 0xffffffa8` and `B + 2*S + T + 0xffffffa8` when witness pages are mapped. Unmapped runs stop at the first attempted store. This is not an arbitrary address/value primitive, persistent GPT write, PC control, or unlock; actual runtime allocation layout, consumers after return, and device persistence remain unresolved. Mock `WriteBlocks.accepted=true` is host-backend acceptance only.
+
 ## 7. Metadata/meta-image bundles and `devinfo`
 
 ### 7.1 Critical-name gate before record writes
@@ -486,9 +488,9 @@ This negative is deliberately bounded:
 
 - Incoming edges through handler `0x9e810`, including the exact 16-name firmware-precheck scope, ordinary rejection, special-name comparisons, generic fallthrough, common tail, and the focused fresh/default matrix.
 - All special dispatch targets listed in section 2, with `sig` and `signature` treated separately and `userdata` distinguished by its earlier fresh/default rejection.
-- Raw helper `0xaabe8`, slot lookup `0x9a490`, sparse worker `0x9a6c8` and both its threaded/direct entries; ABL BlockIo helper `0x129b0` and flush wrapper `0x13290`.
+- Raw helper `0xaabe8`, slot lookup `0x9a490`, sparse worker `0x9a6c8` and both its threaded/direct entries; ABL BlockIo helper `0x129b0` and flush wrapper `0x13290`. The supplement adds 24 focused sparse-emulation cases, including malformed chunks, truncation, allocation/provider failure, accounting errors, and pointer-plus-size wrap.
 - UFSDxe `WriteBlocks` through operation-2 dispatch, bounds/media checks, SCSI WRITE(10), synchronous submission, and completion/sense status propagation.
-- Boot post-write attribute helper `0xaafc8`, GPT synchronization `0x3af10`, GPT-image front end `0x3ccc0`, and write engine `0x3d190`.
+- Boot post-write attribute helper `0xaafc8`, GPT synchronization `0x3af10`, GPT-image front end `0x3ccc0`, and write engine `0x3d190`. The supplement adds the complete focused MBR/GPT parser and patch-helper disassembly, 26 focused GPT-emulation cases, independent primary/backup counts, block-size controls, witness-read tracking, and the 1,200-execution seeded sweep.
 - Metadata record gate and writes at `0xa14b0`–`0xa1528`, plus both name-dependent destinations of post-bundle state helper `0x19350`; direct raw `devinfo` distinguished from VerifiedBoot state I/O.
 - ABL `0x12480`, VerifiedBootDxe `RWDeviceState`, fused keymaster-TA selection, `0x202`/`0x203` command/status edges, allocation-failure behavior, and plain-devinfo fallback helpers.
 - Signed FRP path through `0x471c0` and `0x27820`, direct `frp` gate, `userdata`, `avb_custom_key` bounds/set/clear/getter/recovery consumer, and verity helper `0x18bc0`.
@@ -511,7 +513,7 @@ Consequently, this report does not claim successful locked persistence for raw, 
 
 - Runtime values of snapshot/dynamic mode, `disable_checkfw`, authorization flags, slot state, `SecurityFlag`, and protocol status determine which decoded edges execute; no runtime state was assumed beyond the conditions stated for each branch and the unmodified `.52` configuration.
 - Generic names are covered as a class through `0x9f554`; it is not useful to enumerate every unrecognized string as a separate special name.
-- Sparse bounds checks and both write sites were inspected, but malformed-image behavior beyond those write edges and backend acceptance was not dynamically tested.
+- Sparse and GPT malformed-image coverage is the bounded host-emulation set documented in `work/ZF10_SPARSE_GPT_HOST.md`, not exhaustive input-space verification. Real BlockIo/provider behavior and backend acceptance were not exercised by those mocks.
 - Direct-reference scans do not exclude every indirect use of `asuskey2`, CRC state, custom-key state, verity state, or fastboot-variable records. In particular, the custom-key scan did not establish a general AVB key-selection consumer; that is not proof that no indirect consumer can exist.
 - The `sig` key non-match is limited to the listed comparators; certificate provenance and private-key availability are unknown.
 - No unlocked ZF10 image, donor ABL, shared REA analysis, or on-device test was used. Raw Capstone/local scripts and extracted same-target provider modules supplied the instruction evidence. All conclusions are for the exact target hash above.
@@ -539,4 +541,6 @@ Consequently, this report does not claim successful locked persistence for raw, 
 | Does post-meta `0x19350` write unlock state? | **[F] No direct unlock/authorization-byte write or setter call.** Exact `bootloader` stages `kalama-...` at `+0x10`; other names use `+0x50`; TA persistence is **[U]**. |
 | Does `avb_custom_key` establish general AVB key selection or unlock? | **[F] No.** A recovery-type-2 fingerprint consumer was found; general key selection is not established by the bounded scan, and no unlock setter is called. |
 | Does common-tail `system` disable verity or unlock? | **[F] No.** Conditionally it attempts to set verity to `1`. |
+| Did host emulation establish an arbitrary sparse/GPT RAM write or PC control? | **[F] No.** Sparse testing found no unexpected RAM write. GPT testing confirms only the documented input-relative geometry-value stores; the input-to-PC hypothesis was withdrawn. |
+| Did the GPT write candidate unlock the device or prove persistence? | **[F/U] No unlock or physical persistence was tested or established.** Host canaries did not change, mock acceptance is not media commit, and real destination objects remain unknown. |
 | Is any persistent outcome on locked ZF10 hardware proven here? | **[U] No runtime/persistent outcome is established.** Provider-reported success, backend acceptance, and independently verified media/state commits remain separate. |

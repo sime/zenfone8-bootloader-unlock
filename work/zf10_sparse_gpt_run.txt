@@ -1,0 +1,51 @@
+PASS raw_valid ret=0x0 writes=1 invalid=None exception=None
+PASS raw_valid_two_blocks ret=0x0 writes=1 invalid=None exception=None
+PASS fill_valid_two_blocks ret=0x0 writes=2 invalid=None exception=None
+PASS mixed_raw_skip_fill ret=0x0 writes=2 invalid=None exception=None
+PASS raw_truncated_last_byte ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS raw_bad_total_size ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS fill_truncated_word ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS fill_allocation_failure ret=0x8000000000000009 writes=0 invalid=None exception=None
+PASS skip_only ret=0x0 writes=0 invalid=None exception=None
+PASS skip_block_accounting_mismatch ret=0x800000000000000a writes=0 invalid=None exception=None
+PASS unknown_chunk ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS crc_nonzero_overread_rejected ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS zero_chunks_zero_blocks ret=0x0 writes=0 invalid=None exception=None
+PASS zero_block_size ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS short_header_0 ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS short_header_1 ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS short_header_27 ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS file_header_size_mismatch ret=0x8000000000000004 writes=0 invalid=None exception=None
+PASS chunk_header_size_mismatch ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS advertised_image_exceeds_partition ret=0x800000000000000b writes=0 invalid=None exception=None
+PASS chunk_exceeds_partition ret=0x800000000000000b writes=0 invalid=None exception=None
+PASS partial_write_then_unknown ret=0x8000000000000002 writes=1 invalid=None exception=None
+PASS provider_rejection ret=0x800000000000000e writes=1 invalid=None exception=None
+PASS declared_pointer_size_wrap ret=0x8000000000000002 writes=0 invalid=None exception=None
+PASS empty_entries_count0_unmapped ret=None writes=0 witness=1 invalid={'operation': 'write', 'pc': 281920, 'address': 4563410856, 'size': 1, 'value': 2097146} exception=Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+PASS empty_entries_count0_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS empty_entries_count1_unmapped ret=None writes=0 witness=1 invalid={'operation': 'write', 'pc': 281920, 'address': 4563410856, 'size': 1, 'value': 2097146} exception=Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+PASS empty_entries_count1_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS empty_entries_count128_unmapped ret=None writes=0 witness=1 invalid={'operation': 'write', 'pc': 281920, 'address': 4563410856, 'size': 1, 'value': 2097146} exception=Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+PASS empty_entries_count128_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS one_active_entry_safe_control ret=0x0 writes=5 witness=0 invalid=None exception=None
+PASS active_then_empty_safe_control ret=0x0 writes=5 witness=0 invalid=None exception=None
+PASS all_128_active_entries_boundary ret=0x0 writes=5 witness=0 invalid=None exception=None
+PASS primary_empty_backup_count128_unmapped ret=None writes=0 witness=1 invalid={'operation': 'write', 'pc': 281920, 'address': 4563410856, 'size': 1, 'value': 2097146} exception=Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+PASS primary_empty_backup_count128_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS primary128_empty_backup1_unmapped ret=None writes=0 witness=1 invalid={'operation': 'write', 'pc': 281920, 'address': 4563410856, 'size': 1, 'value': 2097146} exception=Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+PASS primary128_empty_backup1_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS primary_active_backup_count0_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS primary128_all_active_backup_count0_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS backup_entries_empty_positive_count_safe_control ret=0x0 writes=5 witness=0 invalid=None exception=None
+PASS independent_positive_counts_safe_control ret=0x0 writes=5 witness=0 invalid=None exception=None
+PASS block512_empty_unmapped ret=None writes=0 witness=1 invalid={'operation': 'write', 'pc': 281920, 'address': 4563403688, 'size': 1, 'value': 2097116} exception=Invalid memory write (UC_ERR_WRITE_UNMAPPED)
+PASS block512_empty_witness ret=0x0 writes=5 witness=16 invalid=None exception=None
+PASS block512_active_safe_control ret=0x0 writes=5 witness=0 invalid=None exception=None
+PASS provider_write_rejection ret=0x800000000000000a writes=1 witness=0 invalid=None exception=None
+PASS primary_crc ret=0x800000000000000a writes=0 witness=0 invalid=None exception=None
+PASS mbr_signature ret=0x8000000000000003 writes=0 witness=0 invalid=None exception=None
+PASS mbr_type ret=0x8000000000000003 writes=0 witness=0 invalid=None exception=None
+PASS invalid_geometry_count129_size128 ret=0x800000000000000a writes=0 witness=0 invalid=None exception=None
+PASS invalid_geometry_count128_size256 ret=0x800000000000000a writes=0 witness=0 invalid=None exception=None
+SUMMARY {"failed": 0, "gpt_cases": 26, "gpt_mapped_witness_runs": 8, "gpt_runs_with_witness_events": 14, "gpt_unmapped_write_faults": 6, "gpt_witness_reads": 0, "mock_accepted_provider_writes": 77, "passed": 50, "pc_fetch_faults": 0, "sparse_cases": 24, "total": 50, "unlock_canary_changes": 0}
