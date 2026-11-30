@@ -39,7 +39,7 @@ There is no single central locked-device gate covering all handlers. Each handle
 0x9d094  ...  "secure"
 ```
 
-This byte is distinct from the cached device-unlock byte returned by `0x18830()` and from ASUS authorization flags A/B returned by `0x1ae10()`/`0x1ae60()` (global bytes `0x2b3fd2`/`0x2b3fd3`).
+This byte is distinct from the cached device-unlock byte returned by `0x18830()` and from ASUS authorization flags A/B returned by `0x1ae10()`/`0x1ae60()` (global bytes `0x2b3ea2`/`0x2b3ea3`).
 
 ## 2. `download:` — attacker length before lock logic
 

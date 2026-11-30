@@ -517,8 +517,13 @@ getter/setter pairs:
 |---|---|---|---|
 | `+0xd` | unlock | `0x18830` | `0x19070` |
 | `+0xe` | unlock-critical | `0x18880` | `0x191e0` |
-| `+0xea2` | authorization flag A | `0x1ae10` | `0x1af00` |
-| `+0xea3` | authorization flag B | `0x1ae60` | — |
+| `+0xd72` | authorization flag A | `0x1ae10` | `0x1af00` |
+| `+0xd73` | authorization flag B | `0x1ae60` | `0x1b070` |
+
+Offsets in this table are relative to mirror base `0x2b3130`. The A/B getters
+address the same bytes as `0x2b3000+0xea2/0xea3`; those page-relative
+constants are **not** mirror offsets. Thus A/B are actual bytes
+`0x2b3ea2`/`0x2b3ea3`, not `0x2b3fd2`/`0x2b3fd3` as an earlier revision said.
 
 All persistent state I/O goes through `0x12480(op, buf, 0xec8)` → the
 VerifiedBoot protocol (`8E5EFF91`), which on a fused device is the keymaster
@@ -542,7 +547,7 @@ partition is anchored by this embedded chain instead. An EDL rewrite of
 `uefiplat.cfg` therefore breaks the `uefi` signature. **⇒ closed.**
 
 **The fastboot command table (and a correction to §5.5).** The dispatch table
-at PE `0x1062e8` is an array of `{const char* name; fn}` records
+at PE `0x1062d8` is an array of `{const char* name; fn}` records
 (name@+0, fn@+8). §5.5 read the same table as `{fn,name}`, so it labelled each
 handler with the *next* command's name. Corrected map for the unlock surface
 (behaviour-confirmed):
@@ -595,16 +600,16 @@ UFS → `1` → the factory dispatcher never runs. That is why an unlock setter
 sits in an inert factory path.
 
 **Plain `flashing unlock` is not tokenless.** `0xa1dc4` sets `+0xd=1`
-*unless* `vb_state != 0 && +0xea2 == 0 && +0xea3 == 0`, where `vb_state` comes
+*unless* `vb_state != 0 && +0xd72 == 0 && +0xd73 == 0`, where `vb_state` comes
 from a VerifiedBoot-protocol query `0x137d0` (Locate `8E5EFF91`, iface slot
-`+0x38`; prints `Unable to locate VB protocol`) and the flags `+0xea2`/`+0xea3`
+`+0x38`; prints `Unable to locate VB protocol`) and the flags `+0xd72`/`+0xd73`
 are produced by the ASUS token flows. On a fused unit (`vb_state != 0`, flags
 clear) the command refuses.
 
 **`oem xts-unlock` is certificate-anchored too [F — confirmed 2026-11-30].**
 `CmdOemXtsUnlock` (`0xab764`, handler VA `0xab818`) calls `verify_RD_unlock`
 (`0xaf530`) directly — there is **no separate xts-specific verifier** — and
-only on its success sets the xts/authorization flag (`0x1af00`, `+0xea2`) and
+only on its success sets the xts/authorization flag (`0x1af00`, `+0xd72`) and
 then `+0xd=1` (`0xac958`). `0xaf530` reads a 0x100-byte token from the
 **`asuskey`** item (UTF-16 `L"asuskey"` @`0x10338a`, reader `0x12030`) and
 RSA-verifies it against the embedded DER X.509 at **`0x2b2419`** (len `0x3d5`;
@@ -615,7 +620,7 @@ open whether `0xaf530` really verifies a signature. It does — OpenSSL 1.1.1d
 candidate bypasses audited in §5.12 and `work/RD_XTS_AUDIT.md`.)*
 
 **Open threads for live (GhostLock) validation [I].** (a) the byte semantics
-of `vb_state` (VB method `+0x38`) and of `+0xea2`/`+0xea3`; (b) the token
+of `vb_state` (VB method `+0x38`) and of `+0xd72`/`+0xd73`; (b) the token
 byte-layout that `is_unlock` verifies, and the identity of the 32-bit device
 value (`0x178b0`) whose lowercase hex is the RD/xts expected plaintext
 (§5.12); (c) the runtime value of `SecurityFlag`. None is expected to change
@@ -711,7 +716,7 @@ original follow-up list is:
    none is a tokenless route. The `.data` X.509s (CN=Timo) are the anchors
    of the `0xaf530` token verifier.
 4. **Live validation** of the open `[I]` items in §5.8 (`vb_state` /
-   `+0xea2`/`+0xea3` semantics, runtime `SecurityFlag`) via GhostLock dumps,
+   `+0xd72`/`+0xd73` semantics, runtime `SecurityFlag`) via GhostLock dumps,
    only if scheduled; no on-device candidate unlock path exists.
 5. **Weak-key + RD/xts audits** — ✅ done 2026-11-30 (§5.12). No detectable
    key-generation weakness, and the last `[I]` gate (`0xaf530`) is now `[F]`.
@@ -967,8 +972,8 @@ Rows marked ↦ were re-derived this revision and are given in **PE VA**.
 | RD/xts verify chain ↦ | `verify_RD_unlock` PE `0xaf530`; RSA wrapper PE `0xaf380` (OpenSSL 1.1.1d `RSA_public_decrypt`, `w4=1` at `0xaf3ec`); thunks `0xafc28` (→`0xaf380`), `0xafc3c` (→reader `0x12030`), `0xafc34` (→`AsciiStrnLen`), `0xafc1c` (→free); expected plaintext = `AsciiSPrint("%x", dev32)`, fmt @`0xf9931`, dev32 from `0x178b0`; compare = EDK2 `CompareMem` `0x394c4`; token name UTF-16 `L"asuskey"` @`0x10338a`; xts caller `CmdOemXtsUnlock` PE `0xab764` |
 | auth globals page | `0x2cb000+0xed0..0xedf` (asus-unlock stores its arg ptr at +0xed0) |
 | fastboot flash-subdispatch strings | `flashing unlock` `0xff567`(ctx) — xrefs `0x9c49c/0x9c4b8`; `unlock_critical` `0xe8b4d` |
-| fastboot command table ↦ | PE `0x1062e8`; records `{name@+0, fn@+8}`; e.g. `flashing unlock`→`0xa1dc4`, `oem asus-unlock`→`0xa484c`, `oem xts-unlock`→`0xab818` |
-| device-state mirror ↦ | PE `0x2b3130` (0xec8 B): `+0xd` unlock, `+0xe` unlock-critical, `+0xea2`/`+0xea3` auth flags; I/O via `0x12480` |
+| fastboot command table ↦ | PE `0x1062d8`; records `{name@+0, fn@+8}`; e.g. `flashing unlock`→`0xa1dc4`, `oem asus-unlock`→`0xa484c`, `oem xts-unlock`→`0xab818` |
+| device-state mirror ↦ | PE `0x2b3130` (0xec8 B): `+0xd` unlock, `+0xe` unlock-critical, `+0xd72`/`+0xd73` auth flags; I/O via `0x12480` |
 | `uefiplat.cfg` (FFS `DDE58710-…`) | `uefi` partition @`0x47000` (0x1ff4 B ASCII); `SecurityFlag = 0xC4` in `.52`/`.65`/`.109`; provider = VerifiedBootDxe via UefiConfigLib |
 | `uefi`-partition signature block | ELF type-2 segment @`0x29d000` (0xf38 B): ASUS X.509 chain (`AI2302`/`FW R&D`, 2023→2043) + ASN.1 sigs |
 | VB-state gate ↦ | PE `0x137d0` (Locate `8E5EFF91`, iface `+0x38`) — gates `flashing unlock` |

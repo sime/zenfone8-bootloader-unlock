@@ -35,7 +35,7 @@ oem xts-unlock  CmdOemXtsUnlock  fn 0xab764 (handler VA 0xab818)
     │          0x394c4 = EDK2 CompareMemWrapper
   │          != 0 → "Check RD unlock token Fail" → return 1
   │          == 0 → "Check RD unlock token Success" → return 0
-  └─ on success: set authorization flag A    0x1af00(1)   (+0xea2)
+  └─ on success: set authorization flag A    0x1af00(1)   (+0xd72)
        then set unlock                       0xac958      (+0xd = 1)
        print "Authorized Result : PASS"
 ```

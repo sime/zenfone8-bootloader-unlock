@@ -384,7 +384,7 @@ It then calls:
 0x196cc: 0x12480(1, 0x2b3130, 0xec8)
 ```
 
-This is a whole-state I/O request associated with bundle metadata, not evidence that every state field changed. The helper does not directly write unlock byte `+0xd`, unlock-critical byte `+0xe`, authorization flag A `+0xea2`, or authorization flag B `+0xea3`, and it does not call either unlock setter. For the unmodified `.52` configuration the request takes the VerifiedBootDxe keymaster-TA route described in section 8.4; TA acceptance and authoritative persistence remain **[U]**.
+This is a whole-state I/O request associated with bundle metadata, not evidence that every state field changed. The helper does not directly write unlock byte `+0xd`, unlock-critical byte `+0xe`, authorization flag A `+0xd72`, or authorization flag B `+0xd73`, and it does not call either unlock setter. For the unmodified `.52` configuration the request takes the VerifiedBootDxe keymaster-TA route described in section 8.4; TA acceptance and authoritative persistence remain **[U]**.
 
 ### 7.3 Direct `flash:devinfo` is not this state-store operation
 
@@ -459,11 +459,11 @@ The provider checks command-transport and response-status edges, with error/fall
 | `0x188d0` | reads `0x2b31c0` (`+0x90`), cached verity getter |
 | `0x19070` | unlock-state setter |
 | `0x191e0` | unlock-critical-state setter |
-| `0x1ae10` | reads `0x2b3fd2` (`+0xea2`), authorization flag A |
-| `0x1ae60` | reads `0x2b3fd3` (`+0xea3`), authorization flag B |
+| `0x1ae10` | reads `0x2b3ea2` (`+0xd72`), authorization flag A |
+| `0x1ae60` | reads `0x2b3ea3` (`+0xd73`), authorization flag B |
 | `0x137d0` | separate secure/VB-state helper used by flash gates |
 
-The fresh/default gate analysis uses A/B clear; it does not treat `0x137d0` as either of those flags or as cached unlock. The post-meta and custom-key whole-state requests do not directly store to `+0xd`, `+0xe`, `+0xea2`, or `+0xea3` in their ABL helper code.
+The fresh/default gate analysis uses A/B clear; it does not treat `0x137d0` as either of those flags or as cached unlock. The post-meta and custom-key whole-state requests do not directly store to `+0xd`, `+0xe`, `+0xd72`, or `+0xd73` in their ABL helper code.
 
 ### 9.2 Bounded direct-call scan
 
