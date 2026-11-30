@@ -745,9 +745,11 @@ Infineon-style modulus is flagged **19/19**, and the Wiener control initially
 **failed, exposing a real convergent-swap bug** that was fixed before any
 "no small d" claim. `work/batch_gcd.py` extends the shared-factor test to
 public keys harvested from Certificate Transparency (product-tree batch gcd,
-per-key drill-down, planted-prime selftest passes): first run 14,797 unique
-moduli, **0 hits** — a *small sample*, not a strong negative; see
-`work/KEY_AUDIT.md` for the final corpus size after the scaled run.
+per-key drill-down, planted-prime selftest passes): **157,221 unique public
+moduli, 0 hits**. Retrieval loss is stated in `work/KEY_AUDIT.md` (36% of
+ranges lost; ≈1.28M CT entries parsed, fetch 2,851s, gcd 4s) — a single-log,
+RSA-2048-only sample, so this is "no shared factor in a 157k-key sample",
+not proof none exists.
 
 **RD/xts verifier [F].** `0xaf530` = `verify_RD_unlock`; its whole chain was
 decompiled (Ghidra 12.1.4 via REA) and the decisive call sites re-read with

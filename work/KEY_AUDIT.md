@@ -57,27 +57,36 @@ certs. Union corpus: **8 distinct moduli**.
 
 ## Batch gcd against a public corpus (2026-11-30, `work/batch_gcd.py`)
 
-The one extension with real discriminating power, now implemented and run:
+The one extension with real discriminating power, implemented and run twice
+(the second run accumulates onto the first — the cache is never truncated):
 
-- **Corpus:** 14,797 unique 2048-bit RSA moduli harvested live from
-  Certificate Transparency (Cloudflare `nimbus2026`, `get-entries`, 200,000
-  entries from index 3,565,595,934; leaf certs parsed out of RFC 6962
-  `leaf_input`, precerts / non-RSA / non-2048-bit / duplicates discarded).
+- **Corpus: 157,221 unique 2048-bit RSA moduli** harvested live from
+  Certificate Transparency (Cloudflare `nimbus2026`, tree size 6.85B;
+  `get-entries`, leaf certs parsed out of RFC 6962 `leaf_input`; precerts,
+  non-RSA, non-2048-bit and duplicates discarded). Final run requested
+  2,000,000 entries in 20 randomized 100,000-entry slices, gzip-enabled,
+  16 workers, and **accumulated** onto the earlier 15,012.
+- **Retrieval loss, stated plainly:** 2,814 of 7,820 ranges (**36%**) were
+  lost after 4 retries each, so ≈1.28M entries were actually parsed rather
+  than 2M. Fetch time 2,851s; **the batch gcd itself takes 4s** — collection
+  is the entire cost, and re-running tops the corpus up.
 - **Method:** product-tree batch gcd per 4096-modulus chunk against all 8
   ASUS target moduli, with per-key drill-down on any hit (`gmpy2`/GMP 6.3).
 - **Control:** `--selftest` plants a corpus key sharing a known 1024-bit
-  prime with a synthetic target and recovers exactly that prime. **PASS** —
-  so a real shared prime would have been caught.
-- **Result: 0 shared-prime hits.** No ASUS key shares a factor with any of
-  the 14,797 public keys. `work/batch_gcd_results.json`.
+  prime with a synthetic target and recovers exactly that prime. **PASS**,
+  re-verified after every fetcher change — so a real shared prime would
+  have been caught.
+- **Result: 0 shared-prime hits across all 157,221 keys.**
+  `work/batch_gcd_results.json`.
 
-**Coverage honesty:** 14.8k keys is 7.4% of the entries fetched and *far*
-short of the "millions" that would make this a strong negative. One CT log,
-one contiguous index region, and progress stalls during the fetch indicate
-some ranges came back empty. The correct reading is "no hit in a small
-sample", not "no shared factor exists". Rerun larger with
-`python3 work/batch_gcd.py --entries 2000000 --workers 16` (the corpus cache
-lives outside the repo in the opencode temp dir).
+**Coverage honesty:** 157k keys is a large multiple of the first pass but
+still a small, single-log, RSA-2048-only sample of the public key universe.
+The correct reading is "no shared factor in a 157k-key CT sample", **not**
+"no shared factor exists". A stronger negative needs multiple CT logs,
+internet-scan corpora, and the 36% retrieval loss clawed back. Rerun with
+`python3 work/batch_gcd.py --entries N --workers 16` (corpus cache lives
+outside the repo in the opencode temp dir; `--gcd-only` re-tests the cached
+corpus without fetching).
 
 ## Limits — read before citing
 
