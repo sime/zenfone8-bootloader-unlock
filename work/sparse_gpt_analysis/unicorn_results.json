@@ -1,0 +1,3048 @@
+{
+  "schema": 1,
+  "target": "/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi",
+  "target_sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+  "target_entry": 280560,
+  "stop_before": 282756,
+  "stop_pc": 282700,
+  "evidence_boundary": "Real target instructions on synthetic RAM; no backend or device I/O",
+  "summary": {
+    "total_runs": 12,
+    "passed": 12,
+    "failed": 0,
+    "failures": [],
+    "corpus_cases": 6,
+    "oob_runs": 6,
+    "nominal_first_oob_faults": 3,
+    "alternative_mapped_completed": 6,
+    "successful_expected_store_runs": 9,
+    "individual_repair_stores_observed": 147,
+    "pc_control_demonstrated": false,
+    "media_write_attempted": false,
+    "persistence_demonstrated": false,
+    "unlock_demonstrated": false
+  },
+  "runs": [
+    {
+      "name": "empty_first_count_1",
+      "input_sha256": "f8bb3eafb86edb7c918e02185d31f36065714ae00988c6e04ad7fb708dbd347b",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 1,
+      "stop_index": 0,
+      "span": 16384,
+      "bad_offset_u32": 4294967208,
+      "repaired_lba": 31,
+      "map_alternative": false,
+      "alternative_mapped": false,
+      "outcome": "first-oob-store-fault",
+      "instructions": 329,
+      "end_pc": 281920,
+      "error": "Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 4294967208,
+          "offset_w10": 4294967208,
+          "offset_x10": 4294967208
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        }
+      ],
+      "faults": [
+        {
+          "pc": 281920,
+          "access": 20,
+          "address": 4831839144,
+          "size": 1
+        }
+      ],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "empty_first_count_1",
+      "input_sha256": "f8bb3eafb86edb7c918e02185d31f36065714ae00988c6e04ad7fb708dbd347b",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 1,
+      "stop_index": 0,
+      "span": 16384,
+      "bad_offset_u32": 4294967208,
+      "repaired_lba": 31,
+      "map_alternative": true,
+      "alternative_mapped": true,
+      "outcome": "alternative-mapped-writes",
+      "instructions": 523,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 4294967208,
+          "offset_w10": 4294967208,
+          "offset_x10": 4294967208
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "faults": [],
+      "readback": [
+        {
+          "address": 4831839144,
+          "value": 31
+        },
+        {
+          "address": 4831839145,
+          "value": 0
+        },
+        {
+          "address": 4831839146,
+          "value": 0
+        },
+        {
+          "address": 4831839147,
+          "value": 0
+        },
+        {
+          "address": 4831839148,
+          "value": 0
+        },
+        {
+          "address": 4831839149,
+          "value": 0
+        },
+        {
+          "address": 4831839150,
+          "value": 0
+        },
+        {
+          "address": 4831839151,
+          "value": 0
+        },
+        {
+          "address": 4831855528,
+          "value": 31
+        },
+        {
+          "address": 4831855529,
+          "value": 0
+        },
+        {
+          "address": 4831855530,
+          "value": 0
+        },
+        {
+          "address": 4831855531,
+          "value": 0
+        },
+        {
+          "address": 4831855532,
+          "value": 0
+        },
+        {
+          "address": 4831855533,
+          "value": 0
+        },
+        {
+          "address": 4831855534,
+          "value": 0
+        },
+        {
+          "address": 4831855535,
+          "value": 0
+        }
+      ],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "zero_count",
+      "input_sha256": "75b4fd93cfa1b6178aed8550c17bc1386bc6a25358c0b3c791f865dad7623d85",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 0,
+      "stop_index": 0,
+      "span": 16384,
+      "bad_offset_u32": 4294967208,
+      "repaired_lba": 31,
+      "map_alternative": false,
+      "alternative_mapped": false,
+      "outcome": "first-oob-store-fault",
+      "instructions": 313,
+      "end_pc": 281920,
+      "error": "Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 4294967208,
+          "offset_w10": 4294967208,
+          "offset_x10": 4294967208
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        }
+      ],
+      "faults": [
+        {
+          "pc": 281920,
+          "access": 20,
+          "address": 4831839144,
+          "size": 1
+        }
+      ],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "zero_count",
+      "input_sha256": "75b4fd93cfa1b6178aed8550c17bc1386bc6a25358c0b3c791f865dad7623d85",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 0,
+      "stop_index": 0,
+      "span": 16384,
+      "bad_offset_u32": 4294967208,
+      "repaired_lba": 31,
+      "map_alternative": true,
+      "alternative_mapped": true,
+      "outcome": "alternative-mapped-writes",
+      "instructions": 507,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 4294967208,
+          "offset_w10": 4294967208,
+          "offset_x10": 4294967208
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "faults": [],
+      "readback": [
+        {
+          "address": 4831839144,
+          "value": 31
+        },
+        {
+          "address": 4831839145,
+          "value": 0
+        },
+        {
+          "address": 4831839146,
+          "value": 0
+        },
+        {
+          "address": 4831839147,
+          "value": 0
+        },
+        {
+          "address": 4831839148,
+          "value": 0
+        },
+        {
+          "address": 4831839149,
+          "value": 0
+        },
+        {
+          "address": 4831839150,
+          "value": 0
+        },
+        {
+          "address": 4831839151,
+          "value": 0
+        },
+        {
+          "address": 4831855528,
+          "value": 31
+        },
+        {
+          "address": 4831855529,
+          "value": 0
+        },
+        {
+          "address": 4831855530,
+          "value": 0
+        },
+        {
+          "address": 4831855531,
+          "value": 0
+        },
+        {
+          "address": 4831855532,
+          "value": 0
+        },
+        {
+          "address": 4831855533,
+          "value": 0
+        },
+        {
+          "address": 4831855534,
+          "value": 0
+        },
+        {
+          "address": 4831855535,
+          "value": 0
+        }
+      ],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "empty_first_count_128",
+      "input_sha256": "a7027fd0dcc448ed2f471735c21788f371d00cca5520161a3c87a9b6b636d549",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 128,
+      "stop_index": 0,
+      "span": 16384,
+      "bad_offset_u32": 4294967208,
+      "repaired_lba": 31,
+      "map_alternative": false,
+      "alternative_mapped": false,
+      "outcome": "first-oob-store-fault",
+      "instructions": 329,
+      "end_pc": 281920,
+      "error": "Invalid memory write (UC_ERR_WRITE_UNMAPPED)",
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 4294967208,
+          "offset_w10": 4294967208,
+          "offset_x10": 4294967208
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        }
+      ],
+      "faults": [
+        {
+          "pc": 281920,
+          "access": 20,
+          "address": 4831839144,
+          "size": 1
+        }
+      ],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "empty_first_count_128",
+      "input_sha256": "a7027fd0dcc448ed2f471735c21788f371d00cca5520161a3c87a9b6b636d549",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 128,
+      "stop_index": 0,
+      "span": 16384,
+      "bad_offset_u32": 4294967208,
+      "repaired_lba": 31,
+      "map_alternative": true,
+      "alternative_mapped": true,
+      "outcome": "alternative-mapped-writes",
+      "instructions": 523,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 4294967208,
+          "offset_w10": 4294967208,
+          "offset_x10": 4294967208
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 4831839144,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 281972,
+          "address": 4831839145,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282024,
+          "address": 4831839146,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282076,
+          "address": 4831839147,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282120,
+          "address": 4831839148,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282164,
+          "address": 4831839149,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282208,
+          "address": 4831839150,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282252,
+          "address": 4831839151,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282308,
+          "address": 4831855528,
+          "size": 1,
+          "value": 31,
+          "in_bounds": false
+        },
+        {
+          "pc": 282368,
+          "address": 4831855529,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282428,
+          "address": 4831855530,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282488,
+          "address": 4831855531,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282540,
+          "address": 4831855532,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282592,
+          "address": 4831855533,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282644,
+          "address": 4831855534,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        },
+        {
+          "pc": 282696,
+          "address": 4831855535,
+          "size": 1,
+          "value": 0,
+          "in_bounds": false
+        }
+      ],
+      "faults": [],
+      "readback": [
+        {
+          "address": 4831839144,
+          "value": 31
+        },
+        {
+          "address": 4831839145,
+          "value": 0
+        },
+        {
+          "address": 4831839146,
+          "value": 0
+        },
+        {
+          "address": 4831839147,
+          "value": 0
+        },
+        {
+          "address": 4831839148,
+          "value": 0
+        },
+        {
+          "address": 4831839149,
+          "value": 0
+        },
+        {
+          "address": 4831839150,
+          "value": 0
+        },
+        {
+          "address": 4831839151,
+          "value": 0
+        },
+        {
+          "address": 4831855528,
+          "value": 31
+        },
+        {
+          "address": 4831855529,
+          "value": 0
+        },
+        {
+          "address": 4831855530,
+          "value": 0
+        },
+        {
+          "address": 4831855531,
+          "value": 0
+        },
+        {
+          "address": 4831855532,
+          "value": 0
+        },
+        {
+          "address": 4831855533,
+          "value": 0
+        },
+        {
+          "address": 4831855534,
+          "value": 0
+        },
+        {
+          "address": 4831855535,
+          "value": 0
+        }
+      ],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "nonempty_count_1_control",
+      "input_sha256": "58c2c3afb490651ac46790094aa91e33336cce18909577f0b229fa31a62e65e8",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 1,
+      "stop_index": 1,
+      "span": 16384,
+      "bad_offset_u32": 40,
+      "repaired_lba": 31,
+      "map_alternative": false,
+      "alternative_mapped": false,
+      "outcome": "all-writes-in-image",
+      "instructions": 537,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 40,
+          "offset_w10": 40,
+          "offset_x10": 40
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "faults": [],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "nonempty_count_1_control",
+      "input_sha256": "58c2c3afb490651ac46790094aa91e33336cce18909577f0b229fa31a62e65e8",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 1,
+      "stop_index": 1,
+      "span": 16384,
+      "bad_offset_u32": 40,
+      "repaired_lba": 31,
+      "map_alternative": true,
+      "alternative_mapped": false,
+      "outcome": "alternative-mapped-writes",
+      "instructions": 537,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 40,
+          "offset_w10": 40,
+          "offset_x10": 40
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "faults": [],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "empty_second_count_2_control",
+      "input_sha256": "fe46aa33e07ac5ca74b794be894873aefd4b0217440d95ba5bc9334e880b1fb4",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 2,
+      "stop_index": 1,
+      "span": 16384,
+      "bad_offset_u32": 40,
+      "repaired_lba": 31,
+      "map_alternative": false,
+      "alternative_mapped": false,
+      "outcome": "all-writes-in-image",
+      "instructions": 553,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 40,
+          "offset_w10": 40,
+          "offset_x10": 40
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "faults": [],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "empty_second_count_2_control",
+      "input_sha256": "fe46aa33e07ac5ca74b794be894873aefd4b0217440d95ba5bc9334e880b1fb4",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 2,
+      "stop_index": 1,
+      "span": 16384,
+      "bad_offset_u32": 40,
+      "repaired_lba": 31,
+      "map_alternative": true,
+      "alternative_mapped": false,
+      "outcome": "alternative-mapped-writes",
+      "instructions": 553,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 40,
+          "offset_w10": 40,
+          "offset_x10": 40
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 536871976,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536871977,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536871978,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536871979,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536871980,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536871981,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536871982,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536871983,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888360,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888361,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888362,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888363,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888364,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888365,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888366,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888367,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "faults": [],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "nonempty_count_2_control",
+      "input_sha256": "a39b7ebd4ba39ddccdf1e4a526462f4fd00e0964bdd51c9d50a049def39f2c26",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 2,
+      "stop_index": 2,
+      "span": 16384,
+      "bad_offset_u32": 168,
+      "repaired_lba": 31,
+      "map_alternative": false,
+      "alternative_mapped": false,
+      "outcome": "all-writes-in-image",
+      "instructions": 567,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 168,
+          "offset_w10": 168,
+          "offset_x10": 168
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 536872104,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536872105,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536872106,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536872107,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536872108,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536872109,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536872110,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536872111,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888488,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888489,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888490,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888491,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888492,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888493,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888494,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888495,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 536872104,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536872105,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536872106,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536872107,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536872108,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536872109,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536872110,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536872111,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888488,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888489,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888490,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888491,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888492,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888493,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888494,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888495,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "faults": [],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    },
+    {
+      "name": "nonempty_count_2_control",
+      "input_sha256": "a39b7ebd4ba39ddccdf1e4a526462f4fd00e0964bdd51c9d50a049def39f2c26",
+      "input_size": 34304,
+      "partition": 34304,
+      "block": 512,
+      "count": 2,
+      "stop_index": 2,
+      "span": 16384,
+      "bad_offset_u32": 168,
+      "repaired_lba": 31,
+      "map_alternative": true,
+      "alternative_mapped": false,
+      "outcome": "alternative-mapped-writes",
+      "instructions": 567,
+      "end_pc": 282700,
+      "error": null,
+      "snapshots": [
+        {
+          "pc": 281920,
+          "offset_sp_5c": 168,
+          "offset_w10": 168,
+          "offset_x10": 168
+        }
+      ],
+      "expected_writes": [
+        {
+          "pc": 281920,
+          "address": 536872104,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536872105,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536872106,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536872107,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536872108,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536872109,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536872110,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536872111,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888488,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888489,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888490,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888491,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888492,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888493,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888494,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888495,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "observed_writes": [
+        {
+          "pc": 281920,
+          "address": 536872104,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 281972,
+          "address": 536872105,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282024,
+          "address": 536872106,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282076,
+          "address": 536872107,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282120,
+          "address": 536872108,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282164,
+          "address": 536872109,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282208,
+          "address": 536872110,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282252,
+          "address": 536872111,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282308,
+          "address": 536888488,
+          "size": 1,
+          "value": 31,
+          "in_bounds": true
+        },
+        {
+          "pc": 282368,
+          "address": 536888489,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282428,
+          "address": 536888490,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282488,
+          "address": 536888491,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282540,
+          "address": 536888492,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282592,
+          "address": 536888493,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282644,
+          "address": 536888494,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        },
+        {
+          "pc": 282696,
+          "address": 536888495,
+          "size": 1,
+          "value": 0,
+          "in_bounds": true
+        }
+      ],
+      "faults": [],
+      "readback": [],
+      "pass": true,
+      "pc_control_demonstrated": false,
+      "media_write_attempted": false,
+      "persistence_demonstrated": false
+    }
+  ]
+}

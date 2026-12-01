@@ -954,6 +954,17 @@ persistence; no physical GPT write, authoritative device-state transition, or
 unlock was tested or established. Without a demonstrated consumer of either
 word, this result does not supply the missing unlock-state link.
 
+The independently reviewed follow-up in `work/sparse_gpt_analysis/REPORT.md`
+adds 99/99 UBSan-checked host model cases, 12/12 direct repair-instruction runs,
+and 11/11 sparse-worker runs with explicit external mocks. It confirms the
+same constrained repair stores and the DONT_CARE/CRC32 cursor semantics,
+including CRC32's low-32-bit source advance. The repair harness starts directly
+at `0x447f0` with parsed-equivalent arguments; it does not execute the parser,
+media backend, or an unlock consumer. Static and Unicorn products regenerated
+byte-for-byte; model records matched semantically across ASLR-dependent pointer
+changes. No successful ASan result is claimed. These follow-up observations do
+not add arbitrary-write control, persistent modification, or an unlock chain.
+
 **Android-stage command-line paths [F, with runtime limits].**
 `work/PERMISSIVE_RESET_AUDIT.md` instruction-verifies `oem set-permissive` →
 cold-reset reason `0x0c` → ` androidboot.selinux=permissive selinux=0` in both

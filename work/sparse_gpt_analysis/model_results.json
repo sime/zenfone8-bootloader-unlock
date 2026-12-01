@@ -1,0 +1,3662 @@
+{
+  "schema": 1,
+  "runtime": "native macOS arm64 host with UndefinedBehaviorSanitizer",
+  "target_sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+  "model": "host-only independent arithmetic model",
+  "compile_command": [
+    "clang",
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all",
+    "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/model.c",
+    "-o",
+    "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan"
+  ],
+  "clang_version": "Apple clang version 17.0.0 (clang-1700.3.19.1)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+  "asan_options": "detect_leaks=0:halt_on_error=1:symbolize=0",
+  "ubsan_options": "print_stacktrace=1:halt_on_error=1",
+  "evidence_boundary": "Mock media attempts only; safe GPT mode suppresses OOB stores",
+  "summary": {
+    "total": 99,
+    "passed": 99,
+    "failed": 0,
+    "failures": [],
+    "cases_by_kind": {
+      "sparse": 76,
+      "gpt-header": 17,
+      "gpt-repair": 6
+    },
+    "reasons": {
+      "backup-lba": 1,
+      "block-alignment": 2,
+      "block-size": 1,
+      "chunk-header-size": 4,
+      "crc": 1,
+      "crc-chunk-size": 1,
+      "crc-truncated": 2,
+      "current-lba": 1,
+      "entry-count": 1,
+      "entry-size": 2,
+      "fill-chunk-size": 2,
+      "fill-truncated": 2,
+      "header-size": 4,
+      "header-size-large": 1,
+      "header-size-small": 1,
+      "magic": 1,
+      "mock-write-error": 1,
+      "ok": 43,
+      "partition-size": 2,
+      "raw-chunk-size": 2,
+      "raw-truncated": 5,
+      "short-chunk-header": 2,
+      "short-header": 4,
+      "short-image": 4,
+      "total-blocks-mismatch": 1,
+      "unknown-chunk": 2,
+      "within-entry-array": 3,
+      "zero-index-underflow": 3
+    },
+    "accepted": 49,
+    "zero_index_underflow": 3,
+    "within_entry_array": 3,
+    "safe_suite_asan_reports": 0,
+    "safe_suite_ubsan_diagnostics": 0,
+    "unsafe_negative_control": null,
+    "persistence_demonstrated": false,
+    "pc_control_demonstrated": false
+  },
+  "cases": [
+    {
+      "name": "valid_raw",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "72fa92c2d0f7a81f87187689cbe462cecbc00b42fe8693db304cc8de6507eff2",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_raw.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1015c71a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_fill",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "f417ae1273e894d4c3241639773eb1f6f9acca823bd2fb72f455ccc1f8403bba",
+      "input_size": 44,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_fill.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 4,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 4,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x102192180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=4 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_dontcare_padding",
+      "kind": "sparse",
+      "note": "final-chunk trailing bytes are ignored; no padding is consumed",
+      "input_sha256": "60fbb78454145ab4f1ad5c7d32c6a9c631041b3ea21f85522c1157c911312a64",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_dontcare_padding.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_crc_padding",
+      "kind": "sparse",
+      "note": "nonstandard source-position padding",
+      "input_sha256": "86ac436fac61802b7cbf1acd09585424e8039fffc913f0665e56adfe87935f47",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_crc_padding.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_zero_blocks_no_chunks",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "94ef3f283bcd8ac962405faf356767c8a5c587769e8bbea5650091858a0211a8",
+      "input_size": 28,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_zero_blocks_no_chunks.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_zero_block_fill",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "eb5c9ec949fcf3683569ae922e688d818f76a3d771660bb41b227b021f50005b",
+      "input_size": 44,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_zero_block_fill.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 4,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 4,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=4 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "worker_ignores_magic",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "bf2b554e2cf5118ad76dbb38be06b122c595f4687bf155d252ea7ef3f6488217",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-worker_ignores_magic.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x105abf1a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_mixed_four_chunks",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "9aee9337e7e2a751679a92e67e4696cf19b540f42570d75471da26ebe5195a8e",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_mixed_four_chunks.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x103abb1a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x103aba180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_0",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_size": 0,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_0.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_1",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "e7ac0786668e0ff0f02b62bd04f45ff636fd82db63b1104601c975dc005f3a67",
+      "input_size": 1,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_1.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_4",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "4a7e2f2c93209350c963dd81e34ff9f98cd1c841617b612f88d83e4bc7570149",
+      "input_size": 4,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-short_header_4.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_27",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "4000d8a6bece5d5b0d6494b17a990b1a606d011eb71a74720c9818e775deddef",
+      "input_size": 27,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-short_header_27.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-image",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "file_header_size_0",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "fd4aa89fc594e4b5590674af6ac3a9db4f0c3ee50be4cc13b8b1fdd85cce9f80",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_0.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "file_header_size_27",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "e513c3ac674545f8f474c4ce4d2b28898fc106ae57d6cfa3533c71363c52d5eb",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_27.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "file_header_size_29",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "645328182164baebb53dfb82c9ad065dd5b92da7e48ca35e9f05b71488bf89bd",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_29.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "file_header_size_65535",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "0f07ca172f2124b13a962ac77defec806217eb467573d149299eb0df1600fc19",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_65535.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "chunk_header_size_0",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "264c4c8afb52bf07759465720f5dd656ec96c76e7977857cbc5c28dc29723165",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_0.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "chunk_header_size_11",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "875bb43fe58b09c69eac47738cdcc032e0a2194da59d9d1dbb769a6d8ad54e29",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_11.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "chunk_header_size_13",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "91f3f739712f2ab57dabf6a77fad6cf65ec03dcb5b51773206b58a8ee656458f",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_13.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "chunk_header_size_65535",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "6b8fadd77b8e68f12cb0c2f1658cb7048a570a0b13da57bef1b7169f196ff5ae",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_65535.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "chunk-header-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "block_size_0",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "b8f180b9657a680655bfc8eaa869ba352eecae353515f92d9a4769d3228f0840",
+      "input_size": 40,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_0.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "block-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "block-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=block-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "block_size_1",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "8a6a077b72151d8e6f7554a283f3347f887828ed44f3319a17919a1c7d6f11ec",
+      "input_size": 41,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_1.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "block-alignment",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "block-alignment",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=block-alignment writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "block_size_511",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "42dc4b4abd945592ac2aae1ee82d2f2669cd9fad61790e845a66b13b39547cca",
+      "input_size": 551,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_511.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "block-alignment",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "block-alignment",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=block-alignment writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "block_size_1024",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "1ec64528b192016c40631a807af2d45a732ea040f900ca7cd00075e6c79d783f",
+      "input_size": 1064,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_1024.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 1024,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 1024,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x400 source=0x1016971a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=1024 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "oversized_total_partition",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "76ebca560ac53caf78e8e0f0abff4eb5062054598438ee95d0dd4242e9531a3b",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-oversized_total_partition.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "partition-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "partition-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=partition-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "declared_extra_chunk",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "21903bf2d8d186b14b99a0929d88d976a341b8c17cb5b4a58dfcc886247dabea",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-declared_extra_chunk.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-chunk-header",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-chunk-header",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1018bf1a8 mock=attempt-only\nRESULT kind=sparse accepted=0 reason=short-chunk-header writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "final_block_mismatch",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "6f36275a7f214d423e8de85619e295d1cd327237b10054ebe104281957fb8ad4",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-final_block_mismatch.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "total-blocks-mismatch",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "total-blocks-mismatch",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10392f1a8 mock=attempt-only\nRESULT kind=sparse accepted=0 reason=total-blocks-mismatch writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "unknown_chunk",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "fea9fc54d3577e9525a3f6ec227caca7ce091c6c485466e0850bf2227c9e2aaf",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-unknown_chunk.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-chunk",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "unknown-chunk",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=unknown-chunk writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "raw_total_minus_one",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "08d26f7333ea4a60c910cf009cc45ddc04316119e7d19ccb3950fe2f98e04c49",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_total_minus_one.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "raw-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "raw-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=raw-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "raw_total_plus_one",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "a3f9feee9fdc18c48febf75cc6693881faf3f51f4329684cd4667dbb6e02d7c8",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_total_plus_one.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "raw-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "raw-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=raw-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "raw_truncated_one",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "32c7ccb8a32e7ae56f398e1f1ef4a7926e10ff67e5686ceaab5c8902858c8ee9",
+      "input_size": 551,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_truncated_one.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "raw_payload_only",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "d4ad4d592ebdb717ff700cc9f6a60bc102feb344b5cb195ecdbe732274a88a0c",
+      "input_size": 40,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_payload_only.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "fill_total_12",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "c26e2920964f382b48ece4f0f5d7c3b1c3b4260846c15fcc70f58ba23db5be19",
+      "input_size": 44,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_total_12.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "fill-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "fill-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=fill-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "fill_total_20",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "21e26fa391475e51c7ee88bd0db905270c097453db37a1beebd0e8a8a8f06160",
+      "input_size": 44,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_total_20.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "fill-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "fill-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=fill-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "fill_truncated_three",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "222d881c3c84c63789247835d286cc9a46ad4418d0ca18af9f89065f36296fee",
+      "input_size": 43,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_truncated_three.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "fill-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "fill-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=fill-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "fill_no_pattern",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "d35ea8b7427f3dad7582aa2e52e885c15f462e5523eb936c4b06f453016d938c",
+      "input_size": 40,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_no_pattern.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "fill-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "fill-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=fill-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "fill_outside_partition",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "f94e507b13fae18be1ed737a94b0cf351611452d3d82f766c3c6aea59e4153a1",
+      "input_size": 44,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_outside_partition.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "partition-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "partition-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=partition-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "dontcare_total_16",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "e6e0749fe0e03d4be94a75380af7e858b03888e646de839083c34b10a559e505",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-dontcare_total_16.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "dontcare_missing_padding",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "9594abf3fc9b8961fd32dfc5dfef59bed14a6d12b74da0c91fe3d00defa1df37",
+      "input_size": 40,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-dontcare_missing_padding.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "dontcare_partial_padding",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "23f3a192f6677854d75269a98b217113197945b0a4aae0bc2ef08c2da262323f",
+      "input_size": 551,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-dontcare_partial_padding.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "crc_total_16",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "4e51f980d3f638cc93effb3b39b9f45290e7ad2b454c64b53212f3b2c9fa2bde",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_total_16.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "crc-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "crc-chunk-size",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=crc-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "crc_missing_padding",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "021904c49bea66d7e8a52cb96ee9462a98da1ceec27cc284e905d5b1dbe1c68e",
+      "input_size": 40,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_missing_padding.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "crc-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "crc-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=crc-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "crc_partial_padding",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "6831a5d887cded0cdf677c305196315e1de1d6123b486e7ce1aacac48a40702b",
+      "input_size": 551,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_partial_padding.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "crc-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "crc-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=crc-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "crc_cursor_low32_advance",
+      "kind": "sparse",
+      "note": "chunk_data=0x100000200; target advances only 0x200 source bytes",
+      "input_sha256": "e1db8fd8b1cc388c983f88358119440f5932120c90afd2be466884368ca8a7e5",
+      "input_size": 552,
+      "partition": 1099511627776,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_cursor_low32_advance.bin",
+        "1099511627776",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "chunk_header_truncated_11",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "1a604a5fc1c673bb18536cee218a72a50a47fbdfec5e445cf5d1208aa46d4854",
+      "input_size": 39,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_truncated_11.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-chunk-header",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-chunk-header",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=short-chunk-header writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "write_mock_rejects",
+      "kind": "sparse",
+      "note": "",
+      "input_sha256": "72fa92c2d0f7a81f87187689cbe462cecbc00b42fe8693db304cc8de6507eff2",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": 0,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-write_mock_rejects.bin",
+        "1048576",
+        "512",
+        "0"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "mock-write-error",
+        "writes": 1,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "mock-write-error",
+        "writes": 1,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x100c831a8 mock=attempt-only\nRESULT kind=sparse accepted=0 reason=mock-write-error writes=1 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_00",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "41c95d653ae74e78769ad1b14321dd41bd8a9e10306520c4187f428c1e64360f",
+      "input_size": 323,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_00.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_01",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "d1954916c7719763e4e1ba8aa3f8c6686f50cbcb609d3851ac0d372f5eba0061",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_01.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_02",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "4d3e88442e39bf3819546bf01f1e20e1117e2dcc4b14a34f908d89b7b7d98f2d",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_02.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x105c231a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_03",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "27a6a78cac4c353bd580a79d9f71f4f7c87ea68694f750c80d33159be06fe906",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_03.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1032cb1a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x1032ca180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_04",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "a74e85b7a13b28c488e990cee0841f946de5cb622d2faedd65254237668f0867",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_04.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_05",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "3d70e34e1f1f46f10c35f16b50b3155aaf483cc93938a3ddf341eb414f913f3a",
+      "input_size": 256,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_05.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_06",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "b53bd0f1d351798bc3e14be984dfa47700e2465655f61af1bd8615f4ec19a694",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_06.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x100c471a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_07",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "8c147193e02b2436ffa716a2cebd002070af280f9f69612daf2730ceb5d124cb",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_07.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x101b3b1a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_08",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "aa870f0170c5a9c3f91d596d86b3b4121a1439f201979745c7565751dd6dd6ca",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_08.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1014c71a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x1014c6180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_09",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "75b32122fe16e4b72fc231e5108e0d6ce4cf73deb5c6839448520458244c2005",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_09.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x101f131a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_10",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "719b7c5f76525fe92cf1551dc30c4fb6319b0f32c45dc57573b1577645af9788",
+      "input_size": 118,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_10.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "raw-truncated",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_11",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "3fef784e750d068d880461f8a9f2a6c1b6da7ea14262871d99b3379c5308de5c",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_11.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10389b1a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_12",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "3b9b2006487e1b417776217a252c721dffde9a18fd332aaeb37e05f35288d398",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_12.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10579f1a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_13",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "795ad0d5cb03097920ac52e7cd52242b709073025a1b9d46193633c29d108a6b",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_13.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_14",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "8ef64ae22a27db5e90a3740d97c178136472e6332460d345e28f0c8470cd0356",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_14.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1050231a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x105022180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_15",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "f74b015925bd915d5289d785f1cf80ca6a9c5f7730fa9342c574655f7add432a",
+      "input_size": 369,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_15.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_16",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "fd0824a9d3bfa0138408903b6f042cd98d28dcea93d35b274a8e39b0e2e7b2d0",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_16.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10557b1a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x10557a180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_17",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "5d5aebd31afabed64134739ef5af3a3df1fee5778d4ad1130dc7c465b66fff32",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_17.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "unknown-chunk",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "unknown-chunk",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10410f1a8 mock=attempt-only\nRESULT kind=sparse accepted=0 reason=unknown-chunk writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_18",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "8ab7d919c1b68631b1a4c3a6d11c7cba16e1cd4488463b31cd4648060b1fb330",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_18.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_19",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "e67ea0369aa0ee797274f7a2bb0a6d2f3e4e51c88020438b220730817d4f35fe",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_19.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x101fa71a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x101fa6180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_20",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "9027caacd6d2cfdc4127a4a987e856825a2dab36f15180a866d0c1856ae52059",
+      "input_size": 348,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_20.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_21",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "a457daa7e5c0394c379dff3aab1d146144f5d9c2566aee86a59b9e003bde1bf3",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_21.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_22",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "7cf2bc833d804c2213eb1cc4f684382641c4a8489c85409920e8058d580eb9ed",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_22.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_23",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "1c8c2852a7407cc7d5d47a45aeee886f153866bf84673a87e422d5fe722d0685",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_23.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1035571a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_24",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "00d34a5e3813e9fd3985a59fb4ff0413df222223088bbd73c3e7ad0a3a7f0b7e",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_24.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1016531a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x101652180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_25",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "be18c12ccdd0ee122859632a9a4b16ef8d252d02e17e1db70034e81c0f2f4324",
+      "input_size": 180,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_25.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_26",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "851e9b6c5a3528cc49e4d77034abfd325ac67e8e9d764d0717cdb061f6938be1",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_26.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 2,
+        "source_read": 516,
+        "ram_written": 512
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10525b1a8 mock=attempt-only\nWRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x10525a180 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_27",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "23ef66bfeb24569d6721a1bf5b24051e23073cc1781922418bf332ba7e4ac251",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_27.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_28",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "8156529a7e83ab160797bd4a6498672f72d917862039aa9b5428138cd32d84b2",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_28.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 1,
+        "source_read": 512,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x100e531a8 mock=attempt-only\nRESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "mutated_29",
+      "kind": "sparse",
+      "note": "seeded malformed/valid mutation",
+      "input_sha256": "0dde5879cb981ac0e1c7daa5fb5a441f54ba6b787712f034fcb49e23cfce375a",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "sparse",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_29.bin",
+        "1048576",
+        "512"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok",
+        "writes": 0,
+        "source_read": 0,
+        "ram_written": 0
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_count_1",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "e52d9cd02f6f09b670d688b3c3840c1f26a2a350038291d0745591fe4a0a654b",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-valid_count_1.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=1 reason=ok entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_count_0",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "a03b70e4aaa30307c404749345f7f0fa4af9de0dbb7e31e8b68887bf84c298f8",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-valid_count_0.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=1 reason=ok entry_count=0 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "valid_count_128",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "69669e0c2b3e091551f5ce33f0ff244ff5c788dc3f2b45ce9c7bd15b4e22aaf5",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-valid_count_128.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=1 reason=ok entry_count=128 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "bad_magic",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "258ceea9b87518531e774e7eade30a4afad25292b4fd55f7388029d9fa07600e",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-bad_magic.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "magic"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "magic"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=magic entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_0",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_size": 0,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_0.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=short-header entry_count=0 entry_size=0 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_1",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "a9f51566bd6705f7ea6ad54bb9deb449f795582d6529a0e22207b8981233ec58",
+      "input_size": 1,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_1.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=short-header entry_count=0 entry_size=0 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_16",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "5f32f4c35fd4bd6a4b864e87b13f6fb3c49f67c05749722773017f525c7d43a2",
+      "input_size": 16,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_16.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=short-header entry_count=0 entry_size=0 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "short_header_91",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "a52c6eafbc7b0f786eaa0fbe9705262cd9a153e32d5f8044bbb2292f0e4c8089",
+      "input_size": 91,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_91.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "short-header"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=short-header entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "header_size_91",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "cf341e4a93bd2d30fa27e6bbc9d2baeff8851fca33f68fd6a8672826c6ec0d92",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-header_size_91.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "header-size-small"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "header-size-small"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=header-size-small entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "header_size_513",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "861ae793e277309ea59fbabac0dc75205c152cbe6848c8b27091ea5d62a4772f",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-header_size_513.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "header-size-large"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "header-size-large"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=header-size-large entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "bad_crc",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "2f5f0da378add4bb56d03dd28a3aed5f0f38db9af43bec187aca2ebef30fcc19",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-bad_crc.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "crc"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "crc"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=crc entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "entry_size_64",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "05353be89088699fbe947459b1e152c85b2ee950aa9aa8bd983e93ff2fb24f1b",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-entry_size_64.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "entry-size"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "entry-size"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=entry-size entry_count=1 entry_size=64 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "entry_size_256",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "d9cb729c7d04437b633fa4659800ab80da61bd85e2f297b59b3e305a0abb023e",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-entry_size_256.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "entry-size"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "entry-size"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=entry-size entry_count=1 entry_size=256 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "entry_count_129",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "b5bc9a2db662e39c155f548280dc06e124a3c8cfbecd69e5ce47f6b640eab694",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-entry_count_129.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "entry-count"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "entry-count"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=entry-count entry_count=129 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "current_lba_too_large",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "c0bd372af694ce9ea2aa230b92cf53b63a02c2bc4473f700795f35b2549d84aa",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-current_lba_too_large.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "current-lba"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "current-lba"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=current-lba entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "backup_lba_too_large",
+      "kind": "gpt-header",
+      "note": "",
+      "input_sha256": "9ecbddc0302217a2a7f110a769cd36ed368c469f66e69cdd61f32608127278af",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-backup_lba_too_large.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": false,
+        "reason": "backup-lba"
+      },
+      "observed": {
+        "accepted": false,
+        "reason": "backup-lba"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=0 reason=backup-lba entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "revision_zero_repair_enabled",
+      "kind": "gpt-header",
+      "note": "0x3d190 sets repair-enabled byte before parser",
+      "input_sha256": "ab6c2e6bb465036086d90450d5215c55f1a3d8d2c2f6109e4f8480d82179632b",
+      "input_size": 512,
+      "partition": 1048576,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-header",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-revision_zero_repair_enabled.bin",
+        "1048576",
+        "512",
+        "1"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "ok"
+      },
+      "exit": 0,
+      "stdout": "RESULT kind=gpt_header accepted=1 reason=ok entry_count=1 entry_size=128 persistent=not-applicable\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "empty_first_count_1",
+      "kind": "gpt-repair",
+      "note": "entry_span=0x4000; shape=empty",
+      "input_sha256": "f8bb3eafb86edb7c918e02185d31f36065714ae00988c6e04ad7fb708dbd347b",
+      "input_size": 34304,
+      "partition": 34304,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-repair",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-empty_first_count_1.bin",
+        "34304",
+        "512",
+        "safe"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "zero-index-underflow",
+        "store_ops": 16,
+        "committed_stores": 0,
+        "oob": true
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "zero-index-underflow",
+        "store_ops": 16,
+        "committed_stores": 0,
+        "oob": true
+      },
+      "exit": 0,
+      "stdout": "GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000\nREPAIR count=1 stop_index=0 offset=0xffffffa8 span=0x00004000 lba=0x000000000000001f initial_bytes=00000000\nRAM_WRITE ordinal=0 address=0x4000003a8 delta=0x1000003a8 value=0x1f in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=1 address=0x4000003a9 delta=0x1000003a9 value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=2 address=0x4000003aa delta=0x1000003aa value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=3 address=0x4000003ab delta=0x1000003ab value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=4 address=0x4000003ac delta=0x1000003ac value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=5 address=0x4000003ad delta=0x1000003ad value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=6 address=0x4000003ae delta=0x1000003ae value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=7 address=0x4000003af delta=0x1000003af value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=8 address=0x4000043a8 delta=0x1000043a8 value=0x1f in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=9 address=0x4000043a9 delta=0x1000043a9 value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=10 address=0x4000043aa delta=0x1000043aa value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=11 address=0x4000043ab delta=0x1000043ab value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=12 address=0x4000043ac delta=0x1000043ac value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=13 address=0x4000043ad delta=0x1000043ad value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=14 address=0x4000043ae delta=0x1000043ae value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=15 address=0x4000043af delta=0x1000043af value=0x00 in_bounds=0 action=guard-skip\nRESULT kind=gpt_repair accepted=1 reason=zero-index-underflow store_ops=16 committed_stores=0 oob=1 pc_control=not-demonstrated persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "zero_count",
+      "kind": "gpt-repair",
+      "note": "entry_span=0x4000; shape=empty",
+      "input_sha256": "75b4fd93cfa1b6178aed8550c17bc1386bc6a25358c0b3c791f865dad7623d85",
+      "input_size": 34304,
+      "partition": 34304,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-repair",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-zero_count.bin",
+        "34304",
+        "512",
+        "safe"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "zero-index-underflow",
+        "store_ops": 16,
+        "committed_stores": 0,
+        "oob": true
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "zero-index-underflow",
+        "store_ops": 16,
+        "committed_stores": 0,
+        "oob": true
+      },
+      "exit": 0,
+      "stdout": "GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000\nREPAIR count=0 stop_index=0 offset=0xffffffa8 span=0x00004000 lba=0x000000000000001f initial_bytes=00000000\nRAM_WRITE ordinal=0 address=0x4000003a8 delta=0x1000003a8 value=0x1f in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=1 address=0x4000003a9 delta=0x1000003a9 value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=2 address=0x4000003aa delta=0x1000003aa value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=3 address=0x4000003ab delta=0x1000003ab value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=4 address=0x4000003ac delta=0x1000003ac value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=5 address=0x4000003ad delta=0x1000003ad value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=6 address=0x4000003ae delta=0x1000003ae value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=7 address=0x4000003af delta=0x1000003af value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=8 address=0x4000043a8 delta=0x1000043a8 value=0x1f in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=9 address=0x4000043a9 delta=0x1000043a9 value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=10 address=0x4000043aa delta=0x1000043aa value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=11 address=0x4000043ab delta=0x1000043ab value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=12 address=0x4000043ac delta=0x1000043ac value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=13 address=0x4000043ad delta=0x1000043ad value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=14 address=0x4000043ae delta=0x1000043ae value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=15 address=0x4000043af delta=0x1000043af value=0x00 in_bounds=0 action=guard-skip\nRESULT kind=gpt_repair accepted=1 reason=zero-index-underflow store_ops=16 committed_stores=0 oob=1 pc_control=not-demonstrated persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "empty_first_count_128",
+      "kind": "gpt-repair",
+      "note": "entry_span=0x4000; shape=empty",
+      "input_sha256": "a7027fd0dcc448ed2f471735c21788f371d00cca5520161a3c87a9b6b636d549",
+      "input_size": 34304,
+      "partition": 34304,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-repair",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-empty_first_count_128.bin",
+        "34304",
+        "512",
+        "safe"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "zero-index-underflow",
+        "store_ops": 16,
+        "committed_stores": 0,
+        "oob": true
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "zero-index-underflow",
+        "store_ops": 16,
+        "committed_stores": 0,
+        "oob": true
+      },
+      "exit": 0,
+      "stdout": "GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000\nREPAIR count=128 stop_index=0 offset=0xffffffa8 span=0x00004000 lba=0x000000000000001f initial_bytes=00000000\nRAM_WRITE ordinal=0 address=0x4000003a8 delta=0x1000003a8 value=0x1f in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=1 address=0x4000003a9 delta=0x1000003a9 value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=2 address=0x4000003aa delta=0x1000003aa value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=3 address=0x4000003ab delta=0x1000003ab value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=4 address=0x4000003ac delta=0x1000003ac value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=5 address=0x4000003ad delta=0x1000003ad value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=6 address=0x4000003ae delta=0x1000003ae value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=7 address=0x4000003af delta=0x1000003af value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=8 address=0x4000043a8 delta=0x1000043a8 value=0x1f in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=9 address=0x4000043a9 delta=0x1000043a9 value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=10 address=0x4000043aa delta=0x1000043aa value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=11 address=0x4000043ab delta=0x1000043ab value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=12 address=0x4000043ac delta=0x1000043ac value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=13 address=0x4000043ad delta=0x1000043ad value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=14 address=0x4000043ae delta=0x1000043ae value=0x00 in_bounds=0 action=guard-skip\nRAM_WRITE ordinal=15 address=0x4000043af delta=0x1000043af value=0x00 in_bounds=0 action=guard-skip\nRESULT kind=gpt_repair accepted=1 reason=zero-index-underflow store_ops=16 committed_stores=0 oob=1 pc_control=not-demonstrated persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "nonempty_count_1_control",
+      "kind": "gpt-repair",
+      "note": "entry_span=0x4000; shape=nonempty",
+      "input_sha256": "58c2c3afb490651ac46790094aa91e33336cce18909577f0b229fa31a62e65e8",
+      "input_size": 34304,
+      "partition": 34304,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-repair",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-nonempty_count_1_control.bin",
+        "34304",
+        "512",
+        "safe"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "within-entry-array",
+        "store_ops": 16,
+        "committed_stores": 16,
+        "oob": false
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "within-entry-array",
+        "store_ops": 16,
+        "committed_stores": 16,
+        "oob": false
+      },
+      "exit": 0,
+      "stdout": "GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000\nREPAIR count=1 stop_index=1 offset=0x00000028 span=0x00004000 lba=0x000000000000001f initial_bytes=88776655\nRAM_WRITE ordinal=0 address=0x300000428 delta=0x428 value=0x1f in_bounds=1 action=store\nRAM_WRITE ordinal=1 address=0x300000429 delta=0x429 value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=2 address=0x30000042a delta=0x42a value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=3 address=0x30000042b delta=0x42b value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=4 address=0x30000042c delta=0x42c value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=5 address=0x30000042d delta=0x42d value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=6 address=0x30000042e delta=0x42e value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=7 address=0x30000042f delta=0x42f value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=8 address=0x300004428 delta=0x4428 value=0x1f in_bounds=1 action=store\nRAM_WRITE ordinal=9 address=0x300004429 delta=0x4429 value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=10 address=0x30000442a delta=0x442a value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=11 address=0x30000442b delta=0x442b value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=12 address=0x30000442c delta=0x442c value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=13 address=0x30000442d delta=0x442d value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=14 address=0x30000442e delta=0x442e value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=15 address=0x30000442f delta=0x442f value=0x00 in_bounds=1 action=store\nRESULT kind=gpt_repair accepted=1 reason=within-entry-array store_ops=16 committed_stores=16 oob=0 pc_control=not-demonstrated persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "empty_second_count_2_control",
+      "kind": "gpt-repair",
+      "note": "entry_span=0x4000; shape=second_empty",
+      "input_sha256": "fe46aa33e07ac5ca74b794be894873aefd4b0217440d95ba5bc9334e880b1fb4",
+      "input_size": 34304,
+      "partition": 34304,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-repair",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-empty_second_count_2_control.bin",
+        "34304",
+        "512",
+        "safe"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "within-entry-array",
+        "store_ops": 16,
+        "committed_stores": 16,
+        "oob": false
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "within-entry-array",
+        "store_ops": 16,
+        "committed_stores": 16,
+        "oob": false
+      },
+      "exit": 0,
+      "stdout": "GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000\nREPAIR count=2 stop_index=1 offset=0x00000028 span=0x00004000 lba=0x000000000000001f initial_bytes=88776655\nRAM_WRITE ordinal=0 address=0x300000428 delta=0x428 value=0x1f in_bounds=1 action=store\nRAM_WRITE ordinal=1 address=0x300000429 delta=0x429 value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=2 address=0x30000042a delta=0x42a value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=3 address=0x30000042b delta=0x42b value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=4 address=0x30000042c delta=0x42c value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=5 address=0x30000042d delta=0x42d value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=6 address=0x30000042e delta=0x42e value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=7 address=0x30000042f delta=0x42f value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=8 address=0x300004428 delta=0x4428 value=0x1f in_bounds=1 action=store\nRAM_WRITE ordinal=9 address=0x300004429 delta=0x4429 value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=10 address=0x30000442a delta=0x442a value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=11 address=0x30000442b delta=0x442b value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=12 address=0x30000442c delta=0x442c value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=13 address=0x30000442d delta=0x442d value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=14 address=0x30000442e delta=0x442e value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=15 address=0x30000442f delta=0x442f value=0x00 in_bounds=1 action=store\nRESULT kind=gpt_repair accepted=1 reason=within-entry-array store_ops=16 committed_stores=16 oob=0 pc_control=not-demonstrated persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    },
+    {
+      "name": "nonempty_count_2_control",
+      "kind": "gpt-repair",
+      "note": "entry_span=0x4000; shape=nonempty",
+      "input_sha256": "a39b7ebd4ba39ddccdf1e4a526462f4fd00e0964bdd51c9d50a049def39f2c26",
+      "input_size": 34304,
+      "partition": 34304,
+      "io_block": 512,
+      "fail_after": null,
+      "argv": [
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan",
+        "gpt-repair",
+        "/Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-nonempty_count_2_control.bin",
+        "34304",
+        "512",
+        "safe"
+      ],
+      "expected": {
+        "accepted": true,
+        "reason": "within-entry-array",
+        "store_ops": 16,
+        "committed_stores": 16,
+        "oob": false
+      },
+      "observed": {
+        "accepted": true,
+        "reason": "within-entry-array",
+        "store_ops": 16,
+        "committed_stores": 16,
+        "oob": false
+      },
+      "exit": 0,
+      "stdout": "GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000\nREPAIR count=2 stop_index=2 offset=0x000000a8 span=0x00004000 lba=0x000000000000001f initial_bytes=88776655\nRAM_WRITE ordinal=0 address=0x3000004a8 delta=0x4a8 value=0x1f in_bounds=1 action=store\nRAM_WRITE ordinal=1 address=0x3000004a9 delta=0x4a9 value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=2 address=0x3000004aa delta=0x4aa value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=3 address=0x3000004ab delta=0x4ab value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=4 address=0x3000004ac delta=0x4ac value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=5 address=0x3000004ad delta=0x4ad value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=6 address=0x3000004ae delta=0x4ae value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=7 address=0x3000004af delta=0x4af value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=8 address=0x3000044a8 delta=0x44a8 value=0x1f in_bounds=1 action=store\nRAM_WRITE ordinal=9 address=0x3000044a9 delta=0x44a9 value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=10 address=0x3000044aa delta=0x44aa value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=11 address=0x3000044ab delta=0x44ab value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=12 address=0x3000044ac delta=0x44ac value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=13 address=0x3000044ad delta=0x44ad value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=14 address=0x3000044ae delta=0x44ae value=0x00 in_bounds=1 action=store\nRAM_WRITE ordinal=15 address=0x3000044af delta=0x44af value=0x00 in_bounds=1 action=store\nRESULT kind=gpt_repair accepted=1 reason=within-entry-array store_ops=16 committed_stores=16 oob=0 pc_control=not-demonstrated persistent=untested\n",
+      "stderr": "",
+      "failure": null,
+      "diagnostics": [],
+      "pass": true
+    }
+  ],
+  "negative_control": null
+}

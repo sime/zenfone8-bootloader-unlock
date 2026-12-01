@@ -1,0 +1,9 @@
+FROM debian:bookworm-slim
+
+# Reproducible host-only ASan/UBSan runtime.  No firmware is copied into the
+# image and no device access is requested.  validate.py mounts this directory
+# read/write only to create temporary model binaries and read corpus inputs.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends clang libclang-rt-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /audit

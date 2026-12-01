@@ -1,0 +1,1142 @@
+RUNTIME: native macOS arm64 host with UndefinedBehaviorSanitizer
+COMPILE: clang -std=c11 -O1 -g -fno-omit-frame-pointer -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/model.c -o /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan
+Apple clang version 17.0.0 (clang-1700.3.19.1)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+TARGET_SHA256: c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b
+MODEL_SOURCE_SHA256: c1699f7839f401a5c8853cba56c5bee90cd02a088094ec8325cb481e3de13821
+CORPUS_SOURCE_SHA256: 807510a35f319e6b696cf1d24dadc82bee33837f4bd8638b72caf3567dcbec16
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1:symbolize=0
+UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
+BOUNDARY: host model only; media writes are mocked attempts; safe repair mode suppresses out-of-allocation stores
+
+===== sparse/valid_raw =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_raw.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1015c71a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/valid_fill =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_fill.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 4, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 4, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x102192180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=4 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/valid_dontcare_padding =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_dontcare_padding.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/valid_crc_padding =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_crc_padding.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/valid_zero_blocks_no_chunks =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_zero_blocks_no_chunks.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/valid_zero_block_fill =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_zero_block_fill.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 4, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 4, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=4 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/worker_ignores_magic =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-worker_ignores_magic.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x105abf1a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/valid_mixed_four_chunks =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-valid_mixed_four_chunks.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x103abb1a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x103aba180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/short_header_0 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_0.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/short_header_1 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_1.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/short_header_4 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-short_header_4.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/short_header_27 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-short_header_27.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "short-image", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=short-image writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/file_header_size_0 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_0.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/file_header_size_27 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_27.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/file_header_size_29 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_29.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/file_header_size_65535 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-file_header_size_65535.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/chunk_header_size_0 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_0.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/chunk_header_size_11 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_11.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/chunk_header_size_13 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_13.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/chunk_header_size_65535 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_size_65535.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "chunk-header-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=chunk-header-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/block_size_0 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_0.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "block-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "block-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=block-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/block_size_1 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_1.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "block-alignment", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "block-alignment", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=block-alignment writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/block_size_511 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_511.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "block-alignment", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "block-alignment", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=block-alignment writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/block_size_1024 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-block_size_1024.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 1024, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 1024, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x400 source=0x1016971a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=1024 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/oversized_total_partition =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-oversized_total_partition.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "partition-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "partition-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=partition-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/declared_extra_chunk =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-declared_extra_chunk.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "short-chunk-header", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "short-chunk-header", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1018bf1a8 mock=attempt-only
+RESULT kind=sparse accepted=0 reason=short-chunk-header writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/final_block_mismatch =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-final_block_mismatch.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "total-blocks-mismatch", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "total-blocks-mismatch", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10392f1a8 mock=attempt-only
+RESULT kind=sparse accepted=0 reason=total-blocks-mismatch writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/unknown_chunk =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-unknown_chunk.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "unknown-chunk", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "unknown-chunk", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=unknown-chunk writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/raw_total_minus_one =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_total_minus_one.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "raw-chunk-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "raw-chunk-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=raw-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/raw_total_plus_one =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_total_plus_one.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "raw-chunk-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "raw-chunk-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=raw-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/raw_truncated_one =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_truncated_one.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/raw_payload_only =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-raw_payload_only.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/fill_total_12 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_total_12.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "fill-chunk-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "fill-chunk-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=fill-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/fill_total_20 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_total_20.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "fill-chunk-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "fill-chunk-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=fill-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/fill_truncated_three =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_truncated_three.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "fill-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "fill-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=fill-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/fill_no_pattern =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_no_pattern.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "fill-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "fill-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=fill-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/fill_outside_partition =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-fill_outside_partition.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "partition-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "partition-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=partition-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/dontcare_total_16 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-dontcare_total_16.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/dontcare_missing_padding =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-dontcare_missing_padding.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/dontcare_partial_padding =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-dontcare_partial_padding.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/crc_total_16 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_total_16.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "crc-chunk-size", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "crc-chunk-size", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=crc-chunk-size writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/crc_missing_padding =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_missing_padding.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "crc-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "crc-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=crc-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/crc_partial_padding =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_partial_padding.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "crc-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "crc-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=crc-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/crc_cursor_low32_advance =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-crc_cursor_low32_advance.bin 1099511627776 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/chunk_header_truncated_11 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-chunk_header_truncated_11.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "short-chunk-header", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "short-chunk-header", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=short-chunk-header writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/write_mock_rejects =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-write_mock_rejects.bin 1048576 512 0
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "mock-write-error", "source_read": 0, "writes": 1}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "mock-write-error", "source_read": 0, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x100c831a8 mock=attempt-only
+RESULT kind=sparse accepted=0 reason=mock-write-error writes=1 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_00 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_00.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_01 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_01.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_02 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_02.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x105c231a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_03 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_03.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1032cb1a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x1032ca180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_04 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_04.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_05 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_05.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_06 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_06.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x100c471a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_07 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_07.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x101b3b1a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_08 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_08.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1014c71a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x1014c6180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_09 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_09.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x101f131a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_10 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_10.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "raw-truncated", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=0 reason=raw-truncated writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_11 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_11.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10389b1a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_12 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_12.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10579f1a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_13 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_13.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_14 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_14.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1050231a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x105022180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_15 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_15.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_16 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_16.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10557b1a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x10557a180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_17 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_17.bin 1048576 512
+EXPECTED: {"accepted": false, "ram_written": 0, "reason": "unknown-chunk", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": false, "ram_written": 0, "reason": "unknown-chunk", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10410f1a8 mock=attempt-only
+RESULT kind=sparse accepted=0 reason=unknown-chunk writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_18 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_18.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_19 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_19.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x101fa71a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x101fa6180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_20 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_20.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_21 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_21.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_22 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_22.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_23 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_23.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1035571a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_24 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_24.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x1016531a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x101652180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_25 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_25.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_26 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_26.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+OBSERVED: {"accepted": true, "ram_written": 512, "reason": "ok", "source_read": 516, "writes": 2}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x10525b1a8 mock=attempt-only
+WRITE_ATTEMPT ordinal=1 lba=0x1 size=0x200 source=0x10525a180 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=2 source_read=516 ram_written=512 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_27 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_27.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_28 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_28.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 512, "writes": 1}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+WRITE_ATTEMPT ordinal=0 lba=0x0 size=0x200 source=0x100e531a8 mock=attempt-only
+RESULT kind=sparse accepted=1 reason=ok writes=1 source_read=512 ram_written=0 persistent=untested
+--- stderr ---
+
+===== sparse/mutated_29 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan sparse /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/sparse-mutated_29.bin 1048576 512
+EXPECTED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+OBSERVED: {"accepted": true, "ram_written": 0, "reason": "ok", "source_read": 0, "writes": 0}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=sparse accepted=1 reason=ok writes=0 source_read=0 ram_written=0 persistent=untested
+--- stderr ---
+
+===== gpt-header/valid_count_1 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-valid_count_1.bin 1048576 512 1
+EXPECTED: {"accepted": true, "reason": "ok"}
+OBSERVED: {"accepted": true, "reason": "ok"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=1 reason=ok entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/valid_count_0 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-valid_count_0.bin 1048576 512 1
+EXPECTED: {"accepted": true, "reason": "ok"}
+OBSERVED: {"accepted": true, "reason": "ok"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=1 reason=ok entry_count=0 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/valid_count_128 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-valid_count_128.bin 1048576 512 1
+EXPECTED: {"accepted": true, "reason": "ok"}
+OBSERVED: {"accepted": true, "reason": "ok"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=1 reason=ok entry_count=128 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/bad_magic =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-bad_magic.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "magic"}
+OBSERVED: {"accepted": false, "reason": "magic"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=magic entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/short_header_0 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_0.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "short-header"}
+OBSERVED: {"accepted": false, "reason": "short-header"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=short-header entry_count=0 entry_size=0 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/short_header_1 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_1.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "short-header"}
+OBSERVED: {"accepted": false, "reason": "short-header"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=short-header entry_count=0 entry_size=0 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/short_header_16 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_16.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "short-header"}
+OBSERVED: {"accepted": false, "reason": "short-header"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=short-header entry_count=0 entry_size=0 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/short_header_91 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-short_header_91.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "short-header"}
+OBSERVED: {"accepted": false, "reason": "short-header"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=short-header entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/header_size_91 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-header_size_91.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "header-size-small"}
+OBSERVED: {"accepted": false, "reason": "header-size-small"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=header-size-small entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/header_size_513 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-header_size_513.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "header-size-large"}
+OBSERVED: {"accepted": false, "reason": "header-size-large"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=header-size-large entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/bad_crc =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-bad_crc.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "crc"}
+OBSERVED: {"accepted": false, "reason": "crc"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=crc entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/entry_size_64 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-entry_size_64.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "entry-size"}
+OBSERVED: {"accepted": false, "reason": "entry-size"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=entry-size entry_count=1 entry_size=64 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/entry_size_256 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-entry_size_256.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "entry-size"}
+OBSERVED: {"accepted": false, "reason": "entry-size"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=entry-size entry_count=1 entry_size=256 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/entry_count_129 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-entry_count_129.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "entry-count"}
+OBSERVED: {"accepted": false, "reason": "entry-count"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=entry-count entry_count=129 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/current_lba_too_large =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-current_lba_too_large.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "current-lba"}
+OBSERVED: {"accepted": false, "reason": "current-lba"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=current-lba entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/backup_lba_too_large =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-backup_lba_too_large.bin 1048576 512 1
+EXPECTED: {"accepted": false, "reason": "backup-lba"}
+OBSERVED: {"accepted": false, "reason": "backup-lba"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=0 reason=backup-lba entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-header/revision_zero_repair_enabled =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-header /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-header-revision_zero_repair_enabled.bin 1048576 512 1
+EXPECTED: {"accepted": true, "reason": "ok"}
+OBSERVED: {"accepted": true, "reason": "ok"}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+RESULT kind=gpt_header accepted=1 reason=ok entry_count=1 entry_size=128 persistent=not-applicable
+--- stderr ---
+
+===== gpt-repair/empty_first_count_1 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-repair /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-empty_first_count_1.bin 34304 512 safe
+EXPECTED: {"accepted": true, "committed_stores": 0, "oob": true, "reason": "zero-index-underflow", "store_ops": 16}
+OBSERVED: {"accepted": true, "committed_stores": 0, "oob": true, "reason": "zero-index-underflow", "store_ops": 16}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000
+REPAIR count=1 stop_index=0 offset=0xffffffa8 span=0x00004000 lba=0x000000000000001f initial_bytes=00000000
+RAM_WRITE ordinal=0 address=0x4000003a8 delta=0x1000003a8 value=0x1f in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=1 address=0x4000003a9 delta=0x1000003a9 value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=2 address=0x4000003aa delta=0x1000003aa value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=3 address=0x4000003ab delta=0x1000003ab value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=4 address=0x4000003ac delta=0x1000003ac value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=5 address=0x4000003ad delta=0x1000003ad value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=6 address=0x4000003ae delta=0x1000003ae value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=7 address=0x4000003af delta=0x1000003af value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=8 address=0x4000043a8 delta=0x1000043a8 value=0x1f in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=9 address=0x4000043a9 delta=0x1000043a9 value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=10 address=0x4000043aa delta=0x1000043aa value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=11 address=0x4000043ab delta=0x1000043ab value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=12 address=0x4000043ac delta=0x1000043ac value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=13 address=0x4000043ad delta=0x1000043ad value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=14 address=0x4000043ae delta=0x1000043ae value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=15 address=0x4000043af delta=0x1000043af value=0x00 in_bounds=0 action=guard-skip
+RESULT kind=gpt_repair accepted=1 reason=zero-index-underflow store_ops=16 committed_stores=0 oob=1 pc_control=not-demonstrated persistent=untested
+--- stderr ---
+
+===== gpt-repair/zero_count =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-repair /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-zero_count.bin 34304 512 safe
+EXPECTED: {"accepted": true, "committed_stores": 0, "oob": true, "reason": "zero-index-underflow", "store_ops": 16}
+OBSERVED: {"accepted": true, "committed_stores": 0, "oob": true, "reason": "zero-index-underflow", "store_ops": 16}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000
+REPAIR count=0 stop_index=0 offset=0xffffffa8 span=0x00004000 lba=0x000000000000001f initial_bytes=00000000
+RAM_WRITE ordinal=0 address=0x4000003a8 delta=0x1000003a8 value=0x1f in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=1 address=0x4000003a9 delta=0x1000003a9 value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=2 address=0x4000003aa delta=0x1000003aa value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=3 address=0x4000003ab delta=0x1000003ab value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=4 address=0x4000003ac delta=0x1000003ac value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=5 address=0x4000003ad delta=0x1000003ad value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=6 address=0x4000003ae delta=0x1000003ae value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=7 address=0x4000003af delta=0x1000003af value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=8 address=0x4000043a8 delta=0x1000043a8 value=0x1f in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=9 address=0x4000043a9 delta=0x1000043a9 value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=10 address=0x4000043aa delta=0x1000043aa value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=11 address=0x4000043ab delta=0x1000043ab value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=12 address=0x4000043ac delta=0x1000043ac value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=13 address=0x4000043ad delta=0x1000043ad value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=14 address=0x4000043ae delta=0x1000043ae value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=15 address=0x4000043af delta=0x1000043af value=0x00 in_bounds=0 action=guard-skip
+RESULT kind=gpt_repair accepted=1 reason=zero-index-underflow store_ops=16 committed_stores=0 oob=1 pc_control=not-demonstrated persistent=untested
+--- stderr ---
+
+===== gpt-repair/empty_first_count_128 =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-repair /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-empty_first_count_128.bin 34304 512 safe
+EXPECTED: {"accepted": true, "committed_stores": 0, "oob": true, "reason": "zero-index-underflow", "store_ops": 16}
+OBSERVED: {"accepted": true, "committed_stores": 0, "oob": true, "reason": "zero-index-underflow", "store_ops": 16}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000
+REPAIR count=128 stop_index=0 offset=0xffffffa8 span=0x00004000 lba=0x000000000000001f initial_bytes=00000000
+RAM_WRITE ordinal=0 address=0x4000003a8 delta=0x1000003a8 value=0x1f in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=1 address=0x4000003a9 delta=0x1000003a9 value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=2 address=0x4000003aa delta=0x1000003aa value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=3 address=0x4000003ab delta=0x1000003ab value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=4 address=0x4000003ac delta=0x1000003ac value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=5 address=0x4000003ad delta=0x1000003ad value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=6 address=0x4000003ae delta=0x1000003ae value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=7 address=0x4000003af delta=0x1000003af value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=8 address=0x4000043a8 delta=0x1000043a8 value=0x1f in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=9 address=0x4000043a9 delta=0x1000043a9 value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=10 address=0x4000043aa delta=0x1000043aa value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=11 address=0x4000043ab delta=0x1000043ab value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=12 address=0x4000043ac delta=0x1000043ac value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=13 address=0x4000043ad delta=0x1000043ad value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=14 address=0x4000043ae delta=0x1000043ae value=0x00 in_bounds=0 action=guard-skip
+RAM_WRITE ordinal=15 address=0x4000043af delta=0x1000043af value=0x00 in_bounds=0 action=guard-skip
+RESULT kind=gpt_repair accepted=1 reason=zero-index-underflow store_ops=16 committed_stores=0 oob=1 pc_control=not-demonstrated persistent=untested
+--- stderr ---
+
+===== gpt-repair/nonempty_count_1_control =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-repair /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-nonempty_count_1_control.bin 34304 512 safe
+EXPECTED: {"accepted": true, "committed_stores": 16, "oob": false, "reason": "within-entry-array", "store_ops": 16}
+OBSERVED: {"accepted": true, "committed_stores": 16, "oob": false, "reason": "within-entry-array", "store_ops": 16}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000
+REPAIR count=1 stop_index=1 offset=0x00000028 span=0x00004000 lba=0x000000000000001f initial_bytes=88776655
+RAM_WRITE ordinal=0 address=0x300000428 delta=0x428 value=0x1f in_bounds=1 action=store
+RAM_WRITE ordinal=1 address=0x300000429 delta=0x429 value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=2 address=0x30000042a delta=0x42a value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=3 address=0x30000042b delta=0x42b value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=4 address=0x30000042c delta=0x42c value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=5 address=0x30000042d delta=0x42d value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=6 address=0x30000042e delta=0x42e value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=7 address=0x30000042f delta=0x42f value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=8 address=0x300004428 delta=0x4428 value=0x1f in_bounds=1 action=store
+RAM_WRITE ordinal=9 address=0x300004429 delta=0x4429 value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=10 address=0x30000442a delta=0x442a value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=11 address=0x30000442b delta=0x442b value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=12 address=0x30000442c delta=0x442c value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=13 address=0x30000442d delta=0x442d value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=14 address=0x30000442e delta=0x442e value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=15 address=0x30000442f delta=0x442f value=0x00 in_bounds=1 action=store
+RESULT kind=gpt_repair accepted=1 reason=within-entry-array store_ops=16 committed_stores=16 oob=0 pc_control=not-demonstrated persistent=untested
+--- stderr ---
+
+===== gpt-repair/empty_second_count_2_control =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-repair /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-empty_second_count_2_control.bin 34304 512 safe
+EXPECTED: {"accepted": true, "committed_stores": 16, "oob": false, "reason": "within-entry-array", "store_ops": 16}
+OBSERVED: {"accepted": true, "committed_stores": 16, "oob": false, "reason": "within-entry-array", "store_ops": 16}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000
+REPAIR count=2 stop_index=1 offset=0x00000028 span=0x00004000 lba=0x000000000000001f initial_bytes=88776655
+RAM_WRITE ordinal=0 address=0x300000428 delta=0x428 value=0x1f in_bounds=1 action=store
+RAM_WRITE ordinal=1 address=0x300000429 delta=0x429 value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=2 address=0x30000042a delta=0x42a value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=3 address=0x30000042b delta=0x42b value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=4 address=0x30000042c delta=0x42c value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=5 address=0x30000042d delta=0x42d value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=6 address=0x30000042e delta=0x42e value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=7 address=0x30000042f delta=0x42f value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=8 address=0x300004428 delta=0x4428 value=0x1f in_bounds=1 action=store
+RAM_WRITE ordinal=9 address=0x300004429 delta=0x4429 value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=10 address=0x30000442a delta=0x442a value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=11 address=0x30000442b delta=0x442b value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=12 address=0x30000442c delta=0x442c value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=13 address=0x30000442d delta=0x442d value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=14 address=0x30000442e delta=0x442e value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=15 address=0x30000442f delta=0x442f value=0x00 in_bounds=1 action=store
+RESULT kind=gpt_repair accepted=1 reason=within-entry-array store_ops=16 committed_stores=16 oob=0 pc_control=not-demonstrated persistent=untested
+--- stderr ---
+
+===== gpt-repair/nonempty_count_2_control =====
+ARGV: /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/model_ubsan gpt-repair /Users/smales/Development/zenfone8/work/sparse_gpt_analysis/.runtime/corpus/gpt-repair-nonempty_count_2_control.bin 34304 512 safe
+EXPECTED: {"accepted": true, "committed_stores": 16, "oob": false, "reason": "within-entry-array", "store_ops": 16}
+OBSERVED: {"accepted": true, "committed_stores": 16, "oob": false, "reason": "within-entry-array", "store_ops": 16}
+EXIT: 0
+FAILURE: None
+--- stdout ---
+GUARD base=0x300000000 allocation=0x8600 committed=0xc000 reservation=0x100200000
+REPAIR count=2 stop_index=2 offset=0x000000a8 span=0x00004000 lba=0x000000000000001f initial_bytes=88776655
+RAM_WRITE ordinal=0 address=0x3000004a8 delta=0x4a8 value=0x1f in_bounds=1 action=store
+RAM_WRITE ordinal=1 address=0x3000004a9 delta=0x4a9 value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=2 address=0x3000004aa delta=0x4aa value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=3 address=0x3000004ab delta=0x4ab value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=4 address=0x3000004ac delta=0x4ac value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=5 address=0x3000004ad delta=0x4ad value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=6 address=0x3000004ae delta=0x4ae value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=7 address=0x3000004af delta=0x4af value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=8 address=0x3000044a8 delta=0x44a8 value=0x1f in_bounds=1 action=store
+RAM_WRITE ordinal=9 address=0x3000044a9 delta=0x44a9 value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=10 address=0x3000044aa delta=0x44aa value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=11 address=0x3000044ab delta=0x44ab value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=12 address=0x3000044ac delta=0x44ac value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=13 address=0x3000044ad delta=0x44ad value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=14 address=0x3000044ae delta=0x44ae value=0x00 in_bounds=1 action=store
+RAM_WRITE ordinal=15 address=0x3000044af delta=0x44af value=0x00 in_bounds=1 action=store
+RESULT kind=gpt_repair accepted=1 reason=within-entry-array store_ops=16 committed_stores=16 oob=0 pc_control=not-demonstrated persistent=untested
+--- stderr ---

@@ -1,0 +1,8 @@
+.runtime/
+__pycache__/
+*.pyc
+*.o
+*.dSYM/
+*.out
+*.log
+# Retain source, reports, disassembly, and JSON/text evidence only.

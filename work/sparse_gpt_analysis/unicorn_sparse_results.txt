@@ -1,0 +1,1307 @@
+TARGET_SHA256: c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b
+EXECUTION: real sparse-worker AArch64 instructions within 0x9a6c8..0x9b6df; stop at common return 0x9a7b0
+EXTERNALS: context, partition, allocation/free, logging, WriteBlocks, flush, and stack-check stubs
+BOUNDARY: synthetic RAM; media calls are attempts only; no backend/device/persistence/unlock
+
+===== valid_raw =====
+{
+  "name": "valid_raw",
+  "input_sha256": "72fa92c2d0f7a81f87187689cbe462cecbc00b42fe8693db304cc8de6507eff2",
+  "input_size": 552,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 1,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 1,
+    "fill_store_bytes": 0,
+    "flush_calls": 1
+  },
+  "media_calls": [
+    {
+      "call_site": 634548,
+      "lba": 0,
+      "size": 512,
+      "source": 536870952
+    }
+  ],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 553648384
+    }
+  ],
+  "faults": [],
+  "instructions": 191,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0x129b0": 1,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 635152,
+      "nzcv": 0,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 536871464
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== valid_fill =====
+{
+  "name": "valid_fill",
+  "input_sha256": "f417ae1273e894d4c3241639773eb1f6f9acca823bd2fb72f455ccc1f8403bba",
+  "input_size": 44,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 1,
+    "ram_written": 512
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 1,
+    "fill_store_bytes": 512,
+    "flush_calls": 1
+  },
+  "media_calls": [
+    {
+      "call_site": 634960,
+      "lba": 0,
+      "size": 512,
+      "source": 570425344
+    }
+  ],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 128,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 553648384
+    }
+  ],
+  "faults": [],
+  "instructions": 983,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0x5480": 1,
+    "0x129b0": 1,
+    "0x54a4": 1,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870956
+    },
+    {
+      "pc": 635152,
+      "nzcv": 1610612736,
+      "x23": 536870956,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 0
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536870956,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870956,
+      "x29": 0
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536870956,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870956,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== valid_mixed_four_chunks =====
+{
+  "name": "valid_mixed_four_chunks",
+  "input_sha256": "9aee9337e7e2a751679a92e67e4696cf19b540f42570d75471da26ebe5195a8e",
+  "input_size": 592,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 2,
+    "ram_written": 512
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 2,
+    "fill_store_bytes": 512,
+    "flush_calls": 1
+  },
+  "media_calls": [
+    {
+      "call_site": 634548,
+      "lba": 0,
+      "size": 512,
+      "source": 536870952
+    },
+    {
+      "call_site": 634960,
+      "lba": 1,
+      "size": 512,
+      "source": 570425344
+    }
+  ],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 128,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 553648384
+    }
+  ],
+  "faults": [],
+  "instructions": 1189,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 26,
+    "0x129b0": 2,
+    "0x5480": 1,
+    "0x54a4": 1,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871504
+    },
+    {
+      "pc": 635152,
+      "nzcv": 0,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871504
+    },
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536871476,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 536871504
+    },
+    {
+      "pc": 635152,
+      "nzcv": 1610612736,
+      "x23": 536871480,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 0
+    },
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536871492,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536871480,
+      "x29": 536871504
+    },
+    {
+      "pc": 634672,
+      "nzcv": 2147483648,
+      "x23": 536871492,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536871480,
+      "x29": 536871504
+    },
+    {
+      "pc": 635152,
+      "nzcv": 0,
+      "x23": 536871492,
+      "x24": 2,
+      "x25": 9223372036854775810,
+      "x28": 536871480,
+      "x29": 536871504
+    },
+    {
+      "pc": 634484,
+      "nzcv": 1610612736,
+      "x23": 536871504,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536871492,
+      "x29": 536871504
+    },
+    {
+      "pc": 634700,
+      "nzcv": 1610612736,
+      "x23": 536871504,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536871492,
+      "x29": 536871504
+    },
+    {
+      "pc": 634728,
+      "nzcv": 0,
+      "x23": 536871504,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536871492,
+      "x29": 536871504
+    },
+    {
+      "pc": 634740,
+      "nzcv": 0,
+      "x23": 536871504,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536871492,
+      "x29": 536871504
+    },
+    {
+      "pc": 634748,
+      "nzcv": 0,
+      "x23": 536871504,
+      "x24": 3,
+      "x25": 9223372036854775810,
+      "x28": 536871492,
+      "x29": 536871504
+    },
+    {
+      "pc": 634752,
+      "nzcv": 1610612736,
+      "x23": 536871504,
+      "x24": 3,
+      "x25": 9223372036854775810,
+      "x28": 536871492,
+      "x29": 536871504
+    },
+    {
+      "pc": 635152,
+      "nzcv": 1610612736,
+      "x23": 536871504,
+      "x24": 3,
+      "x25": 9223372036854775810,
+      "x28": 536871492,
+      "x29": 536871504
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536871504,
+      "x24": 4,
+      "x25": 9223372036854775810,
+      "x28": 536871504,
+      "x29": 536871504
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536871504,
+      "x24": 4,
+      "x25": 9223372036854775810,
+      "x28": 536871504,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== dontcare_total_16 =====
+{
+  "name": "dontcare_total_16",
+  "input_sha256": "e6e0749fe0e03d4be94a75380af7e858b03888e646de839083c34b10a559e505",
+  "input_size": 552,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 1
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 1073872512
+    }
+  ],
+  "faults": [],
+  "instructions": 172,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634672,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 635152,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 536871464
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== valid_dontcare_padding =====
+{
+  "name": "valid_dontcare_padding",
+  "input_sha256": "60fbb78454145ab4f1ad5c7d32c6a9c631041b3ea21f85522c1157c911312a64",
+  "input_size": 552,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 1
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 1073872512
+    }
+  ],
+  "faults": [],
+  "instructions": 172,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634672,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 635152,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 536871464
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== dontcare_missing_padding =====
+{
+  "name": "dontcare_missing_padding",
+  "input_sha256": "9594abf3fc9b8961fd32dfc5dfef59bed14a6d12b74da0c91fe3d00defa1df37",
+  "input_size": 40,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 1
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 1073872512
+    }
+  ],
+  "faults": [],
+  "instructions": 172,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 634672,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 635152,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 536870952
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== dontcare_partial_padding =====
+{
+  "name": "dontcare_partial_padding",
+  "input_sha256": "23f3a192f6677854d75269a98b217113197945b0a4aae0bc2ef08c2da262323f",
+  "input_size": 551,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 1
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 1073872512
+    }
+  ],
+  "faults": [],
+  "instructions": 172,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 634672,
+      "nzcv": 2147483648,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 635152,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 536871463
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536870952,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== valid_crc_padding =====
+{
+  "name": "valid_crc_padding",
+  "input_sha256": "86ac436fac61802b7cbf1acd09585424e8039fffc913f0665e56adfe87935f47",
+  "input_size": 552,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 1
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 1073872512
+    }
+  ],
+  "faults": [],
+  "instructions": 179,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634700,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634728,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634740,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634748,
+      "nzcv": 0,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634752,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 635152,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 536871464
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== crc_missing_padding =====
+{
+  "name": "crc_missing_padding",
+  "input_sha256": "021904c49bea66d7e8a52cb96ee9462a98da1ceec27cc284e905d5b1dbe1c68e",
+  "input_size": 40,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": false,
+    "status": 9223372036854775810,
+    "reason": "crc-truncated",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": false,
+    "status": 9223372036854775810,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 0
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [],
+  "faults": [],
+  "instructions": 164,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 634700,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 634728,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 634740,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 634748,
+      "nzcv": 0,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 634752,
+      "nzcv": 2147483648,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 634756,
+      "nzcv": 2147483648,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 635928,
+      "nzcv": 2147483648,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 632872,
+      "nzcv": 1073741824,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536870952
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1073741824,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 9223372036854775810
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== crc_partial_padding =====
+{
+  "name": "crc_partial_padding",
+  "input_sha256": "6831a5d887cded0cdf677c305196315e1de1d6123b486e7ce1aacac48a40702b",
+  "input_size": 551,
+  "partition": 1048576,
+  "io_block": 512,
+  "expected": {
+    "accepted": false,
+    "status": 9223372036854775810,
+    "reason": "crc-truncated",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": false,
+    "status": 9223372036854775810,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 0
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [],
+  "faults": [],
+  "instructions": 164,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 634700,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 634728,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 634740,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 512,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 634748,
+      "nzcv": 0,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 634752,
+      "nzcv": 2147483648,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 634756,
+      "nzcv": 2147483648,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 635928,
+      "nzcv": 2147483648,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 632872,
+      "nzcv": 1073741824,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871463
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1073741824,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 9223372036854775810
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}
+
+===== crc_cursor_low32_advance =====
+{
+  "name": "crc_cursor_low32_advance",
+  "input_sha256": "e1db8fd8b1cc388c983f88358119440f5932120c90afd2be466884368ca8a7e5",
+  "input_size": 552,
+  "partition": 1099511627776,
+  "io_block": 512,
+  "expected": {
+    "accepted": true,
+    "status": 0,
+    "reason": "ok",
+    "writes": 0,
+    "ram_written": 0
+  },
+  "observed": {
+    "accepted": true,
+    "status": 0,
+    "write_attempts": 0,
+    "fill_store_bytes": 0,
+    "flush_calls": 1
+  },
+  "media_calls": [],
+  "media_sources_in_bounds": true,
+  "fill_store_count": 0,
+  "fill_store_bounds_ok": true,
+  "flush_calls": [
+    {
+      "media_id": 1073872512
+    }
+  ],
+  "faults": [],
+  "instructions": 179,
+  "end_pc": 632752,
+  "error": null,
+  "stub_counts": {
+    "0x9a490": 1,
+    "0x3abe0": 1,
+    "0x18c0": 14,
+    "0xabf88": 1
+  },
+  "trace": [
+    {
+      "pc": 634484,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 4294967808,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634700,
+      "nzcv": 1610612736,
+      "x23": 536870952,
+      "x24": 4294967808,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634728,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 4294967808,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634740,
+      "nzcv": 0,
+      "x23": 536870952,
+      "x24": 4294967808,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634748,
+      "nzcv": 0,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 634752,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 635152,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 0,
+      "x25": 9223372036854775810,
+      "x28": 536870940,
+      "x29": 536871464
+    },
+    {
+      "pc": 636480,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 536871464
+    },
+    {
+      "pc": 632704,
+      "nzcv": 1610612736,
+      "x23": 536871464,
+      "x24": 1,
+      "x25": 9223372036854775810,
+      "x28": 536871464,
+      "x29": 0
+    }
+  ],
+  "pass": true,
+  "backend_acceptance_demonstrated": false,
+  "persistence_demonstrated": false,
+  "pc_control_demonstrated": false,
+  "unlock_demonstrated": false
+}

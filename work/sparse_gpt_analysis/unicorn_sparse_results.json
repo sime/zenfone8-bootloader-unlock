@@ -1,0 +1,2524 @@
+{
+  "schema": 1,
+  "target": "/Users/smales/Development/zenfone8/work/raw/zf10_52_linuxloader.efi",
+  "target_sha256": "c6367be5b3647094b66e25a8cd95e6c53f07a1a3f2fa2d6f04a42a910c90930b",
+  "target_entry": 632520,
+  "stop_at_return": 632752,
+  "external_call_sites": [
+    {
+      "site": 632588,
+      "target": 6336
+    },
+    {
+      "site": 632600,
+      "target": 28128
+    },
+    {
+      "site": 632612,
+      "target": 704320
+    },
+    {
+      "site": 632624,
+      "target": 72384
+    },
+    {
+      "site": 632628,
+      "target": 704300
+    },
+    {
+      "site": 632632,
+      "target": 704320
+    },
+    {
+      "site": 632652,
+      "target": 705280
+    },
+    {
+      "site": 632692,
+      "target": 631952
+    },
+    {
+      "site": 632712,
+      "target": 704392
+    },
+    {
+      "site": 632784,
+      "target": 240608
+    },
+    {
+      "site": 632804,
+      "target": 6336
+    },
+    {
+      "site": 632816,
+      "target": 28128
+    },
+    {
+      "site": 632828,
+      "target": 704320
+    },
+    {
+      "site": 632840,
+      "target": 72384
+    },
+    {
+      "site": 632844,
+      "target": 704300
+    },
+    {
+      "site": 632848,
+      "target": 704320
+    },
+    {
+      "site": 632868,
+      "target": 705280
+    },
+    {
+      "site": 632880,
+      "target": 6336
+    },
+    {
+      "site": 632892,
+      "target": 28128
+    },
+    {
+      "site": 632904,
+      "target": 704320
+    },
+    {
+      "site": 632916,
+      "target": 72384
+    },
+    {
+      "site": 632920,
+      "target": 704300
+    },
+    {
+      "site": 632924,
+      "target": 704320
+    },
+    {
+      "site": 632952,
+      "target": 6336
+    },
+    {
+      "site": 632964,
+      "target": 28128
+    },
+    {
+      "site": 632976,
+      "target": 704320
+    },
+    {
+      "site": 632988,
+      "target": 72384
+    },
+    {
+      "site": 632992,
+      "target": 704300
+    },
+    {
+      "site": 632996,
+      "target": 704320
+    },
+    {
+      "site": 633028,
+      "target": 4868
+    },
+    {
+      "site": 633056,
+      "target": 6336
+    },
+    {
+      "site": 633068,
+      "target": 28128
+    },
+    {
+      "site": 633080,
+      "target": 704320
+    },
+    {
+      "site": 633092,
+      "target": 72384
+    },
+    {
+      "site": 633096,
+      "target": 704300
+    },
+    {
+      "site": 633100,
+      "target": 704320
+    },
+    {
+      "site": 633104,
+      "target": 706812
+    },
+    {
+      "site": 633160,
+      "target": 6336
+    },
+    {
+      "site": 633172,
+      "target": 28128
+    },
+    {
+      "site": 633184,
+      "target": 704320
+    },
+    {
+      "site": 633196,
+      "target": 72384
+    },
+    {
+      "site": 633200,
+      "target": 704300
+    },
+    {
+      "site": 633204,
+      "target": 704320
+    },
+    {
+      "site": 633228,
+      "target": 704816
+    },
+    {
+      "site": 633236,
+      "target": 6336
+    },
+    {
+      "site": 633248,
+      "target": 28128
+    },
+    {
+      "site": 633260,
+      "target": 704320
+    },
+    {
+      "site": 633272,
+      "target": 72384
+    },
+    {
+      "site": 633276,
+      "target": 704300
+    },
+    {
+      "site": 633280,
+      "target": 704320
+    },
+    {
+      "site": 633308,
+      "target": 6336
+    },
+    {
+      "site": 633320,
+      "target": 28128
+    },
+    {
+      "site": 633332,
+      "target": 704320
+    },
+    {
+      "site": 633344,
+      "target": 72384
+    },
+    {
+      "site": 633348,
+      "target": 704300
+    },
+    {
+      "site": 633352,
+      "target": 704320
+    },
+    {
+      "site": 633380,
+      "target": 6336
+    },
+    {
+      "site": 633392,
+      "target": 28128
+    },
+    {
+      "site": 633404,
+      "target": 704492
+    },
+    {
+      "site": 633416,
+      "target": 72384
+    },
+    {
+      "site": 633420,
+      "target": 704456
+    },
+    {
+      "site": 633424,
+      "target": 704492
+    },
+    {
+      "site": 633448,
+      "target": 4868
+    },
+    {
+      "site": 633452,
+      "target": 6336
+    },
+    {
+      "site": 633464,
+      "target": 28128
+    },
+    {
+      "site": 633476,
+      "target": 704492
+    },
+    {
+      "site": 633488,
+      "target": 72384
+    },
+    {
+      "site": 633492,
+      "target": 704456
+    },
+    {
+      "site": 633496,
+      "target": 704492
+    },
+    {
+      "site": 633520,
+      "target": 705192
+    },
+    {
+      "site": 633524,
+      "target": 6336
+    },
+    {
+      "site": 633536,
+      "target": 28128
+    },
+    {
+      "site": 633548,
+      "target": 704492
+    },
+    {
+      "site": 633560,
+      "target": 72384
+    },
+    {
+      "site": 633564,
+      "target": 704456
+    },
+    {
+      "site": 633568,
+      "target": 704492
+    },
+    {
+      "site": 633592,
+      "target": 705192
+    },
+    {
+      "site": 633596,
+      "target": 6336
+    },
+    {
+      "site": 633608,
+      "target": 28128
+    },
+    {
+      "site": 633620,
+      "target": 704492
+    },
+    {
+      "site": 633632,
+      "target": 72384
+    },
+    {
+      "site": 633636,
+      "target": 704456
+    },
+    {
+      "site": 633640,
+      "target": 704492
+    },
+    {
+      "site": 633664,
+      "target": 705192
+    },
+    {
+      "site": 633668,
+      "target": 6336
+    },
+    {
+      "site": 633680,
+      "target": 28128
+    },
+    {
+      "site": 633692,
+      "target": 704492
+    },
+    {
+      "site": 633704,
+      "target": 72384
+    },
+    {
+      "site": 633708,
+      "target": 704456
+    },
+    {
+      "site": 633712,
+      "target": 704492
+    },
+    {
+      "site": 633736,
+      "target": 705192
+    },
+    {
+      "site": 633740,
+      "target": 6336
+    },
+    {
+      "site": 633752,
+      "target": 28128
+    },
+    {
+      "site": 633764,
+      "target": 704492
+    },
+    {
+      "site": 633776,
+      "target": 72384
+    },
+    {
+      "site": 633780,
+      "target": 704456
+    },
+    {
+      "site": 633784,
+      "target": 704492
+    },
+    {
+      "site": 633808,
+      "target": 705192
+    },
+    {
+      "site": 633812,
+      "target": 6336
+    },
+    {
+      "site": 633824,
+      "target": 28128
+    },
+    {
+      "site": 633836,
+      "target": 704492
+    },
+    {
+      "site": 633848,
+      "target": 72384
+    },
+    {
+      "site": 633852,
+      "target": 704456
+    },
+    {
+      "site": 633856,
+      "target": 704492
+    },
+    {
+      "site": 633880,
+      "target": 705192
+    },
+    {
+      "site": 633884,
+      "target": 6336
+    },
+    {
+      "site": 633896,
+      "target": 28128
+    },
+    {
+      "site": 633908,
+      "target": 704492
+    },
+    {
+      "site": 633920,
+      "target": 72384
+    },
+    {
+      "site": 633924,
+      "target": 704456
+    },
+    {
+      "site": 633928,
+      "target": 704492
+    },
+    {
+      "site": 633952,
+      "target": 705192
+    },
+    {
+      "site": 633960,
+      "target": 6336
+    },
+    {
+      "site": 633972,
+      "target": 28128
+    },
+    {
+      "site": 633984,
+      "target": 704492
+    },
+    {
+      "site": 633996,
+      "target": 72384
+    },
+    {
+      "site": 634000,
+      "target": 704456
+    },
+    {
+      "site": 634004,
+      "target": 704492
+    },
+    {
+      "site": 634028,
+      "target": 705192
+    },
+    {
+      "site": 634088,
+      "target": 6336
+    },
+    {
+      "site": 634108,
+      "target": 28128
+    },
+    {
+      "site": 634120,
+      "target": 704492
+    },
+    {
+      "site": 634132,
+      "target": 72384
+    },
+    {
+      "site": 634136,
+      "target": 704696
+    },
+    {
+      "site": 634140,
+      "target": 704492
+    },
+    {
+      "site": 634164,
+      "target": 4868
+    },
+    {
+      "site": 634168,
+      "target": 6336
+    },
+    {
+      "site": 634180,
+      "target": 28128
+    },
+    {
+      "site": 634192,
+      "target": 704492
+    },
+    {
+      "site": 634204,
+      "target": 72384
+    },
+    {
+      "site": 634208,
+      "target": 704696
+    },
+    {
+      "site": 634212,
+      "target": 704492
+    },
+    {
+      "site": 634240,
+      "target": 4868
+    },
+    {
+      "site": 634244,
+      "target": 6336
+    },
+    {
+      "site": 634256,
+      "target": 28128
+    },
+    {
+      "site": 634268,
+      "target": 704492
+    },
+    {
+      "site": 634280,
+      "target": 72384
+    },
+    {
+      "site": 634284,
+      "target": 704696
+    },
+    {
+      "site": 634288,
+      "target": 704492
+    },
+    {
+      "site": 634316,
+      "target": 4868
+    },
+    {
+      "site": 634320,
+      "target": 6336
+    },
+    {
+      "site": 634332,
+      "target": 28128
+    },
+    {
+      "site": 634344,
+      "target": 704492
+    },
+    {
+      "site": 634356,
+      "target": 72384
+    },
+    {
+      "site": 634360,
+      "target": 704696
+    },
+    {
+      "site": 634364,
+      "target": 704492
+    },
+    {
+      "site": 634392,
+      "target": 4868
+    },
+    {
+      "site": 634548,
+      "target": 76208
+    },
+    {
+      "site": 634592,
+      "target": 21632
+    },
+    {
+      "site": 634612,
+      "target": 6336
+    },
+    {
+      "site": 634624,
+      "target": 28128
+    },
+    {
+      "site": 634636,
+      "target": 704320
+    },
+    {
+      "site": 634648,
+      "target": 72384
+    },
+    {
+      "site": 634652,
+      "target": 704524
+    },
+    {
+      "site": 634656,
+      "target": 704320
+    },
+    {
+      "site": 634772,
+      "target": 6336
+    },
+    {
+      "site": 634784,
+      "target": 28128
+    },
+    {
+      "site": 634796,
+      "target": 704320
+    },
+    {
+      "site": 634808,
+      "target": 72384
+    },
+    {
+      "site": 634812,
+      "target": 704524
+    },
+    {
+      "site": 634816,
+      "target": 704320
+    },
+    {
+      "site": 634840,
+      "target": 705280
+    },
+    {
+      "site": 634960,
+      "target": 76208
+    },
+    {
+      "site": 634992,
+      "target": 6336
+    },
+    {
+      "site": 635004,
+      "target": 28128
+    },
+    {
+      "site": 635016,
+      "target": 704320
+    },
+    {
+      "site": 635028,
+      "target": 72384
+    },
+    {
+      "site": 635032,
+      "target": 704524
+    },
+    {
+      "site": 635036,
+      "target": 704320
+    },
+    {
+      "site": 635040,
+      "target": 706812
+    },
+    {
+      "site": 635064,
+      "target": 6336
+    },
+    {
+      "site": 635076,
+      "target": 28128
+    },
+    {
+      "site": 635088,
+      "target": 704320
+    },
+    {
+      "site": 635100,
+      "target": 72384
+    },
+    {
+      "site": 635104,
+      "target": 704524
+    },
+    {
+      "site": 635108,
+      "target": 704320
+    },
+    {
+      "site": 635140,
+      "target": 21668
+    },
+    {
+      "site": 635164,
+      "target": 6336
+    },
+    {
+      "site": 635176,
+      "target": 28128
+    },
+    {
+      "site": 635188,
+      "target": 704448
+    },
+    {
+      "site": 635200,
+      "target": 72384
+    },
+    {
+      "site": 635204,
+      "target": 704356
+    },
+    {
+      "site": 635208,
+      "target": 704448
+    },
+    {
+      "site": 635240,
+      "target": 4868
+    },
+    {
+      "site": 635276,
+      "target": 6336
+    },
+    {
+      "site": 635288,
+      "target": 28128
+    },
+    {
+      "site": 635300,
+      "target": 704320
+    },
+    {
+      "site": 635312,
+      "target": 72384
+    },
+    {
+      "site": 635316,
+      "target": 704300
+    },
+    {
+      "site": 635320,
+      "target": 704320
+    },
+    {
+      "site": 635344,
+      "target": 4868
+    },
+    {
+      "site": 635356,
+      "target": 6336
+    },
+    {
+      "site": 635368,
+      "target": 28128
+    },
+    {
+      "site": 635380,
+      "target": 704320
+    },
+    {
+      "site": 635392,
+      "target": 72384
+    },
+    {
+      "site": 635396,
+      "target": 704300
+    },
+    {
+      "site": 635400,
+      "target": 704320
+    },
+    {
+      "site": 635404,
+      "target": 706812
+    },
+    {
+      "site": 635424,
+      "target": 6336
+    },
+    {
+      "site": 635436,
+      "target": 28128
+    },
+    {
+      "site": 635448,
+      "target": 704320
+    },
+    {
+      "site": 635460,
+      "target": 72384
+    },
+    {
+      "site": 635464,
+      "target": 704300
+    },
+    {
+      "site": 635468,
+      "target": 704320
+    },
+    {
+      "site": 635500,
+      "target": 28128
+    },
+    {
+      "site": 635512,
+      "target": 704320
+    },
+    {
+      "site": 635524,
+      "target": 72384
+    },
+    {
+      "site": 635528,
+      "target": 704300
+    },
+    {
+      "site": 635532,
+      "target": 704320
+    },
+    {
+      "site": 635568,
+      "target": 6336
+    },
+    {
+      "site": 635580,
+      "target": 28128
+    },
+    {
+      "site": 635592,
+      "target": 704320
+    },
+    {
+      "site": 635604,
+      "target": 72384
+    },
+    {
+      "site": 635608,
+      "target": 704300
+    },
+    {
+      "site": 635612,
+      "target": 704320
+    },
+    {
+      "site": 635636,
+      "target": 6336
+    },
+    {
+      "site": 635648,
+      "target": 28128
+    },
+    {
+      "site": 635660,
+      "target": 704320
+    },
+    {
+      "site": 635672,
+      "target": 72384
+    },
+    {
+      "site": 635676,
+      "target": 704300
+    },
+    {
+      "site": 635680,
+      "target": 704320
+    },
+    {
+      "site": 635684,
+      "target": 706812
+    },
+    {
+      "site": 635712,
+      "target": 6336
+    },
+    {
+      "site": 635724,
+      "target": 28128
+    },
+    {
+      "site": 635736,
+      "target": 704320
+    },
+    {
+      "site": 635748,
+      "target": 72384
+    },
+    {
+      "site": 635752,
+      "target": 704300
+    },
+    {
+      "site": 635756,
+      "target": 704320
+    },
+    {
+      "site": 635780,
+      "target": 6336
+    },
+    {
+      "site": 635792,
+      "target": 28128
+    },
+    {
+      "site": 635804,
+      "target": 704320
+    },
+    {
+      "site": 635816,
+      "target": 72384
+    },
+    {
+      "site": 635820,
+      "target": 704300
+    },
+    {
+      "site": 635824,
+      "target": 704320
+    },
+    {
+      "site": 635860,
+      "target": 6336
+    },
+    {
+      "site": 635872,
+      "target": 28128
+    },
+    {
+      "site": 635884,
+      "target": 704320
+    },
+    {
+      "site": 635896,
+      "target": 72384
+    },
+    {
+      "site": 635900,
+      "target": 704300
+    },
+    {
+      "site": 635904,
+      "target": 704320
+    },
+    {
+      "site": 635928,
+      "target": 6336
+    },
+    {
+      "site": 635940,
+      "target": 28128
+    },
+    {
+      "site": 635952,
+      "target": 704320
+    },
+    {
+      "site": 635964,
+      "target": 72384
+    },
+    {
+      "site": 635968,
+      "target": 704300
+    },
+    {
+      "site": 635972,
+      "target": 704320
+    },
+    {
+      "site": 635996,
+      "target": 6336
+    },
+    {
+      "site": 636008,
+      "target": 28128
+    },
+    {
+      "site": 636020,
+      "target": 704320
+    },
+    {
+      "site": 636032,
+      "target": 72384
+    },
+    {
+      "site": 636036,
+      "target": 704300
+    },
+    {
+      "site": 636040,
+      "target": 704320
+    },
+    {
+      "site": 636068,
+      "target": 6336
+    },
+    {
+      "site": 636080,
+      "target": 28128
+    },
+    {
+      "site": 636092,
+      "target": 704320
+    },
+    {
+      "site": 636104,
+      "target": 72384
+    },
+    {
+      "site": 636108,
+      "target": 704300
+    },
+    {
+      "site": 636112,
+      "target": 704320
+    },
+    {
+      "site": 636136,
+      "target": 6336
+    },
+    {
+      "site": 636148,
+      "target": 28128
+    },
+    {
+      "site": 636160,
+      "target": 704320
+    },
+    {
+      "site": 636172,
+      "target": 72384
+    },
+    {
+      "site": 636176,
+      "target": 704300
+    },
+    {
+      "site": 636180,
+      "target": 704320
+    },
+    {
+      "site": 636204,
+      "target": 6336
+    },
+    {
+      "site": 636216,
+      "target": 28128
+    },
+    {
+      "site": 636228,
+      "target": 704320
+    },
+    {
+      "site": 636240,
+      "target": 72384
+    },
+    {
+      "site": 636244,
+      "target": 704300
+    },
+    {
+      "site": 636248,
+      "target": 704320
+    },
+    {
+      "site": 636272,
+      "target": 6336
+    },
+    {
+      "site": 636284,
+      "target": 28128
+    },
+    {
+      "site": 636296,
+      "target": 704320
+    },
+    {
+      "site": 636308,
+      "target": 72384
+    },
+    {
+      "site": 636312,
+      "target": 704300
+    },
+    {
+      "site": 636316,
+      "target": 704320
+    },
+    {
+      "site": 636340,
+      "target": 6336
+    },
+    {
+      "site": 636352,
+      "target": 28128
+    },
+    {
+      "site": 636364,
+      "target": 704320
+    },
+    {
+      "site": 636376,
+      "target": 72384
+    },
+    {
+      "site": 636380,
+      "target": 704300
+    },
+    {
+      "site": 636384,
+      "target": 704320
+    },
+    {
+      "site": 636412,
+      "target": 6336
+    },
+    {
+      "site": 636424,
+      "target": 28128
+    },
+    {
+      "site": 636436,
+      "target": 704320
+    },
+    {
+      "site": 636448,
+      "target": 72384
+    },
+    {
+      "site": 636452,
+      "target": 704300
+    },
+    {
+      "site": 636456,
+      "target": 704320
+    },
+    {
+      "site": 636492,
+      "target": 6336
+    },
+    {
+      "site": 636504,
+      "target": 28128
+    },
+    {
+      "site": 636516,
+      "target": 704320
+    },
+    {
+      "site": 636528,
+      "target": 72384
+    },
+    {
+      "site": 636532,
+      "target": 704300
+    },
+    {
+      "site": 636536,
+      "target": 704320
+    },
+    {
+      "site": 636560,
+      "target": 6336
+    },
+    {
+      "site": 636572,
+      "target": 28128
+    },
+    {
+      "site": 636584,
+      "target": 704320
+    },
+    {
+      "site": 636596,
+      "target": 72384
+    },
+    {
+      "site": 636600,
+      "target": 704300
+    },
+    {
+      "site": 636604,
+      "target": 704320
+    },
+    {
+      "site": 636636,
+      "target": 4508
+    }
+  ],
+  "selected_cases": [
+    "valid_raw",
+    "valid_fill",
+    "valid_mixed_four_chunks",
+    "dontcare_total_16",
+    "valid_dontcare_padding",
+    "dontcare_missing_padding",
+    "dontcare_partial_padding",
+    "valid_crc_padding",
+    "crc_missing_padding",
+    "crc_partial_padding",
+    "crc_cursor_low32_advance"
+  ],
+  "evidence_boundary": "Real sparse worker with external-service mocks; no device or backend",
+  "summary": {
+    "total_runs": 11,
+    "passed": 11,
+    "failed": 0,
+    "failures": [],
+    "accepted_by_real_worker": 9,
+    "media_write_attempts": 4,
+    "fill_store_bytes": 1024,
+    "memory_faults": 0,
+    "backend_acceptance_demonstrated": false,
+    "persistence_demonstrated": false,
+    "pc_control_demonstrated": false,
+    "unlock_demonstrated": false
+  },
+  "runs": [
+    {
+      "name": "valid_raw",
+      "input_sha256": "72fa92c2d0f7a81f87187689cbe462cecbc00b42fe8693db304cc8de6507eff2",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 1,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 1,
+        "fill_store_bytes": 0,
+        "flush_calls": 1
+      },
+      "media_calls": [
+        {
+          "call_site": 634548,
+          "lba": 0,
+          "size": 512,
+          "source": 536870952
+        }
+      ],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 553648384
+        }
+      ],
+      "faults": [],
+      "instructions": 191,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0x129b0": 1,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 635152,
+          "nzcv": 0,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 536871464
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "valid_fill",
+      "input_sha256": "f417ae1273e894d4c3241639773eb1f6f9acca823bd2fb72f455ccc1f8403bba",
+      "input_size": 44,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 1,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 1,
+        "fill_store_bytes": 512,
+        "flush_calls": 1
+      },
+      "media_calls": [
+        {
+          "call_site": 634960,
+          "lba": 0,
+          "size": 512,
+          "source": 570425344
+        }
+      ],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 128,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 553648384
+        }
+      ],
+      "faults": [],
+      "instructions": 983,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0x5480": 1,
+        "0x129b0": 1,
+        "0x54a4": 1,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870956
+        },
+        {
+          "pc": 635152,
+          "nzcv": 1610612736,
+          "x23": 536870956,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 0
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536870956,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870956,
+          "x29": 0
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536870956,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870956,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "valid_mixed_four_chunks",
+      "input_sha256": "9aee9337e7e2a751679a92e67e4696cf19b540f42570d75471da26ebe5195a8e",
+      "input_size": 592,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 2,
+        "ram_written": 512
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 2,
+        "fill_store_bytes": 512,
+        "flush_calls": 1
+      },
+      "media_calls": [
+        {
+          "call_site": 634548,
+          "lba": 0,
+          "size": 512,
+          "source": 536870952
+        },
+        {
+          "call_site": 634960,
+          "lba": 1,
+          "size": 512,
+          "source": 570425344
+        }
+      ],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 128,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 553648384
+        }
+      ],
+      "faults": [],
+      "instructions": 1189,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 26,
+        "0x129b0": 2,
+        "0x5480": 1,
+        "0x54a4": 1,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871504
+        },
+        {
+          "pc": 635152,
+          "nzcv": 0,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871504
+        },
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536871476,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 536871504
+        },
+        {
+          "pc": 635152,
+          "nzcv": 1610612736,
+          "x23": 536871480,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 0
+        },
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536871492,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536871480,
+          "x29": 536871504
+        },
+        {
+          "pc": 634672,
+          "nzcv": 2147483648,
+          "x23": 536871492,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536871480,
+          "x29": 536871504
+        },
+        {
+          "pc": 635152,
+          "nzcv": 0,
+          "x23": 536871492,
+          "x24": 2,
+          "x25": 9223372036854775810,
+          "x28": 536871480,
+          "x29": 536871504
+        },
+        {
+          "pc": 634484,
+          "nzcv": 1610612736,
+          "x23": 536871504,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536871492,
+          "x29": 536871504
+        },
+        {
+          "pc": 634700,
+          "nzcv": 1610612736,
+          "x23": 536871504,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536871492,
+          "x29": 536871504
+        },
+        {
+          "pc": 634728,
+          "nzcv": 0,
+          "x23": 536871504,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536871492,
+          "x29": 536871504
+        },
+        {
+          "pc": 634740,
+          "nzcv": 0,
+          "x23": 536871504,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536871492,
+          "x29": 536871504
+        },
+        {
+          "pc": 634748,
+          "nzcv": 0,
+          "x23": 536871504,
+          "x24": 3,
+          "x25": 9223372036854775810,
+          "x28": 536871492,
+          "x29": 536871504
+        },
+        {
+          "pc": 634752,
+          "nzcv": 1610612736,
+          "x23": 536871504,
+          "x24": 3,
+          "x25": 9223372036854775810,
+          "x28": 536871492,
+          "x29": 536871504
+        },
+        {
+          "pc": 635152,
+          "nzcv": 1610612736,
+          "x23": 536871504,
+          "x24": 3,
+          "x25": 9223372036854775810,
+          "x28": 536871492,
+          "x29": 536871504
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536871504,
+          "x24": 4,
+          "x25": 9223372036854775810,
+          "x28": 536871504,
+          "x29": 536871504
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536871504,
+          "x24": 4,
+          "x25": 9223372036854775810,
+          "x28": 536871504,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "dontcare_total_16",
+      "input_sha256": "e6e0749fe0e03d4be94a75380af7e858b03888e646de839083c34b10a559e505",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 1
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 1073872512
+        }
+      ],
+      "faults": [],
+      "instructions": 172,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634672,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 635152,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 536871464
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "valid_dontcare_padding",
+      "input_sha256": "60fbb78454145ab4f1ad5c7d32c6a9c631041b3ea21f85522c1157c911312a64",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 1
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 1073872512
+        }
+      ],
+      "faults": [],
+      "instructions": 172,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634672,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 635152,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 536871464
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "dontcare_missing_padding",
+      "input_sha256": "9594abf3fc9b8961fd32dfc5dfef59bed14a6d12b74da0c91fe3d00defa1df37",
+      "input_size": 40,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 1
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 1073872512
+        }
+      ],
+      "faults": [],
+      "instructions": 172,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 634672,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 635152,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 536870952
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "dontcare_partial_padding",
+      "input_sha256": "23f3a192f6677854d75269a98b217113197945b0a4aae0bc2ef08c2da262323f",
+      "input_size": 551,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 1
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 1073872512
+        }
+      ],
+      "faults": [],
+      "instructions": 172,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 634672,
+          "nzcv": 2147483648,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 635152,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 536871463
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536870952,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "valid_crc_padding",
+      "input_sha256": "86ac436fac61802b7cbf1acd09585424e8039fffc913f0665e56adfe87935f47",
+      "input_size": 552,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 1
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 1073872512
+        }
+      ],
+      "faults": [],
+      "instructions": 179,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634700,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634728,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634740,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634748,
+          "nzcv": 0,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634752,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 635152,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 536871464
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "crc_missing_padding",
+      "input_sha256": "021904c49bea66d7e8a52cb96ee9462a98da1ceec27cc284e905d5b1dbe1c68e",
+      "input_size": 40,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": false,
+        "status": 9223372036854775810,
+        "reason": "crc-truncated",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "status": 9223372036854775810,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 0
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [],
+      "faults": [],
+      "instructions": 164,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 634700,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 634728,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 634740,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 634748,
+          "nzcv": 0,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 634752,
+          "nzcv": 2147483648,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 634756,
+          "nzcv": 2147483648,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 635928,
+          "nzcv": 2147483648,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 632872,
+          "nzcv": 1073741824,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536870952
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1073741824,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 9223372036854775810
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "crc_partial_padding",
+      "input_sha256": "6831a5d887cded0cdf677c305196315e1de1d6123b486e7ce1aacac48a40702b",
+      "input_size": 551,
+      "partition": 1048576,
+      "io_block": 512,
+      "expected": {
+        "accepted": false,
+        "status": 9223372036854775810,
+        "reason": "crc-truncated",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": false,
+        "status": 9223372036854775810,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 0
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [],
+      "faults": [],
+      "instructions": 164,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 634700,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 634728,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 634740,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 512,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 634748,
+          "nzcv": 0,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 634752,
+          "nzcv": 2147483648,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 634756,
+          "nzcv": 2147483648,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 635928,
+          "nzcv": 2147483648,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 632872,
+          "nzcv": 1073741824,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871463
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1073741824,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 9223372036854775810
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    },
+    {
+      "name": "crc_cursor_low32_advance",
+      "input_sha256": "e1db8fd8b1cc388c983f88358119440f5932120c90afd2be466884368ca8a7e5",
+      "input_size": 552,
+      "partition": 1099511627776,
+      "io_block": 512,
+      "expected": {
+        "accepted": true,
+        "status": 0,
+        "reason": "ok",
+        "writes": 0,
+        "ram_written": 0
+      },
+      "observed": {
+        "accepted": true,
+        "status": 0,
+        "write_attempts": 0,
+        "fill_store_bytes": 0,
+        "flush_calls": 1
+      },
+      "media_calls": [],
+      "media_sources_in_bounds": true,
+      "fill_store_count": 0,
+      "fill_store_bounds_ok": true,
+      "flush_calls": [
+        {
+          "media_id": 1073872512
+        }
+      ],
+      "faults": [],
+      "instructions": 179,
+      "end_pc": 632752,
+      "error": null,
+      "stub_counts": {
+        "0x9a490": 1,
+        "0x3abe0": 1,
+        "0x18c0": 14,
+        "0xabf88": 1
+      },
+      "trace": [
+        {
+          "pc": 634484,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 4294967808,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634700,
+          "nzcv": 1610612736,
+          "x23": 536870952,
+          "x24": 4294967808,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634728,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 4294967808,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634740,
+          "nzcv": 0,
+          "x23": 536870952,
+          "x24": 4294967808,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634748,
+          "nzcv": 0,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 634752,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 635152,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 0,
+          "x25": 9223372036854775810,
+          "x28": 536870940,
+          "x29": 536871464
+        },
+        {
+          "pc": 636480,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 536871464
+        },
+        {
+          "pc": 632704,
+          "nzcv": 1610612736,
+          "x23": 536871464,
+          "x24": 1,
+          "x25": 9223372036854775810,
+          "x28": 536871464,
+          "x29": 0
+        }
+      ],
+      "pass": true,
+      "backend_acceptance_demonstrated": false,
+      "persistence_demonstrated": false,
+      "pc_control_demonstrated": false,
+      "unlock_demonstrated": false
+    }
+  ]
+}
